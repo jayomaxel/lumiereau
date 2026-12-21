@@ -19,7 +19,7 @@
   <link rel="icon" href="../assets/logo-black.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,700;0,800;1,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body class="lang-en" data-page="contact">
@@ -47,28 +47,28 @@
 
   <main id="main-content">
     
-<div class="contact-stage-wrap">
-  <section class="contact-cinema" aria-label="Contact · Lumière Australia">
-    <canvas class="cinema-canvas" aria-hidden="true"></canvas>
-    <div class="cinema-top">Melbourne · Australia &amp; Asia</div>
-    <div class="cinema-mid">
-      <h1 class="cinema-title">Tell us what you’re working on.</h1>
+<section class="contact-hero">
+  <div class="wrap contact-hero-grid">
+    <div>
+      <div class="eyebrow">Contact · Lumière Australia</div>
+      <h1>Tell us what you’re working on.</h1>
+      <p class="contact-hero-lead">If you’re exploring a new market, planning a launch or working through a growth question, tell us about your brand, your current stage and what you want to do next.</p>
+      <p class="contact-hero-loc">Melbourne, Australia. Enquiries in English or Chinese.</p>
     </div>
-    <div class="cinema-bot">
-      <button type="button" class="cinema-contact-btn">
-        <span>Contact</span>
-        <span class="pink-arrow" aria-hidden="true">↓</span>
-      </button>
+    <div class="contact-hero-media">
+      <img src="../assets/images/atmosphere-01-flower.jpg" alt="Lumière Australia — Melbourne">
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
     <aside class="contact-aside">
-      <div class="eyebrow">Contact · Lumière Australia</div>
-      <p class="contact-lead">If you’re exploring a new market, planning a launch or working through a growth question, tell us about your brand, your current stage and what you want to do next.</p>
-      <p class="contact-location">Melbourne, Australia. Enquiries in English or Chinese.</p>
+      <div class="contact-aside-card">
+        <div class="eyebrow">Melbourne · Australia &amp; Asia</div>
+        <h2>Starting a conversation</h2>
+        <ul class="contact-aside-list"><li><span>Base</span><span>Melbourne, Australia</span></li><li><span>Markets</span><span>Australia &amp; Asia</span></li><li><span>Languages</span><span>English &amp; 中文</span></li><li><span>Scope</span><span>Defined project or staged retainer</span></li></ul>
+      </div>
     </aside>
 
     <form class="enquiry-form" novalidate
@@ -79,21 +79,25 @@
       data-msg-preview-ready="Enquiry brief validated (not transmitted in preview). Use “Download enquiry brief (.txt)” below to save a copy.">
       
       <div class="form-notice">Preview mode: inbox routing is being verified ahead of launch, so submitting will not send an email yet. You can validate your details below and download a local enquiry brief (.txt).</div>
-      <div class="form-field">
-        <label for="f-name-en">Name *</label>
-        <input id="f-name-en" name="name" type="text" autocomplete="name" required maxlength="160" placeholder="Your name">
+      <div class="form-row-two">
+        <div class="form-field">
+          <label for="f-name-en">Name *</label>
+          <input id="f-name-en" name="name" type="text" autocomplete="name" required maxlength="160" placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label for="f-email-en">Work email *</label>
+          <input id="f-email-en" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="name@company.com">
+        </div>
       </div>
-      <div class="form-field">
-        <label for="f-email-en">Work email *</label>
-        <input id="f-email-en" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="name@company.com">
-      </div>
-      <div class="form-field">
-        <label for="f-company-en">Brand or company *</label>
-        <input id="f-company-en" name="company" type="text" autocomplete="organization" required maxlength="200" placeholder="Brand or company name">
-      </div>
-      <div class="form-field">
-        <label for="f-website-en">Website (optional)</label>
-        <input id="f-website-en" name="website" type="url" maxlength="300" placeholder="https://">
+      <div class="form-row-two">
+        <div class="form-field">
+          <label for="f-company-en">Brand or company *</label>
+          <input id="f-company-en" name="company" type="text" autocomplete="organization" required maxlength="200" placeholder="Brand or company name">
+        </div>
+        <div class="form-field">
+          <label for="f-website-en">Website (optional)</label>
+          <input id="f-website-en" name="website" type="url" maxlength="300" placeholder="https://">
+        </div>
       </div>
       <div class="form-field">
         <label for="f-message-en">What you’d like help with *</label>
@@ -102,7 +106,7 @@
       <div class="form-actions">
         <button type="submit" class="submit-btn">
           <span>Send an enquiry</span>
-          <span class="pink-arrow" aria-hidden="true">→</span>
+          <span class="submit-arrow" aria-hidden="true">→</span>
         </button>
         <button type="button" class="download-brief-btn">Download enquiry brief (.txt) ↓</button>
       </div>
@@ -121,27 +125,32 @@
             <span class="brand-logo is-white"><img class="logo-black" src="../assets/logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="../assets/logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
           </a>
           <p class="footer-tagline">A Melbourne-based consultancy for consumer and lifestyle brands across Australia and Asia.</p>
-        </div>
-
-        <div class="footer-nav-area">
-          <nav class="footer-group-primary footer-dim-group" aria-label="Primary footer navigation">
-            <a href="/">Home</a><a href="/services/">Services</a><a href="/selected-work/">Selected Work</a>
-          </nav>
-          <div class="footer-secondary-bar">
+          <div class="footer-wwu-wrap">
             <a class="wwu-pill" href="/contact/">
               <span class="wwu-default">Work with us</span>
               <span class="wwu-reveal">Start an enquiry →</span>
             </a>
-            <nav class="footer-group-secondary footer-dim-group" aria-label="Secondary footer navigation">
-              <a href="/about/">About</a><a href="/contact/" aria-current="page">Contact</a>
-            </nav>
           </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-heading">Navigation</div>
+          <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
+            <a href="/">Home</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/selected-work/">Selected Work</a><a href="/contact/" aria-current="page">Contact</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-heading">Capabilities</div>
+          <nav class="footer-nav-list footer-services-list footer-dim-group" aria-label="Footer capabilities">
+            <a href="/services/#market-entry">01 · Australia Market Entry Feasibility</a><a href="/services/#brand-incubation">02 · Brand Incubation &amp; Growth</a><a href="/services/#integrated-marketing">03 · Integrated Marketing &amp; Local Activation</a><a href="/services/#creator-campaigns">04 · KOL/KOC, Influencer PR &amp; Campaigns</a>
+          </nav>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia · Melbourne, Australia · English &amp; 中文</span>
-        <a class="back-top" href="#main-content"><span>Back to top</span> <span class="chevron" aria-hidden="true">^</span></a>
+        <a class="back-top" href="#main-content"><span>Back to top</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>

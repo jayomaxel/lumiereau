@@ -146,18 +146,17 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
             f"</div>"
         )
 
-    # Impact outcome sentences + Page 3 exact 4 service titles
+    # Impact & Services: Service Name is Primary Title, Outcome is Secondary Body beside it (all 4 fit in 1 screen)
     impact_rows = []
     for item in t["impact_items"]:
         svc_href = href_fn(f'{route_path("services", lang)}#{item["id"]}')
         impact_rows.append(
-            f'<article class="impact-row">'
-            f'<div class="impact-meta"><span>{escape(item["num"])}</span><span>·</span><span>{escape(item["service_title"])}</span></div>'
+            f'<a class="impact-row" href="{escape(svc_href)}">'
+            f'<span class="impact-num">{escape(item["num"])}</span>'
+            f'<h3 class="impact-title">{escape(item["service_title"])}</h3>'
             f'<p class="impact-outcome">{escape(item["outcome"])}</p>'
-            f'<div class="impact-card-link">'
-            f'<a class="tlink" href="{escape(svc_href)}">{escape(item["service_title"])} <span aria-hidden="true">→</span></a>'
-            f"</div>"
-            f"</article>"
+            f'<span class="impact-arrow" aria-hidden="true">→</span>'
+            f"</a>"
         )
 
     return f"""
@@ -220,10 +219,12 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
   </section>
 
   <section class="impact-section">
-    <div class="wrap impact-layout">
-      <div class="impact-sticky">
-        <div class="eyebrow">{escape(t["impact_kicker"])}</div>
-        <h2>{escape(t["impact_h2"])}</h2>
+    <div class="wrap">
+      <div class="impact-head">
+        <div>
+          <div class="eyebrow">{escape(t["impact_kicker"])}</div>
+          <h2>{escape(t["impact_h2"])}</h2>
+        </div>
         <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
       </div>
       <div class="impact-list">{''.join(impact_rows)}</div>
@@ -248,11 +249,15 @@ def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
         for num, q in t["about_qs"]
     )
     steps_html = "".join(
-        f'<button type="button" class="process-step{" is-active" if i == 0 else ""}">'
-        f'<div><span class="num">{escape(num)}</span><h3>{escape(title)}</h3></div>'
-        f'<div class="process-explain">{escape(desc)}</div>'
-        f"</button>"
-        for i, (num, title, desc) in enumerate(t["how_steps"])
+        f'<article class="process-step{" is-active" if i == 0 else ""}" tabindex="0">'
+        f'<div>'
+        f'<span class="num">{escape(num)}</span>'
+        f'<h3>{escape(title)}</h3>'
+        f'<p class="process-body">{escape(desc)}</p>'
+        f"</div>"
+        f'<div class="process-output">{escape(output)}</div>'
+        f"</article>"
+        for i, (num, title, desc, output) in enumerate(t["how_steps"])
     )
     return f"""
 <section class="page-hero">
@@ -293,7 +298,6 @@ def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       </div>
       <div>
         <p class="process-lead">{escape(t["how_lead"])}</p>
-        <p class="process-hint">{escape(t["how_hint"])}</p>
       </div>
     </div>
     <div class="process-grid">{steps_html}</div>
@@ -348,24 +352,33 @@ def render_work(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
     quad_block = ""
     if cfg.get("show_authorized_brands", True):
-        cells = []
+        cards = []
         for i, b in enumerate(BRANDS):
             bl = b[lang]
             case_href = href_fn(route_path("case", lang, b["slug"]))
-            cells.append(
-                f'<a class="quad-cell" href="{escape(case_href)}">'
-                f'<div class="quad-media"><img src="{asset_fn("images/" + b["image"])}" alt="" loading="lazy"></div>'
-                f'<div class="quad-top"><span>0{i + 1}</span><span>{escape(bl["scope"])}</span></div>'
-                f'<div class="quad-bottom">'
-                f'<span class="quad-name {b["font_class"]}">{escape(b["name"])}</span>'
-                f'<span class="quad-scope">{escape(bl["scope"])}</span>'
-                f'<span class="quad-open">{escape(t["work_open_case"])} <span aria-hidden="true">→</span></span>'
+            tags_str = " · ".join(bl["tags"])
+            cards.append(
+                f'<a class="work-card" href="{escape(case_href)}">'
+                f'<div class="work-card-media">'
+                f'<img src="{asset_fn("images/" + b["image"])}" alt="{escape(b["name"])} — {escape(bl["scope"])}" loading="lazy">'
+                f'<span class="work-card-badge">0{i + 1}</span>'
+                f"</div>"
+                f'<div class="work-card-body">'
+                f"<div>"
+                f'<div class="work-card-scope">{escape(bl["scope"])}</div>'
+                f'<h2 class="work-card-title">{escape(b["name"])}</h2>'
+                f'<p class="work-card-summary">{escape(bl["summary"])}</p>'
+                f"</div>"
+                f'<div class="work-card-foot">'
+                f'<span class="work-card-tags">{escape(tags_str)}</span>'
+                f'<span class="work-card-arrow" aria-hidden="true">→</span>'
+                f"</div>"
                 f"</div>"
                 f"</a>"
             )
         quad_block = (
             f'<div class="eyebrow">{escape(t["work_grid_kicker"])}</div>'
-            f'<div class="quad-grid">{"".join(cells)}</div>'
+            f'<div class="work-grid">{"".join(cards)}</div>'
         )
 
     brief_rows = "".join(
@@ -418,11 +431,16 @@ def render_case(lang: str, brand_idx: int, route: str, asset_fn, href_fn, cfg: d
 
     return f"""
 <section class="case-header">
-  <div class="wrap">
-    <a class="case-back" href="{escape(href_fn(route_path("work", lang)))}"><span aria-hidden="true">←</span> {escape(t["work_back"])}</a>
-    <div class="eyebrow">0{brand_idx + 1} · {escape(bl["scope"])}</div>
-    <h1 class="case-title {brand["font_class"]}">{escape(brand["name"])}</h1>
-    <p class="case-summary">{escape(bl["summary"])}</p>
+  <div class="wrap case-header-grid">
+    <div>
+      <a class="case-back" href="{escape(href_fn(route_path("work", lang)))}"><span aria-hidden="true">←</span> {escape(t["work_back"])}</a>
+      <div class="eyebrow">0{brand_idx + 1} · {escape(bl["scope"])}</div>
+      <h1 class="case-title">{escape(brand["name"])}</h1>
+      <p class="case-summary">{escape(bl["summary"])}</p>
+    </div>
+    <div class="case-hero-media">
+      <img src="{asset_fn("images/" + brand["image"])}" alt="{escape(brand["name"])} — {escape(bl["scope"])}">
+    </div>
   </div>
 </section>
 
@@ -458,29 +476,47 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     netlify_hidden = '<input type="hidden" name="form-name" value="lumiere-enquiry">' if cfg.get("netlify_forms") else ""
     preview_notice = f'<div class="form-notice">{escape(t["form_preview_notice"])}</div>' if form_mode == "preview_download" else ""
 
+    aside_title = "Starting a conversation" if lang == "en" else "咨询前只需准备"
+    aside_rows = (
+        [
+            ("Base", "Melbourne, Australia"),
+            ("Markets", "Australia & Asia"),
+            ("Languages", "English & 中文"),
+            ("Scope", "Defined project or staged retainer"),
+        ]
+        if lang == "en"
+        else [
+            ("所在地", "澳大利亚墨尔本"),
+            ("覆盖市场", "澳洲与亚洲"),
+            ("工作语言", "英文 & 中文"),
+            ("合作方式", "单项评估落地或阶段陪伴"),
+        ]
+    )
+    aside_li = "".join(f"<li><span>{escape(k)}</span><span>{escape(v)}</span></li>" for k, v in aside_rows)
+
     return f"""
-<div class="contact-stage-wrap">
-  <section class="contact-cinema" aria-label="{escape(t["contact_kicker"])}">
-    <canvas class="cinema-canvas" aria-hidden="true"></canvas>
-    <div class="cinema-top">{escape(t["contact_stage_eyebrow"])}</div>
-    <div class="cinema-mid">
-      <h1 class="cinema-title">{escape(t["contact_h1"])}</h1>
+<section class="contact-hero">
+  <div class="wrap contact-hero-grid">
+    <div>
+      <div class="eyebrow">{escape(t["contact_kicker"])}</div>
+      <h1>{escape(t["contact_h1"])}</h1>
+      <p class="contact-hero-lead">{escape(t["contact_body"])}</p>
+      <p class="contact-hero-loc">{escape(t["contact_loc"])}</p>
     </div>
-    <div class="cinema-bot">
-      <button type="button" class="cinema-contact-btn">
-        <span>{escape(t["contact_btn"])}</span>
-        <span class="pink-arrow" aria-hidden="true">↓</span>
-      </button>
+    <div class="contact-hero-media">
+      <img src="{asset_fn("images/atmosphere-01-flower.jpg")}" alt="Lumière Australia — Melbourne">
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
     <aside class="contact-aside">
-      <div class="eyebrow">{escape(t["contact_kicker"])}</div>
-      <p class="contact-lead">{escape(t["contact_body"])}</p>
-      <p class="contact-location">{escape(t["contact_loc"])}</p>
+      <div class="contact-aside-card">
+        <div class="eyebrow">{escape(t["contact_stage_eyebrow"])}</div>
+        <h2>{escape(aside_title)}</h2>
+        <ul class="contact-aside-list">{aside_li}</ul>
+      </div>
     </aside>
 
     <form class="enquiry-form" novalidate
@@ -491,21 +527,25 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       data-msg-preview-ready="{escape(t["form_preview_ready"])}"{netlify_attr}>
       {netlify_hidden}
       {preview_notice}
-      <div class="form-field">
-        <label for="f-name-{lang}">{escape(f["name"])} *</label>
-        <input id="f-name-{lang}" name="name" type="text" autocomplete="name" required maxlength="160" placeholder="{escape(ph["name"])}">
+      <div class="form-row-two">
+        <div class="form-field">
+          <label for="f-name-{lang}">{escape(f["name"])} *</label>
+          <input id="f-name-{lang}" name="name" type="text" autocomplete="name" required maxlength="160" placeholder="{escape(ph["name"])}">
+        </div>
+        <div class="form-field">
+          <label for="f-email-{lang}">{escape(f["email"])} *</label>
+          <input id="f-email-{lang}" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="{escape(ph["email"])}">
+        </div>
       </div>
-      <div class="form-field">
-        <label for="f-email-{lang}">{escape(f["email"])} *</label>
-        <input id="f-email-{lang}" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="{escape(ph["email"])}">
-      </div>
-      <div class="form-field">
-        <label for="f-company-{lang}">{escape(f["company"])} *</label>
-        <input id="f-company-{lang}" name="company" type="text" autocomplete="organization" required maxlength="200" placeholder="{escape(ph["company"])}">
-      </div>
-      <div class="form-field">
-        <label for="f-website-{lang}">{escape(f["website"])}</label>
-        <input id="f-website-{lang}" name="website" type="url" maxlength="300" placeholder="{escape(ph["website"])}">
+      <div class="form-row-two">
+        <div class="form-field">
+          <label for="f-company-{lang}">{escape(f["company"])} *</label>
+          <input id="f-company-{lang}" name="company" type="text" autocomplete="organization" required maxlength="200" placeholder="{escape(ph["company"])}">
+        </div>
+        <div class="form-field">
+          <label for="f-website-{lang}">{escape(f["website"])}</label>
+          <input id="f-website-{lang}" name="website" type="url" maxlength="300" placeholder="{escape(ph["website"])}">
+        </div>
       </div>
       <div class="form-field">
         <label for="f-message-{lang}">{escape(f["message"])} *</label>
@@ -514,7 +554,7 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       <div class="form-actions">
         <button type="submit" class="submit-btn">
           <span>{escape(t["form_submit"])}</span>
-          <span class="pink-arrow" aria-hidden="true">→</span>
+          <span class="submit-arrow" aria-hidden="true">→</span>
         </button>
         <button type="button" class="download-brief-btn">{escape(t["form_download"])} ↓</button>
       </div>
@@ -556,19 +596,16 @@ def render_shell(
         cur = ' aria-current="page"' if k == active_nav_key else ""
         nav_links.append(f'<a href="{escape(route_path(k, lang))}"{cur}>{escape(lbl)}</a>')
 
-    # Footer Group 1 (Primary editorial serif stack: Home, Services, Selected Work)
-    g1_keys = ["home", "services", "work"]
-    # Footer Group 2 (Secondary row next to Work-with-us pill: About, Contact)
-    g2_keys = ["about", "contact"]
+    # Footer Group 1: All 5 peer primary pages in ONE unified hierarchy
     page_map = {k: (label_en if lang == "en" else label_zh) for k, _, label_en, label_zh in PAGES}
-
-    f_group1 = "".join(
+    f_pages = "".join(
         f'<a href="{escape(route_path(k, lang))}"{aria_cur(k == active_nav_key)}>{escape(page_map[k])}</a>'
-        for k in g1_keys
+        for k, _, _, _ in PAGES
     )
-    f_group2 = "".join(
-        f'<a href="{escape(route_path(k, lang))}"{aria_cur(k == active_nav_key)}>{escape(page_map[k])}</a>'
-        for k in g2_keys
+    # Footer Group 2: All 4 peer services in their own unified hierarchy
+    f_services = "".join(
+        f'<a href="{escape(route_path("services", lang))}#{escape(svc["id"])}">{escape(svc["num"])} · {escape(svc["title"])}</a>'
+        for svc in t["services"]
     )
 
     pub_email = cfg.get("public_enquiry_email")
@@ -599,7 +636,7 @@ def render_shell(
   <link rel="icon" href="{asset_fn("logo-black.svg")}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,700;0,800;1,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{asset_fn("styles.css")}">
 </head>
 <body class="{body_cls}" data-page="{page_key}">
@@ -637,27 +674,32 @@ def render_shell(
             {render_brand_logo(asset_fn, white=True)}
           </a>
           <p class="footer-tagline">{escape(t["footer_tagline"])}</p>
-        </div>
-
-        <div class="footer-nav-area">
-          <nav class="footer-group-primary footer-dim-group" aria-label="Primary footer navigation">
-            {f_group1}
-          </nav>
-          <div class="footer-secondary-bar">
+          <div class="footer-wwu-wrap">
             <a class="wwu-pill" href="{escape(wwu_href)}">
               <span class="wwu-default">{escape(t["footer_wwu"])}</span>
               <span class="wwu-reveal">{escape(wwu_reveal)}</span>
             </a>
-            <nav class="footer-group-secondary footer-dim-group" aria-label="Secondary footer navigation">
-              {f_group2}
-            </nav>
           </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-heading">{escape(t["footer_nav_heading"])}</div>
+          <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
+            {f_pages}
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-heading">{escape(t["footer_svc_heading"])}</div>
+          <nav class="footer-nav-list footer-services-list footer-dim-group" aria-label="Footer capabilities">
+            {f_services}
+          </nav>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia · {escape(t["footer_loc"])}</span>
-        <a class="back-top" href="#main-content"><span>{escape(t["footer_top"])}</span> <span class="chevron" aria-hidden="true">^</span></a>
+        <a class="back-top" href="#main-content"><span>{escape(t["footer_top"])}</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
@@ -830,11 +872,23 @@ def build_single_file_preview(cfg: dict) -> Path:
             "en": {k: f"#{route_path(k, 'en')}" for k, _, _, _ in PAGES},
             "zh": {k: f"#{route_path(k, 'zh')}" for k, _, _, _ in PAGES},
         },
+        "svcRoutes": {
+            "en": [
+                {"label": f'{s["num"]} · {s["title"]}', "href": f'#/services/--{s["id"]}'}
+                for s in CONTENT["en"]["services"]
+            ],
+            "zh": [
+                {"label": f'{s["num"]} · {s["title"]}', "href": f'#/zh/services/--{s["id"]}'}
+                for s in CONTENT["zh"]["services"]
+            ],
+        },
         "chrome": {
             "en": {
                 "menu": CONTENT["en"]["menu"],
                 "close": CONTENT["en"]["close"],
                 "tagline": CONTENT["en"]["footer_tagline"],
+                "navHead": CONTENT["en"]["footer_nav_heading"],
+                "svcHead": CONTENT["en"]["footer_svc_heading"],
                 "wwu": CONTENT["en"]["footer_wwu"],
                 "wwuReveal": cfg.get("public_enquiry_email") or CONTENT["en"]["footer_wwu_hover_fallback"],
                 "wwuHref": f'mailto:{cfg["public_enquiry_email"]}' if cfg.get("public_enquiry_email") else "#/contact/",
@@ -845,6 +899,8 @@ def build_single_file_preview(cfg: dict) -> Path:
                 "menu": CONTENT["zh"]["menu"],
                 "close": CONTENT["zh"]["close"],
                 "tagline": CONTENT["zh"]["footer_tagline"],
+                "navHead": CONTENT["zh"]["footer_nav_heading"],
+                "svcHead": CONTENT["zh"]["footer_svc_heading"],
                 "wwu": CONTENT["zh"]["footer_wwu"],
                 "wwuReveal": cfg.get("public_enquiry_email") or CONTENT["zh"]["footer_wwu_hover_fallback"],
                 "wwuHref": f'mailto:{cfg["public_enquiry_email"]}' if cfg.get("public_enquiry_email") else "#/zh/contact/",
@@ -859,13 +915,13 @@ def build_single_file_preview(cfg: dict) -> Path:
         f'<a href="#{route_path(k, "en")}" data-nav-key="{k}"{aria_cur(k == "home")}>{escape(en_l)}</a>'
         for k, _, en_l, _ in PAGES
     )
-    f_g1 = "".join(
+    f_pages_spa = "".join(
         f'<a href="#{route_path(k, "en")}" data-nav-key="{k}"{aria_cur(k == "home")}>{escape(nav_labels["en"][k])}</a>'
-        for k in ("home", "services", "work")
+        for k, _, _, _ in PAGES
     )
-    f_g2 = "".join(
-        f'<a href="#{route_path(k, "en")}" data-nav-key="{k}">{escape(nav_labels["en"][k])}</a>'
-        for k in ("about", "contact")
+    f_svcs_spa = "".join(
+        f'<a href="{escape(item["href"])}" data-svc-idx="{idx}">{escape(item["label"])}</a>'
+        for idx, item in enumerate(nav_labels["svcRoutes"]["en"])
     )
 
     spa_html = f"""<!doctype html>
@@ -879,7 +935,7 @@ def build_single_file_preview(cfg: dict) -> Path:
   <link rel="icon" href="{uri_cache["logo-black.svg"]}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,700;0,800;1,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <style>{css}</style>
 </head>
 <body class="lang-en" data-page="home">
@@ -917,25 +973,29 @@ def build_single_file_preview(cfg: dict) -> Path:
             {render_brand_logo(asset_fn, white=True)}
           </a>
           <p class="footer-tagline" id="footer-tagline">{escape(t_en["footer_tagline"])}</p>
-        </div>
-        <div class="footer-nav-area">
-          <nav class="footer-group-primary footer-dim-group" aria-label="Primary footer navigation">
-            {f_g1}
-          </nav>
-          <div class="footer-secondary-bar">
+          <div class="footer-wwu-wrap">
             <a class="wwu-pill" id="footer-wwu" href="#/contact/">
               <span class="wwu-default" id="footer-wwu-default">{escape(t_en["footer_wwu"])}</span>
               <span class="wwu-reveal" id="footer-wwu-reveal">{escape(nav_labels["chrome"]["en"]["wwuReveal"])}</span>
             </a>
-            <nav class="footer-group-secondary footer-dim-group" aria-label="Secondary footer navigation">
-              {f_g2}
-            </nav>
           </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-heading" id="footer-nav-head">{escape(t_en["footer_nav_heading"])}</div>
+          <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
+            {f_pages_spa}
+          </nav>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-heading" id="footer-svc-head">{escape(t_en["footer_svc_heading"])}</div>
+          <nav class="footer-nav-list footer-services-list footer-dim-group" aria-label="Footer capabilities">
+            {f_svcs_spa}
+          </nav>
         </div>
       </div>
       <div class="footer-bottom">
         <span id="footer-copy">© 2026 Lumière Australia · {escape(t_en["footer_loc"])}</span>
-        <a class="back-top" href="#main-content"><span id="footer-top-label">{escape(t_en["footer_top"])}</span> <span class="chevron" aria-hidden="true">^</span></a>
+        <a class="back-top" href="#main-content"><span id="footer-top-label">{escape(t_en["footer_top"])}</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
@@ -1009,6 +1069,14 @@ def build_single_file_preview(cfg: dict) -> Path:
       toggle.textContent = ch.menu;
 
       document.getElementById('footer-tagline').textContent = ch.tagline;
+      document.getElementById('footer-nav-head').textContent = ch.navHead;
+      document.getElementById('footer-svc-head').textContent = ch.svcHead;
+      var svcLinks = document.querySelectorAll('[data-svc-idx]');
+      for (var s = 0; s < svcLinks.length; s++) {{
+        var si = +svcLinks[s].dataset.svcIdx;
+        svcLinks[s].textContent = NAV.svcRoutes[lang][si].label;
+        svcLinks[s].setAttribute('href', NAV.svcRoutes[lang][si].href);
+      }}
       document.getElementById('footer-wwu').setAttribute('href', ch.wwuHref);
       document.getElementById('footer-wwu-default').textContent = ch.wwu;
       document.getElementById('footer-wwu-reveal').textContent = ch.wwuReveal;

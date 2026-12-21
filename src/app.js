@@ -8,7 +8,6 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroTimer = null;
-  var cinemaRaf = null;
 
   function qs(sel, root) {
     return (root || document).querySelector(sel);
@@ -34,10 +33,10 @@
       if (hero && document.body.dataset.page === 'home') {
         var heroH = hero.offsetHeight || window.innerHeight || 700;
         header.classList.toggle('is-hidden', y < heroH * 0.42);
-        header.classList.toggle('is-full', y > heroH + 300);
+        header.classList.remove('is-full');
       } else {
         header.classList.remove('is-hidden');
-        header.classList.toggle('is-full', y > 96);
+        header.classList.remove('is-full');
       }
     }
 
@@ -111,7 +110,7 @@
       if (playing && slides.length > 1) {
         heroTimer = setInterval(function () {
           showSlide(idx + 1);
-        }, 3200);
+        }, 4800);
       }
       if (pauseBtn) {
         pauseBtn.textContent = playing ? (pauseBtn.dataset.pause || 'Pause') : (pauseBtn.dataset.play || 'Play');
@@ -265,104 +264,6 @@
     }
   }
 
-  /* 07 · Contact Page: Ambient Studio Chiaroscuro Motion Backdrop + Scroll CTA + Form */
-  function initContactCinema(root) {
-    if (cinemaRaf) {
-      cancelAnimationFrame(cinemaRaf);
-      cinemaRaf = null;
-    }
-    var stage = qs('.contact-cinema', root);
-    if (!stage) return;
-
-    var jumpBtn = qs('.cinema-contact-btn', stage);
-    var formSec = qs('.contact-form-section', root);
-    if (jumpBtn && formSec && !jumpBtn.dataset.bound) {
-      jumpBtn.dataset.bound = '1';
-      jumpBtn.addEventListener('click', function () {
-        formSec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-        var firstInput = qs('input', formSec);
-        if (firstInput) setTimeout(function () { firstInput.focus({ preventScroll: true }); }, 450);
-      });
-    }
-
-    var canvas = qs('.cinema-canvas', stage);
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var w = 0, h = 0;
-
-    function resize() {
-      var rect = stage.getBoundingClientRect();
-      w = Math.max(320, Math.min(960, Math.floor(rect.width * 0.6)));
-      h = Math.max(240, Math.min(640, Math.floor(rect.height * 0.6)));
-      canvas.width = w;
-      canvas.height = h;
-    }
-    resize();
-
-    function drawFrame(t) {
-      ctx.fillStyle = '#0b0908';
-      ctx.fillRect(0, 0, w, h);
-
-      // Drifting warm ivory & deep bronze studio light folds (16mm editorial lighting aesthetic)
-      var beams = [
-        {
-          x: w * (0.32 + 0.16 * Math.sin(t * 0.00042)),
-          y: h * (0.44 + 0.14 * Math.cos(t * 0.00031)),
-          r: Math.max(w, h) * 0.62,
-          c0: 'rgba(182, 134, 92, 0.24)',
-          c1: 'rgba(11, 9, 8, 0)'
-        },
-        {
-          x: w * (0.72 + 0.15 * Math.cos(t * 0.00036)),
-          y: h * (0.52 + 0.18 * Math.sin(t * 0.00048)),
-          r: Math.max(w, h) * 0.54,
-          c0: 'rgba(236, 222, 202, 0.15)',
-          c1: 'rgba(11, 9, 8, 0)'
-        },
-        {
-          x: w * (0.5 + 0.2 * Math.sin(t * 0.00025 + 1.4)),
-          y: h * (0.78 + 0.1 * Math.cos(t * 0.00039)),
-          r: Math.max(w, h) * 0.48,
-          c0: 'rgba(231, 84, 128, 0.08)',
-          c1: 'rgba(11, 9, 8, 0)'
-        }
-      ];
-
-      ctx.globalCompositeOperation = 'screen';
-      for (var i = 0; i < beams.length; i++) {
-        var b = beams[i];
-        var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-        g.addColorStop(0, b.c0);
-        g.addColorStop(1, b.c1);
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-      }
-
-      // Soft diagonal silk light veil
-      ctx.save();
-      ctx.translate(w * 0.5, h * 0.5);
-      ctx.rotate(-0.32 + 0.05 * Math.sin(t * 0.0002));
-      var band = ctx.createLinearGradient(-w * 0.5, -h * 0.5, w * 0.5, h * 0.5);
-      band.addColorStop(0, 'rgba(250, 248, 244, 0)');
-      band.addColorStop(0.48, 'rgba(250, 248, 244, 0.06)');
-      band.addColorStop(0.55, 'rgba(196, 148, 102, 0.09)');
-      band.addColorStop(1, 'rgba(250, 248, 244, 0)');
-      ctx.fillStyle = band;
-      ctx.fillRect(-w, -h, w * 2, h * 2);
-      ctx.restore();
-      ctx.globalCompositeOperation = 'source-over';
-    }
-
-    drawFrame(1200);
-    if (!reduceMotion) {
-      var loop = function (now) {
-        drawFrame(now);
-        cinemaRaf = requestAnimationFrame(loop);
-      };
-      cinemaRaf = requestAnimationFrame(loop);
-    }
-  }
-
   function initContactForm(root) {
     var form = qs('.enquiry-form', root);
     if (!form || form.dataset.bound) return;
@@ -469,7 +370,6 @@
     initImpactScroll(root);
     initProcessSteps(root);
     initServicesAccordion(root);
-    initContactCinema(root);
     initContactForm(root);
     initBackToTop();
   }

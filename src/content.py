@@ -21,6 +21,7 @@ BRANDS = [
         "image": "atmosphere-01-flower.jpg",
         "en": {
             "scope": "Brand incubation & growth",
+            "tags": ["Positioning", "Product & offer", "Channel roadmap"],
             "summary": "Connecting positioning, product and offer design, sales channels and commercial priorities in one growth plan.",
             "quad": [
                 ("Context", "An emerging consumer brand shaping its commercial foundation and next stage of growth across Australia and Asia."),
@@ -31,6 +32,7 @@ BRANDS = [
         },
         "zh": {
             "scope": "品牌孵化与增长",
+            "tags": ["品牌定位", "产品与销售方案", "渠道增长路线"],
             "summary": "把定位、产品与销售方案、渠道和商业重点放在同一份增长计划里。",
             "quad": [
                 ("项目背景", "面向澳洲与亚洲市场的新兴消费品牌，需要梳理商业基础并规划下一阶段的增长路径。"),
@@ -47,6 +49,7 @@ BRANDS = [
         "image": "atmosphere-02-silk.jpg",
         "en": {
             "scope": "Australia market entry",
+            "tags": ["Category demand", "Price benchmark", "Pilot design"],
             "summary": "From category research to a focused pilot before committing stock or wider marketing budget.",
             "quad": [
                 ("Context", "A lifestyle label evaluating whether and how to enter the Australian market."),
@@ -57,6 +60,7 @@ BRANDS = [
         },
         "zh": {
             "scope": "澳洲市场进入评估",
+            "tags": ["品类需求梳理", "竞品定价对照", "首轮试点方案"],
             "summary": "从调研到小范围试点，在备货或大规模推广前先验证核心假设。",
             "quad": [
                 ("项目背景", "正在评估澳洲是不是合适下一站市场的生活方式品牌。"),
@@ -69,10 +73,11 @@ BRANDS = [
     {
         "slug": "bowwloo",
         "name": "Bowwloo",
-        "font_class": "f-bold",
+        "font_class": "f-serif",
         "image": "atmosphere-03-veil.jpg",
         "en": {
             "scope": "Creator campaigns & PR",
+            "tags": ["Creator fit", "Content briefs", "Instagram & RedNote"],
             "summary": "Matching creators to the right audience with briefs that are clear to execute and measure.",
             "quad": [
                 ("Context", "A growing lifestyle brand building credible creator collaborations across Instagram and Xiaohongshu."),
@@ -83,6 +88,7 @@ BRANDS = [
         },
         "zh": {
             "scope": "达人合作与品牌传播",
+            "tags": ["受众达人匹配", "内容 Brief", "Instagram & 小红书"],
             "summary": "按受众匹配合适创作者，让内容 brief 清晰好执行、产出可衡量。",
             "quad": [
                 ("项目背景", "希望通过 Instagram 与小红书等渠道建立真实受众连接的成长型生活方式品牌。"),
@@ -95,10 +101,11 @@ BRANDS = [
     {
         "slug": "amo-lumie",
         "name": "Amo Lumie",
-        "font_class": "f-light",
+        "font_class": "f-serif",
         "image": "atmosphere-04-bokeh.jpg",
         "en": {
             "scope": "Integrated marketing",
+            "tags": ["Customer journey", "Channel sync", "Local touchpoints"],
             "summary": "Pop-ups, retail touchpoints and digital campaigns coordinated around one shared commercial goal.",
             "quad": [
                 ("Context", "A consumer brand ready to reach customers across both online channels and local in-person touchpoints."),
@@ -109,6 +116,7 @@ BRANDS = [
         },
         "zh": {
             "scope": "整合营销与本地落地",
+            "tags": ["顾客转化路径", "线上线下统筹", "活动跟进衡量"],
             "summary": "围绕同一商业目标统筹线上推广、零售触点与本地活动。",
             "quad": [
                 ("项目背景", "准备在线上渠道与本地线下场景同步触达目标顾客的消费品牌。"),
@@ -121,10 +129,11 @@ BRANDS = [
     {
         "slug": "chadstone",
         "name": "Chadstone",
-        "font_class": "f-wide",
+        "font_class": "f-serif",
         "image": "atmosphere-05-figures.jpg",
         "en": {
             "scope": "Retail & local activation",
+            "tags": ["Spatial flow", "Sales & audience goals", "Post-event retention"],
             "summary": "Designing an on-site retail activation that continues working beyond the event day.",
             "quad": [
                 ("Context", "A local retail activation situated within Melbourne's premier shopping destination."),
@@ -135,6 +144,7 @@ BRANDS = [
         },
         "zh": {
             "scope": "零售活动与本地快闪",
+            "tags": ["现场动线体验", "销售与客群目标", "活动后留存跟进"],
             "summary": "一次活动不只看当天，把现场体验、销售目标与后续跟进统筹在同一计划里。",
             "quad": [
                 ("项目背景", "落地墨尔本核心商业体的线下零售展示与本地客群触达项目。"),
@@ -273,10 +283,10 @@ CONTENT = {
         "how_lead": "Define the decision, test the assumptions, and build a plan with clear owners and review points.",
         "how_hint": "Hover or select each stage to read how a project moves.",
         "how_steps": [
-            ("01", "Define the decision", "Clarify the commercial decision in front of you — market fit, target customer, pricing or channel economics — before committing activity."),
-            ("02", "Test the assumptions", "Use market evidence, competitor benchmarks and customer feedback to validate key assumptions before scaling spend."),
-            ("03", "Build the plan", "Sequence priorities, deliverables, clear owners across brand and local partners, and agreed milestones."),
-            ("04", "Review & adapt", "Track execution against explicit review points so the team knows what is working and what to adjust next."),
+            ("01", "Define the decision", "Clarify the commercial decision in front of you — market fit, target customer, pricing or channel economics — before committing activity.", "Focus · Commercial priority & scope"),
+            ("02", "Test the assumptions", "Use market evidence, competitor benchmarks and customer feedback to validate key assumptions before scaling spend.", "Focus · Evidence & pilot validation"),
+            ("03", "Build the plan", "Sequence priorities, deliverables, clear owners across brand and local partners, and agreed milestones.", "Focus · Roadmap & clear ownership"),
+            ("04", "Review & adapt", "Track execution against explicit review points so the team knows what is working and what to adjust next.", "Focus · Measured outcomes & next step"),
         ],
         # SERVICES
         "svc_kicker": "Services",
@@ -376,6 +386,8 @@ CONTENT = {
         "form_error": "Please enter your name, a valid work email, your brand or company, and what you’d like help with.",
         # FOOTER
         "footer_tagline": "A Melbourne-based consultancy for consumer and lifestyle brands across Australia and Asia.",
+        "footer_nav_heading": "Navigation",
+        "footer_svc_heading": "Capabilities",
         "footer_wwu": "Work with us",
         "footer_wwu_hover_fallback": "Start an enquiry →",
         "footer_loc": "Melbourne, Australia · English & 中文",
@@ -507,10 +519,10 @@ CONTENT = {
         "how_lead": "明确要做的决定，用市场和顾客反馈验证假设，再排出优先级、责任人与复盘节点。",
         "how_hint": "悬停或点击每一步，查看具体协作重点。",
         "how_steps": [
-            ("01", "明确要做的决定", "先把当前最核心的商业判断说清楚：进哪个市场、面向哪类顾客、如何定价与选渠道。"),
-            ("02", "验证关键假设", "在扩大预算和备货前，先用品类数据、竞品参照与真实顾客反馈检验核心假设。"),
-            ("03", "排出执行计划", "拉齐优先级、交付物、中英文品牌团队与本地伙伴各自的责任人及关键时间节点。"),
-            ("04", "跟进与复盘节点", "按既定复盘节点追踪实际产出与转化反馈，明确下一步继续放大什么、调整什么。"),
+            ("01", "明确要做的决定", "先把当前最核心的商业判断说清楚：进哪个市场、面向哪类顾客、如何定价与选渠道。", "阶段重点 · 明确商业问题与边界"),
+            ("02", "验证关键假设", "在扩大预算和备货前，先用品类数据、竞品参照与真实顾客反馈检验核心假设。", "阶段重点 · 市场依据与小步验证"),
+            ("03", "排出执行计划", "拉齐优先级、交付物、中英文品牌团队与本地伙伴各自的责任人及关键时间节点。", "阶段重点 · 优先级与责任人对齐"),
+            ("04", "跟进与复盘节点", "按既定复盘节点追踪实际产出与转化反馈，明确下一步继续放大什么、调整什么。", "阶段重点 · 节点复盘与下步决策"),
         ],
         # SERVICES
         "svc_kicker": "服务",
@@ -610,6 +622,8 @@ CONTENT = {
         "form_error": "请完整填写姓名、有效的工作邮箱、品牌或公司，以及希望我们协助的事项。",
         # FOOTER
         "footer_tagline": "立足墨尔本，专注消费与生活方式品牌的商业与品牌顾问公司。",
+        "footer_nav_heading": "页面导航",
+        "footer_svc_heading": "核心服务",
         "footer_wwu": "与我们合作",
         "footer_wwu_hover_fallback": "发起项目咨询 →",
         "footer_loc": "澳大利亚墨尔本 · English & 中文",
