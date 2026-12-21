@@ -609,16 +609,11 @@ def render_shell(
         cur = ' aria-current="page"' if k == active_nav_key else ""
         nav_links.append(f'<a href="{escape(route_path(k, lang))}"{cur}>{escape(lbl)}</a>')
 
-    # Footer Group 1: All 5 peer primary pages in ONE unified hierarchy
+    # Footer: Navigation (all 5 peer primary pages in ONE unified hierarchy)
     page_map = {k: (label_en if lang == "en" else label_zh) for k, _, label_en, label_zh in PAGES}
     f_pages = "".join(
         f'<a href="{escape(route_path(k, lang))}"{aria_cur(k == active_nav_key)}>{escape(page_map[k])}</a>'
         for k, _, _, _ in PAGES
-    )
-    # Footer Group 2: All 4 peer services in their own unified hierarchy
-    f_services = "".join(
-        f'<a href="{escape(route_path("services", lang))}#{escape(svc["id"])}">{escape(svc["num"])} · {escape(svc["title"])}</a>'
-        for svc in t["services"]
     )
 
     pub_email = cfg.get("public_enquiry_email")
@@ -699,13 +694,6 @@ def render_shell(
           <div class="footer-col-heading">{escape(t["footer_nav_heading"])}</div>
           <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
             {f_pages}
-          </nav>
-        </div>
-
-        <div class="footer-col">
-          <div class="footer-col-heading">{escape(t["footer_svc_heading"])}</div>
-          <nav class="footer-nav-list footer-services-list footer-dim-group" aria-label="Footer capabilities">
-            {f_services}
           </nav>
         </div>
       </div>
@@ -887,23 +875,12 @@ def build_single_file_preview(cfg: dict) -> Path:
             "en": {k: f"#{route_path(k, 'en')}" for k, _, _, _ in PAGES},
             "zh": {k: f"#{route_path(k, 'zh')}" for k, _, _, _ in PAGES},
         },
-        "svcRoutes": {
-            "en": [
-                {"label": f'{s["num"]} · {s["title"]}', "href": f'#/services/--{s["id"]}'}
-                for s in CONTENT["en"]["services"]
-            ],
-            "zh": [
-                {"label": f'{s["num"]} · {s["title"]}', "href": f'#/zh/services/--{s["id"]}'}
-                for s in CONTENT["zh"]["services"]
-            ],
-        },
         "chrome": {
             "en": {
                 "menu": CONTENT["en"]["menu"],
                 "close": CONTENT["en"]["close"],
                 "tagline": CONTENT["en"]["footer_tagline"],
                 "navHead": CONTENT["en"]["footer_nav_heading"],
-                "svcHead": CONTENT["en"]["footer_svc_heading"],
                 "wwu": CONTENT["en"]["footer_wwu"],
                 "wwuReveal": cfg.get("public_enquiry_email") or CONTENT["en"]["footer_wwu_hover_fallback"],
                 "wwuHref": f'mailto:{cfg["public_enquiry_email"]}' if cfg.get("public_enquiry_email") else "#/contact/",
@@ -915,7 +892,6 @@ def build_single_file_preview(cfg: dict) -> Path:
                 "close": CONTENT["zh"]["close"],
                 "tagline": CONTENT["zh"]["footer_tagline"],
                 "navHead": CONTENT["zh"]["footer_nav_heading"],
-                "svcHead": CONTENT["zh"]["footer_svc_heading"],
                 "wwu": CONTENT["zh"]["footer_wwu"],
                 "wwuReveal": cfg.get("public_enquiry_email") or CONTENT["zh"]["footer_wwu_hover_fallback"],
                 "wwuHref": f'mailto:{cfg["public_enquiry_email"]}' if cfg.get("public_enquiry_email") else "#/zh/contact/",
@@ -933,10 +909,6 @@ def build_single_file_preview(cfg: dict) -> Path:
     f_pages_spa = "".join(
         f'<a href="#{route_path(k, "en")}" data-nav-key="{k}"{aria_cur(k == "home")}>{escape(nav_labels["en"][k])}</a>'
         for k, _, _, _ in PAGES
-    )
-    f_svcs_spa = "".join(
-        f'<a href="{escape(item["href"])}" data-svc-idx="{idx}">{escape(item["label"])}</a>'
-        for idx, item in enumerate(nav_labels["svcRoutes"]["en"])
     )
 
     spa_html = f"""<!doctype html>
@@ -999,12 +971,6 @@ def build_single_file_preview(cfg: dict) -> Path:
           <div class="footer-col-heading" id="footer-nav-head">{escape(t_en["footer_nav_heading"])}</div>
           <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
             {f_pages_spa}
-          </nav>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-heading" id="footer-svc-head">{escape(t_en["footer_svc_heading"])}</div>
-          <nav class="footer-nav-list footer-services-list footer-dim-group" aria-label="Footer capabilities">
-            {f_svcs_spa}
           </nav>
         </div>
       </div>
@@ -1085,13 +1051,6 @@ def build_single_file_preview(cfg: dict) -> Path:
 
       document.getElementById('footer-tagline').textContent = ch.tagline;
       document.getElementById('footer-nav-head').textContent = ch.navHead;
-      document.getElementById('footer-svc-head').textContent = ch.svcHead;
-      var svcLinks = document.querySelectorAll('[data-svc-idx]');
-      for (var s = 0; s < svcLinks.length; s++) {{
-        var si = +svcLinks[s].dataset.svcIdx;
-        svcLinks[s].textContent = NAV.svcRoutes[lang][si].label;
-        svcLinks[s].setAttribute('href', NAV.svcRoutes[lang][si].href);
-      }}
       document.getElementById('footer-wwu').setAttribute('href', ch.wwuHref);
       document.getElementById('footer-wwu-default').textContent = ch.wwu;
       document.getElementById('footer-wwu-reveal').textContent = ch.wwuReveal;

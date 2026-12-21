@@ -2047,9 +2047,6 @@ html {
 .footer-main > *:nth-child(2) {
   justify-self: end;
 }
-.footer-main > *:nth-child(3) {
-  display: none;
-}
 
 /* ---------- Dedicated Chinese Typography System (decoupled from English scale/measure) ---------- */
 body.lang-zh {
