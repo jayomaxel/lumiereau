@@ -1,0 +1,15 @@
+{
+  "status": "preview",
+  "site_url": "https://lumiereaustralia.com.au",
+  "registered_domains": [
+    "lumiereaustralia.com.au",
+    "lumiereaustralia.site"
+  ],
+  "primary_domain_confirmed": false,
+  "allow_indexing": false,
+  "public_enquiry_email": null,
+  "form_mode": "preview_download",
+  "form_endpoint": null,
+  "netlify_forms": false,
+  "show_authorized_brands": true
+}
