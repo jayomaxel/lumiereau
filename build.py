@@ -1023,6 +1023,20 @@ def build_single_file_preview(cfg: dict) -> Path:
       var key = imgs[m].getAttribute('src').slice(10);
       if (ASSETS[key]) imgs[m].setAttribute('src', ASSETS[key]);
     }}
+    var vids = document.querySelectorAll('video');
+    for (var v = 0; v < vids.length; v++) {{
+      var poster = vids[v].getAttribute('poster') || '';
+      if (poster.indexOf('__ASSET__:') === 0 && ASSETS[poster.slice(10)]) vids[v].setAttribute('poster', ASSETS[poster.slice(10)]);
+      var srcs = vids[v].querySelectorAll('source[src^="__ASSET__:"]');
+      for (var s2 = 0; s2 < srcs.length; s2++) {{
+        var k2 = srcs[s2].getAttribute('src').slice(10);
+        if (ASSETS[k2]) srcs[s2].setAttribute('src', ASSETS[k2]);
+      }}
+      vids[v].muted = true;
+      vids[v].load();
+      var pp = vids[v].play();
+      if (pp && pp.catch) pp.catch(function(){{}});
+    }}
     var META = {json.dumps(meta_map, ensure_ascii=False)};
     var NAV = {json.dumps(nav_labels, ensure_ascii=False)};
     function normalizeHash() {{
