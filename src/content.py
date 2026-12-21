@@ -22,7 +22,7 @@ BRANDS = [
         "en": {
             "scope": "Brand incubation & growth",
             "tags": ["Positioning", "Product & offer", "Channel roadmap"],
-            "summary": "Connecting positioning, product and offer design, sales channels and commercial priorities in one growth plan.",
+            "summary": "Positioning, product and channels in one growth plan.",
             "quad": [
                 ("Context", "An emerging consumer brand shaping its commercial foundation and next stage of growth across Australia and Asia."),
                 ("Challenge", "Clarifying who the product is for, how the offer should be priced and structured, and which channels deserve focus first."),
@@ -33,7 +33,7 @@ BRANDS = [
         "zh": {
             "scope": "品牌孵化与增长",
             "tags": ["品牌定位", "产品与销售方案", "渠道增长路线"],
-            "summary": "把定位、产品与销售方案、渠道和商业重点放在同一份增长计划里。",
+            "summary": "定位、产品与渠道，一份增长计划。",
             "quad": [
                 ("项目背景", "面向澳洲与亚洲市场的新兴消费品牌，需要梳理商业基础并规划下一阶段的增长路径。"),
                 ("核心挑战", "明确产品卖给谁、产品与销售方案如何匹配定位与价位，以及现阶段优先投入哪些渠道。"),
@@ -50,7 +50,7 @@ BRANDS = [
         "en": {
             "scope": "Australia market entry",
             "tags": ["Category demand", "Price benchmark", "Pilot design"],
-            "summary": "From category research to a focused pilot before committing stock or wider marketing budget.",
+            "summary": "Research to a focused pilot, before you commit.",
             "quad": [
                 ("Context", "A lifestyle label evaluating whether and how to enter the Australian market."),
                 ("Challenge", "Testing local category demand, competitor positioning and channel fit without over-committing inventory upfront."),
@@ -61,7 +61,7 @@ BRANDS = [
         "zh": {
             "scope": "澳洲市场进入评估",
             "tags": ["品类需求梳理", "竞品定价对照", "首轮试点方案"],
-            "summary": "从调研到小范围试点，在备货或大规模推广前先验证核心假设。",
+            "summary": "先调研试点，再决定投入。",
             "quad": [
                 ("项目背景", "正在评估澳洲是不是合适下一站市场的生活方式品牌。"),
                 ("核心挑战", "在不盲目压货和铺开投放的前提下，看清本地品类需求、竞品格局与渠道切入口。"),
@@ -78,7 +78,7 @@ BRANDS = [
         "en": {
             "scope": "Creator campaigns & PR",
             "tags": ["Creator fit", "Content briefs", "Instagram & RedNote"],
-            "summary": "Matching creators to the right audience with briefs that are clear to execute and measure.",
+            "summary": "The right creators, briefs that deliver.",
             "quad": [
                 ("Context", "A growing lifestyle brand building credible creator collaborations across Instagram and Xiaohongshu."),
                 ("Challenge", "Moving beyond vanity reach to find creators who genuinely fit the audience and can deliver usable content."),
@@ -89,7 +89,7 @@ BRANDS = [
         "zh": {
             "scope": "达人合作与品牌传播",
             "tags": ["受众达人匹配", "内容 Brief", "Instagram & 小红书"],
-            "summary": "按受众匹配合适创作者，让内容 brief 清晰好执行、产出可衡量。",
+            "summary": "找对创作者，brief 清晰可交付。",
             "quad": [
                 ("项目背景", "希望通过 Instagram 与小红书等渠道建立真实受众连接的成长型生活方式品牌。"),
                 ("核心挑战", "跳出单纯看粉丝量与曝光数的误区，找到真正契合品牌语境并能稳定交付内容的创作者。"),
@@ -106,7 +106,7 @@ BRANDS = [
         "en": {
             "scope": "Integrated marketing",
             "tags": ["Customer journey", "Channel sync", "Local touchpoints"],
-            "summary": "Pop-ups, retail touchpoints and digital campaigns coordinated around one shared commercial goal.",
+            "summary": "Online and on-site, around one goal.",
             "quad": [
                 ("Context", "A consumer brand ready to reach customers across both online channels and local in-person touchpoints."),
                 ("Challenge", "Keeping digital campaigns, content and local activations pulling in the same direction instead of running in silos."),
@@ -117,7 +117,7 @@ BRANDS = [
         "zh": {
             "scope": "整合营销与本地落地",
             "tags": ["顾客转化路径", "线上线下统筹", "活动跟进衡量"],
-            "summary": "围绕同一商业目标统筹线上推广、零售触点与本地活动。",
+            "summary": "线上线下，围绕同一目标。",
             "quad": [
                 ("项目背景", "准备在线上渠道与本地线下场景同步触达目标顾客的消费品牌。"),
                 ("核心挑战", "避免线上投放、社媒内容与线下活动各自为政，确保每次曝光都能衔接到顾客转化路径上。"),
@@ -134,7 +134,7 @@ BRANDS = [
         "en": {
             "scope": "Retail & local activation",
             "tags": ["Spatial flow", "Sales & audience goals", "Post-event retention"],
-            "summary": "Designing an on-site retail activation that continues working beyond the event day.",
+            "summary": "An activation that works beyond the day.",
             "quad": [
                 ("Context", "A local retail activation situated within Melbourne's premier shopping destination."),
                 ("Challenge", "Turning foot traffic into meaningful brand trial, sales conversations and post-visit retention."),
@@ -145,7 +145,7 @@ BRANDS = [
         "zh": {
             "scope": "零售活动与本地快闪",
             "tags": ["现场动线体验", "销售与客群目标", "活动后留存跟进"],
-            "summary": "一次活动不只看当天，把现场体验、销售目标与后续跟进统筹在同一计划里。",
+            "summary": "活动不只看当天。",
             "quad": [
                 ("项目背景", "落地墨尔本核心商业体的线下零售展示与本地客群触达项目。"),
                 ("核心挑战", "不仅要吸引自然客流停下体验，更要把当天的到访转化为明确销售与可持续留存的客群关系。"),
@@ -188,8 +188,8 @@ CONTENT = {
         "hero_play": "Play",
         "home_intro_kicker": "Lumière Australia",
         "home_intro_h2": "From the first market decision to the next stage of growth",
-        "home_lede": "Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands. We partner with emerging and growing businesses across Australia and Asia, bringing together brand incubation, market strategy and integrated marketing.",
-        "home_p2": "Whether you’re entering a new market, building a brand from scratch or finding better ways to reach customers, we help you decide what to do first and put that decision into practice.",
+        "home_lede": "A Melbourne consultancy for consumer and lifestyle brands, across Australia and Asia.",
+        "home_p2": "We help you decide what to do first — then do it.",
         "cta_services": "Explore our services",
         "cta_work": "See what the work looks like",
         "cta_contact": "Discuss your project",
@@ -210,25 +210,25 @@ CONTENT = {
             {
                 "id": "market-entry",
                 "title": "01 · Australia Market Entry Feasibility",
-                "desc": "We assess demand, competitors, pricing and channels, and give you a market recommendation and a practical first test before you commit to stock or marketing.",
+                "desc": "Demand, competitors, pricing, channels — and a first test.",
                 "image": "atmosphere-05-figures.jpg",
             },
             {
                 "id": "brand-incubation",
                 "title": "02 · Brand Incubation & Growth",
-                "desc": "We connect positioning, product and offer design, sales channels and commercial priorities in a growth plan with clear milestones.",
+                "desc": "Positioning, product and channels, with clear milestones.",
                 "image": "atmosphere-01-flower.jpg",
             },
             {
                 "id": "integrated-marketing",
                 "title": "03 · Integrated Marketing & Local Activation",
-                "desc": "We plan pop-ups, trade shows, retail activations and digital campaigns around a shared goal — covering the customer journey, channels, delivery and follow-up.",
+                "desc": "Pop-ups, retail and digital, around one goal.",
                 "image": "atmosphere-02-silk.jpg",
             },
             {
                 "id": "creator-campaigns",
                 "title": "04 · KOL/KOC, Influencer PR & Campaigns",
-                "desc": "We help match creators to your audience, shape content briefs and plan Instagram or Xiaohongshu collaborations with clear deliverables and measures.",
+                "desc": "Creators matched to your audience, on Instagram and Xiaohongshu.",
                 "image": "atmosphere-03-veil.jpg",
             },
         ],
@@ -270,7 +270,7 @@ CONTENT = {
         "about_kicker": "About",
         "about_h1": "Commercial thinking. Local execution.",
         "about_main": "Who is the product for? Where will they buy it? What will it cost to reach them? We start with those questions before recommending a campaign or a channel. Based in Melbourne, we work across Australia and Asia in English and Chinese, helping brand teams and local partners stay aligned from planning through to delivery.",
-        "about_sub": "Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands. We partner with emerging and growing businesses across Australia and Asia, bringing together brand incubation, market strategy and integrated marketing.",
+        "about_sub": "A Melbourne consultancy for consumer and lifestyle brands, across Australia and Asia.",
         "about_qs_kicker": "First principles",
         "about_qs_h2": "Three commercial questions before any channel.",
         "about_qs": [
@@ -297,14 +297,14 @@ CONTENT = {
                 "num": "01",
                 "id": "market-entry",
                 "title": "Australia Market Entry Feasibility",
-                "body": "For teams deciding whether Australia is the right next market. We assess demand, competitors, pricing and channels, and give you a market recommendation and a practical first test before you commit to stock or marketing.",
+                "body": "For teams deciding whether Australia is the right next market. Demand, competitors, pricing, channels — and a first test.",
                 "tags": ["Demand & category", "Competitors & pricing", "Channel shortlist", "First pilot design"],
             },
             {
                 "num": "02",
                 "id": "brand-incubation",
                 "title": "Brand Incubation & Growth",
-                "body": "For early-stage and growing brands. We connect positioning, product and offer design, sales channels and commercial priorities in a growth plan with clear milestones.",
+                "body": "For early-stage and growing brands. Positioning, product and channels, with clear milestones.",
                 "tags": ["Positioning", "Product & offer design", "Sales channels", "Growth milestones"],
             },
             {
@@ -318,7 +318,7 @@ CONTENT = {
                 "num": "04",
                 "id": "creator-campaigns",
                 "title": "KOL/KOC, Influencer PR & Campaigns",
-                "body": "For brands looking for the right creators, not just reach. We help match creators to your audience, shape content briefs and plan Instagram or Xiaohongshu collaborations with clear deliverables and measures.",
+                "body": "For brands looking for the right creators, not just reach. Creators matched to your audience, on Instagram and Xiaohongshu.",
                 "tags": ["Creator matching", "Content briefs", "Instagram & Xiaohongshu", "Deliverables & measures"],
             },
         ],
@@ -410,7 +410,7 @@ CONTENT = {
             "contact": "联系我们 — Lumière Australia",
         },
         "descriptions": {
-            "home": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，把品牌孵化、市场策略和整合营销放在同一套增长计划里。",
+            "home": "立足墨尔本，服务澳洲与亚洲的消费与生活方式品牌。",
             "about": "从商业判断出发，把事情落地。团队立足墨尔本，以中英文在澳洲和亚洲协作，让品牌团队与本地伙伴从制定方案到执行都对齐重点。",
             "services": "下一步怎么走，决定你需要哪种支持：澳洲市场进入评估、品牌孵化与增长、整合营销与本地落地、达人合作与品牌传播。",
             "work": "项目是怎样落地的：涵盖市场进入、品牌孵化、零售活动与达人合作的推进框架与重点工作。",
@@ -424,8 +424,8 @@ CONTENT = {
         "hero_play": "播放",
         "home_intro_kicker": "Lumière Australia",
         "home_intro_h2": "从判断市场机会，到推动下一阶段增长",
-        "home_lede": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，把品牌孵化、市场策略和整合营销放在同一套增长计划里。",
-        "home_p2": "无论是进入新市场、从零搭建品牌，还是寻找更有效的获客方式，我们先帮你决定哪一步最值得做，再把它变成团队能执行的计划。",
+        "home_lede": "立足墨尔本，服务澳洲与亚洲的消费与生活方式品牌。",
+        "home_p2": "先决定哪一步最值得做，再把它做成。",
         "cta_services": "了解服务",
         "cta_work": "查看项目方向",
         "cta_contact": "聊聊你的项目",
@@ -446,25 +446,25 @@ CONTENT = {
             {
                 "id": "market-entry",
                 "title": "01 · 澳洲市场进入评估",
-                "desc": "梳理需求、竞品、定价和渠道选择，交付入场判断与首轮验证方案，再决定是否备货或投入推广。",
+                "desc": "需求、竞品、定价、渠道，先给判断和首轮验证。",
                 "image": "atmosphere-05-figures.jpg",
             },
             {
                 "id": "brand-incubation",
                 "title": "02 · 品牌孵化与增长",
-                "desc": "把定位、产品与销售方案、渠道和上市节奏放在同一份增长路线图里，明确先做什么、如何验证。",
+                "desc": "定位、产品与渠道，一张增长路线图。",
                 "image": "atmosphere-01-flower.jpg",
             },
             {
                 "id": "integrated-marketing",
                 "title": "03 · 整合营销与本地落地",
-                "desc": "以同一目标统筹快闪、展会、零售活动和线上推广，交付触点设计、执行计划及活动后的跟进和衡量方案。",
+                "desc": "快闪、零售与线上，围绕同一目标。",
                 "image": "atmosphere-02-silk.jpg",
             },
             {
                 "id": "creator-campaigns",
                 "title": "04 · 达人合作与品牌传播",
-                "desc": "可协助达人筛选、内容 brief 与 Instagram、小红书等渠道的合作策划，明确交付和评估方式。",
+                "desc": "按受众匹配达人，Instagram 与小红书。",
                 "image": "atmosphere-03-veil.jpg",
             },
         ],
@@ -506,7 +506,7 @@ CONTENT = {
         "about_kicker": "关于我们",
         "about_h1": "从商业判断出发，把事情落地。",
         "about_main": "产品卖给谁？顾客会在哪买？获客需要投入多少？在推荐一次投放或一个渠道之前，我们先把这些问题想清楚。团队立足墨尔本，以中英文在澳洲和亚洲协作，让品牌团队与本地伙伴从制定方案到执行都对齐重点。",
-        "about_sub": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，把品牌孵化、市场策略和整合营销放在同一套增长计划里。",
+        "about_sub": "立足墨尔本，服务澳洲与亚洲的消费与生活方式品牌。",
         "about_qs_kicker": "判断前提",
         "about_qs_h2": "在讨论投放或渠道之前，先回答三个问题。",
         "about_qs": [
@@ -533,28 +533,28 @@ CONTENT = {
                 "num": "01",
                 "id": "market-entry",
                 "title": "澳洲市场进入评估",
-                "body": "适合正在判断是否进入澳洲的团队。梳理需求、竞品、定价和渠道选择，交付入场判断与首轮验证方案，再决定是否备货或投入推广。",
+                "body": "适合正在判断是否进入澳洲的团队。需求、竞品、定价、渠道，先给判断和首轮验证。",
                 "tags": ["需求与品类梳理", "竞品与定价对照", "渠道选择", "首轮验证方案"],
             },
             {
                 "num": "02",
                 "id": "brand-incubation",
                 "title": "品牌孵化与增长",
-                "body": "适合从零起步或准备进入下一阶段的品牌。把定位、产品与销售方案、渠道和上市节奏放在同一份增长路线图里，明确先做什么、如何验证。",
+                "body": "适合从零起步或准备进入下一阶段的品牌。定位、产品与渠道，一张增长路线图。",
                 "tags": ["品牌定位", "产品与销售方案", "渠道与上市节奏", "增长路线图"],
             },
             {
                 "num": "03",
                 "id": "integrated-marketing",
                 "title": "整合营销与本地落地",
-                "body": "适合准备触达顾客的品牌。以同一目标统筹快闪、展会、零售活动和线上推广，交付触点设计、执行计划及活动后的跟进和衡量方案。",
+                "body": "适合准备触达顾客的品牌。快闪、零售与线上，围绕同一目标。",
                 "tags": ["快闪与展会", "零售活动", "线上推广统筹", "活动跟进与衡量"],
             },
             {
                 "num": "04",
                 "id": "creator-campaigns",
                 "title": "达人合作与品牌传播",
-                "body": "适合想找对创作者、而不是只扩大曝光的品牌。可协助达人筛选、内容 brief 与 Instagram、小红书等渠道的合作策划，明确交付和评估方式。",
+                "body": "适合想找对创作者、而不是只扩大曝光的品牌。按受众匹配达人，Instagram 与小红书。",
                 "tags": ["达人筛选匹配", "内容 brief", "Instagram & 小红书", "交付与评估标准"],
             },
         ],

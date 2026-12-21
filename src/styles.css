@@ -382,8 +382,7 @@ header.site-header.is-full .lang-switch {
 
 /* ---------- 02 · Home Full-Screen Atmosphere Carousel ---------- */
 .hero {
-  position: sticky;
-  top: 0;
+  position: relative;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
@@ -403,7 +402,8 @@ header.site-header.is-full .lang-switch {
 .hero-slide.is-active {
   opacity: 1;
 }
-.hero-slide img {
+.hero-slide img,
+.hero-slide video {
   width: 100%;
   height: 100%;
   object-fit: cover;

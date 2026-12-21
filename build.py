@@ -88,7 +88,17 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
     slides_html = []
     dots_html = []
+    # First slide: 12s atmosphere video (landscape desktop / portrait mobile), muted autoplay loop
+    slides_html.append(
+        '<div class="hero-slide is-active">'
+        f'<video autoplay muted loop playsinline preload="auto" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="Lumière Australia atmosphere film">'
+        f'<source src="{asset_fn("images/hero-light-portrait.mp4")}" type="video/mp4" media="(max-width: 680px)">'
+        f'<source src="{asset_fn("images/hero-light-landscape.mp4")}" type="video/mp4">'
+        '</video></div>'
+    )
+    dots_html.append('<button type="button" class="is-active" aria-label="Slide 1" aria-pressed="true"><span></span></button>')
     for i, (img_name, alt_en, alt_zh) in enumerate(HERO_SLIDES):
+        i = i + 1
         active = " is-active" if i == 0 else ""
         prio = ' fetchpriority="high"' if i == 0 else ' loading="eager"'
         alt = alt_en if lang == "en" else alt_zh
@@ -727,6 +737,8 @@ def build_multi_page(cfg: dict) -> list[str]:
     shutil.copy2(ASSETS_SRC / "logo-white.svg", DIST / "assets" / "logo-white.svg")
     for img in (ASSETS_SRC / "images").glob("*.jpg"):
         shutil.copy2(img, DIST / "assets" / "images" / img.name)
+    for vid in (ASSETS_SRC / "images").glob("*.mp4"):
+        shutil.copy2(vid, DIST / "assets" / "images" / vid.name)
     shutil.copy2(SRC_DIR / "styles.css", DIST / "assets" / "styles.css")
     shutil.copy2(SRC_DIR / "app.js", DIST / "assets" / "app.js")
 
@@ -796,7 +808,7 @@ def build_multi_page(cfg: dict) -> list[str]:
 
 def data_uri(path: Path) -> str:
     ext = path.suffix.lower()
-    mime = "image/svg+xml" if ext == ".svg" else ("image/png" if ext == ".png" else "image/jpeg")
+    mime = "image/svg+xml" if ext == ".svg" else ("image/png" if ext == ".png" else ("video/mp4" if ext == ".mp4" else "image/jpeg"))
     b64 = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{b64}"
 
@@ -808,6 +820,8 @@ def build_single_file_preview(cfg: dict) -> Path:
     }
     for img in (ASSETS_SRC / "images").glob("*.jpg"):
         uri_cache[f"images/{img.name}"] = data_uri(img)
+    for vid in (ASSETS_SRC / "images").glob("*.mp4"):
+        uri_cache[f"images/{vid.name}"] = data_uri(vid)
 
     asset_fn = lambda rel: f"__ASSET__:{rel}"
     href_fn = lambda target: rel_href("/", target, spa=True)
