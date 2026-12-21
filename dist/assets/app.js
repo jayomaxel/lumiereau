@@ -33,10 +33,10 @@
       if (hero && document.body.dataset.page === 'home') {
         var heroH = hero.offsetHeight || window.innerHeight || 700;
         header.classList.toggle('is-hidden', y < heroH * 0.42);
-        header.classList.remove('is-full');
+        header.classList.toggle('is-full', y > heroH + 260);
       } else {
         header.classList.remove('is-hidden');
-        header.classList.remove('is-full');
+        header.classList.toggle('is-full', y > 96);
       }
     }
 
