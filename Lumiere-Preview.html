@@ -2005,6 +2005,22 @@ body.lang-zh .footer-pages-list {
   }
 }
 
+/* Card sections: one screen per section, gentle snap */
+html { scroll-snap-type: y proximity; }
+.hero, .intro-section, .what-section, .why-section, .impact-section, .home-closer { scroll-snap-align: start; }
+.intro-section, .why-section, .impact-section { min-height: 100svh; display: flex; align-items: center; }
+.intro-section > *, .why-section > *, .impact-section > * { width: 100%; }
+.what-section { min-height: 100svh; }
+.footer-tagline { display: none; }
+.impact-row { opacity: 0.28; }
+.impact-row.is-default-lit { opacity: 1; transform: none; }
+.impact-list:hover .impact-row { opacity: 0.28; }
+.impact-list .impact-row:hover { opacity: 1; transform: none; }
+.what-section { justify-content: center; }
+.work-card-arrow { opacity: 0.55; }
+.work-card:hover .work-card-arrow { opacity: 1; }
+.process-body { opacity: 0.85; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3081,18 +3097,15 @@ body.lang-zh .footer-pages-list {
   function initImpactScroll(root) {
     var rows = qsa('.impact-row', root);
     if (!rows.length) return;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      rows.forEach(function (r) { r.classList.add('is-lit'); });
-      return;
-    }
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-lit');
-        }
+    rows.forEach(function (r) { r.classList.remove('is-lit'); });
+    rows[0].classList.add('is-default-lit');
+    var list = rows[0].parentElement;
+    if (list && !list.dataset.impactBound) {
+      list.dataset.impactBound = '1';
+      list.addEventListener('mouseleave', function () {
+        rows.forEach(function (r, k) { r.classList.toggle('is-default-lit', k === 0); });
       });
-    }, { threshold: 0.28, rootMargin: '0px 0px -10% 0px' });
-    rows.forEach(function (r) { observer.observe(r); });
+    }
   }
 
   /* 04b · About Page Process Interactive Hover / Focus Steps */

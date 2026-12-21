@@ -192,18 +192,15 @@
   function initImpactScroll(root) {
     var rows = qsa('.impact-row', root);
     if (!rows.length) return;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      rows.forEach(function (r) { r.classList.add('is-lit'); });
-      return;
-    }
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-lit');
-        }
+    rows.forEach(function (r) { r.classList.remove('is-lit'); });
+    rows[0].classList.add('is-default-lit');
+    var list = rows[0].parentElement;
+    if (list && !list.dataset.impactBound) {
+      list.dataset.impactBound = '1';
+      list.addEventListener('mouseleave', function () {
+        rows.forEach(function (r, k) { r.classList.toggle('is-default-lit', k === 0); });
       });
-    }, { threshold: 0.28, rootMargin: '0px 0px -10% 0px' });
-    rows.forEach(function (r) { observer.observe(r); });
+    }
   }
 
   /* 04b · About Page Process Interactive Hover / Focus Steps */

@@ -1993,6 +1993,22 @@ body.lang-zh .footer-pages-list {
   }
 }
 
+/* Card sections: one screen per section, gentle snap */
+html { scroll-snap-type: y proximity; }
+.hero, .intro-section, .what-section, .why-section, .impact-section, .home-closer { scroll-snap-align: start; }
+.intro-section, .why-section, .impact-section { min-height: 100svh; display: flex; align-items: center; }
+.intro-section > *, .why-section > *, .impact-section > * { width: 100%; }
+.what-section { min-height: 100svh; }
+.footer-tagline { display: none; }
+.impact-row { opacity: 0.28; }
+.impact-row.is-default-lit { opacity: 1; transform: none; }
+.impact-list:hover .impact-row { opacity: 0.28; }
+.impact-list .impact-row:hover { opacity: 1; transform: none; }
+.what-section { justify-content: center; }
+.work-card-arrow { opacity: 0.55; }
+.work-card:hover .work-card-arrow { opacity: 1; }
+.process-body { opacity: 0.85; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
