@@ -84,21 +84,24 @@ def render_brand_logo(asset_fn, white: bool = False, extra_cls: str = "") -> str
     )
 
 
-def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
+def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_video: bool = True) -> str:
     t = CONTENT[lang]
     slides_html = []
     dots_html = []
-    # First slide: 12s atmosphere video (landscape desktop / portrait mobile), muted autoplay loop
-    slides_html.append(
-        '<div class="hero-slide is-active">'
-        f'<video autoplay muted loop playsinline preload="auto" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="Lumière Australia atmosphere film">'
-        f'<source src="{asset_fn("images/hero-light-portrait.mp4")}" type="video/mp4" media="(max-width: 680px)">'
-        f'<source src="{asset_fn("images/hero-light-landscape.mp4")}" type="video/mp4">'
-        '</video></div>'
-    )
-    dots_html.append('<button type="button" class="is-active" aria-label="Slide 1" aria-pressed="true"><span></span></button>')
-    for i, (img_name, alt_en, alt_zh) in enumerate(HERO_SLIDES):
-        i = i + 1
+    offset = 0
+    if include_video:
+        # First slide: 12s atmosphere video (played by app.js only when prefers-reduced-motion is not set)
+        slides_html.append(
+            '<div class="hero-slide is-active">'
+            f'<video muted loop playsinline preload="metadata" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="Lumière Australia atmosphere film">'
+            f'<source src="{asset_fn("images/hero-light-portrait.mp4")}" type="video/mp4" media="(max-width: 680px)">'
+            f'<source src="{asset_fn("images/hero-light-landscape.mp4")}" type="video/mp4">'
+            "</video></div>"
+        )
+        dots_html.append('<button type="button" class="is-active" aria-label="Slide 1" aria-pressed="true"><span></span></button>')
+        offset = 1
+    for idx_img, (img_name, alt_en, alt_zh) in enumerate(HERO_SLIDES):
+        i = idx_img + offset
         active = " is-active" if i == 0 else ""
         prio = ' fetchpriority="high"' if i == 0 else ' loading="eager"'
         alt = alt_en if lang == "en" else alt_zh
@@ -820,14 +823,12 @@ def build_single_file_preview(cfg: dict) -> Path:
     }
     for img in (ASSETS_SRC / "images").glob("*.jpg"):
         uri_cache[f"images/{img.name}"] = data_uri(img)
-    for vid in (ASSETS_SRC / "images").glob("*.mp4"):
-        uri_cache[f"images/{vid.name}"] = data_uri(vid)
 
     asset_fn = lambda rel: f"__ASSET__:{rel}"
     href_fn = lambda target: rel_href("/", target, spa=True)
 
     renderers = {
-        "home": render_home,
+        "home": lambda l, r, af, hf, c: render_home(l, r, af, hf, c, include_video=False),
         "about": render_about,
         "services": render_services,
         "work": render_work,
@@ -1022,20 +1023,6 @@ def build_single_file_preview(cfg: dict) -> Path:
     for (var m = 0; m < imgs.length; m++) {{
       var key = imgs[m].getAttribute('src').slice(10);
       if (ASSETS[key]) imgs[m].setAttribute('src', ASSETS[key]);
-    }}
-    var vids = document.querySelectorAll('video');
-    for (var v = 0; v < vids.length; v++) {{
-      var poster = vids[v].getAttribute('poster') || '';
-      if (poster.indexOf('__ASSET__:') === 0 && ASSETS[poster.slice(10)]) vids[v].setAttribute('poster', ASSETS[poster.slice(10)]);
-      var srcs = vids[v].querySelectorAll('source[src^="__ASSET__:"]');
-      for (var s2 = 0; s2 < srcs.length; s2++) {{
-        var k2 = srcs[s2].getAttribute('src').slice(10);
-        if (ASSETS[k2]) srcs[s2].setAttribute('src', ASSETS[k2]);
-      }}
-      vids[v].muted = true;
-      vids[v].load();
-      var pp = vids[v].play();
-      if (pp && pp.catch) pp.catch(function(){{}});
     }}
     var META = {json.dumps(meta_map, ensure_ascii=False)};
     var NAV = {json.dumps(nav_labels, ensure_ascii=False)};

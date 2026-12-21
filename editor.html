@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><title>Lumière 调节器</title>
+<style>body{margin:0;font-family:sans-serif;display:flex;height:100vh}#bar{width:270px;padding:16px;background:#171410;color:#f5efe4;box-sizing:border-box;overflow:auto}#bar button,#bar input,#bar select{width:100%;margin:5px 0;padding:8px;box-sizing:border-box}iframe{flex:1;border:0}label{font-size:12px;opacity:.8}.row{display:flex;gap:6px}.row button{flex:1}.on{background:#b06a3b;color:#fff}</style>
+<div id="bar"><h3>调节器</h3>
+<div class="row"><button id="mEdit" class="on">编辑模式</button><button id="mPrev">预览模式</button></div>
+<p style="font-size:12px;line-height:1.6">编辑：点文字选中拖动，双击改字，点图片换图。预览：链接正常可点。中英分开保存。</p>
+<label>字体</label><select id="ff"><option value="">默认</option><option>Cormorant Garamond,serif</option><option>Archivo,sans-serif</option><option>Noto Serif SC,serif</option><option>Noto Sans SC,sans-serif</option><option>Georgia,serif</option></select>
+<label>字号</label><input id="fs" type="range" min="10" max="90" value="20">
+<label>颜色</label><input id="fc" type="color" value="#171410">
+<label>行距</label><input id="lh" type="range" min="10" max="32" value="16">
+<label>框宽 px</label><input id="fw" type="range" min="60" max="1200" value="400">
+<label>框高 px</label><input id="fh" type="range" min="20" max="700" value="80">
+<label>换选中图片 / 给首屏加图</label><input id="up" type="file" accept="image/*,video/mp4" multiple>
+<button id="save">保存</button><button id="reset">恢复默认</button><p id="msg" style="font-size:12px"></p></div>
+<iframe id="f" src="dist/index.html"></iframe>
+<script>
+let sel=null,mode='edit';const f=document.getElementById('f');
+const langKey=()=> 'lumiere-edits-'+(f.contentWindow.location.pathname.includes('/zh')?'zh':'en');
+function bind(){const d=f.contentDocument;const saved=localStorage.getItem(langKey());
+ if(saved){try{JSON.parse(saved).forEach(e=>{const el=d.querySelector(e.sel);if(el){if(e.html)el.innerHTML=e.html;el.style.cssText=e.css;if(e.src&&el.tagName==='IMG')el.src=e.src}})}catch(e){}}
+ d.querySelectorAll('h1,h2,h3,p,a,span,li,img,video').forEach(el=>{
+  el.addEventListener('click',ev=>{if(mode!=='edit')return;ev.preventDefault();ev.stopPropagation();sel=el;
+   d.querySelectorAll('[data-sel]').forEach(x=>x.style.outline='');el.dataset.sel=1;el.style.outline='2px dashed #b06a3b';
+   fs.value=parseInt(getComputedStyle(el).fontSize)||20;fw.value=el.offsetWidth;fh.value=el.offsetHeight;pin(el);handles(el);});
+  el.addEventListener('dblclick',()=>{if(mode!=='edit')return;el.contentEditable=true;el.focus();el.onblur=()=>el.contentEditable=false});
+  let drag=null;
+  el.addEventListener('mousedown',ev=>{if(mode!=='edit'||el.contentEditable==='true')return;drag={x:ev.clientX,y:ev.clientY}});
+  d.addEventListener('mousemove',ev=>{if(!drag||sel!==el)return;
+   el.style.transform=`translate(${ev.clientX-drag.x}px,${ev.clientY-drag.y}px)`;el.style.position='relative';el.style.zIndex=5});
+  d.addEventListener('mouseup',()=>drag=null);
+ });}
+f.onload=bind;
+mEdit.onclick=()=>{mode='edit';mEdit.classList.add('on');mPrev.classList.remove('on')};
+mPrev.onclick=()=>{mode='preview';mPrev.classList.add('on');mEdit.classList.remove('on');
+ f.contentDocument.querySelectorAll('[data-sel]').forEach(x=>x.style.outline='')};
+function pin(el){if(el.dataset.pinned)return;const r=el.getBoundingClientRect(),pr=el.offsetParent?el.offsetParent.getBoundingClientRect():{left:0,top:0};
+ const ph=el.offsetParent?el.offsetParent.offsetHeight:0;if(el.offsetParent&&getComputedStyle(el.offsetParent).position==='static')el.offsetParent.style.position='relative';
+ el.style.width=r.width+'px';el.style.height=r.height+'px';el.style.position='absolute';
+ el.style.left=(r.left-pr.left)+'px';el.style.top=(r.top-pr.top)+'px';el.style.margin='0';el.dataset.pinned=1}
+function handles(el){const d=f.contentDocument;d.querySelectorAll('.hdl').forEach(h=>h.remove());
+ ['nw','n','ne','e','se','s','sw','w'].forEach(dir=>{const h=d.createElement('div');h.className='hdl';
+  const r=el.getBoundingClientRect(),sr=d.documentElement.getBoundingClientRect();
+  const x=dir.includes('w')?r.left:dir.includes('e')?r.right:(r.left+r.right)/2;
+  const y=dir.includes('n')?r.top:dir.includes('s')?r.bottom:(r.top+r.bottom)/2;
+  h.style.cssText=`position:absolute;left:${x-sr.left-6}px;top:${y-sr.top-6}px;width:12px;height:12px;background:#fff;border:2px solid #b06a3b;border-radius:50%;z-index:9999;cursor:${dir}-resize`;
+  h.onmousedown=ev=>{ev.preventDefault();ev.stopPropagation();
+   const sx=ev.clientX,sy=ev.clientY,ow=el.offsetWidth,oh=el.offsetHeight,ol=parseFloat(el.style.left)||0,ot=parseFloat(el.style.top)||0;
+   const mv=e2=>{const dx=e2.clientX-sx,dy=e2.clientY-sy;
+    if(dir.includes('e'))el.style.width=Math.max(30,ow+dx)+'px';
+    if(dir.includes('w')){el.style.width=Math.max(30,ow-dx)+'px';el.style.left=(ol+dx)+'px'}
+    if(dir.includes('s'))el.style.height=Math.max(16,oh+dy)+'px';
+    if(dir.includes('n')){el.style.height=Math.max(16,oh-dy)+'px';el.style.top=(ot+dy)+'px'}
+    el.style.maxWidth='none';el.style.overflow='hidden'};
+   const up2=()=>{d.removeEventListener('mousemove',mv);d.removeEventListener('mouseup',up2);handles(el)};
+   d.addEventListener('mousemove',mv);d.addEventListener('mouseup',up2)};
+  d.body.appendChild(h)})}
+const A=fn=>{if(sel)fn(sel)};
+ff.onchange=e=>A(el=>el.style.fontFamily=e.target.value);
+fs.oninput=e=>A(el=>el.style.fontSize=e.target.value+'px');
+fc.oninput=e=>A(el=>el.style.color=e.target.value);
+lh.oninput=e=>A(el=>el.style.lineHeight=e.target.value/10);
+fw.oninput=e=>A(el=>{el.style.width=e.target.value+'px';el.style.maxWidth='none'});
+fh.oninput=e=>A(el=>{el.style.height=e.target.value+'px';el.style.overflow='hidden'});
+up.onchange=e=>{const files=[...e.target.files];if(!files.length)return;
+ files.forEach((file,i)=>{const r=new FileReader();r.onload=()=>{
+  if(sel&&sel.tagName==='IMG'&&i===0){sel.src=r.result;return}
+  const d=f.contentDocument,slides=d.querySelector('.hero-slides');
+  if(slides){const div=d.createElement('div');div.className='hero-slide';
+   div.innerHTML=file.type.startsWith('video')?`<video autoplay muted loop playsinline src="${r.result}"></video>`:`<img src="${r.result}">`;
+   slides.appendChild(div);msg.textContent='已加到首屏轮播，保存后刷新还在本机。'}
+ };r.readAsDataURL(file)})};
+save.onclick=()=>{const d=f.contentDocument,out=[];
+ d.querySelectorAll('[data-sel]').forEach(el=>{const path=[];let n=el;
+  while(n&&n!==d.body){path.unshift(n.tagName.toLowerCase()+':nth-of-type('+(Array.from(n.parentNode.children).filter(c=>c.tagName===n.tagName).indexOf(n)+1)+')');n=n.parentNode}
+  out.push({sel:path.join('>'),html:el.tagName==='IMG'?'':el.innerHTML,css:el.style.cssText,src:el.tagName==='IMG'?el.src:''})});
+ localStorage.setItem(langKey(),JSON.stringify(out));msg.textContent='已保存（'+(langKey().endsWith('zh')?'中文':'英文')+'版）。'};
+reset.onclick=()=>{localStorage.removeItem(langKey());f.contentWindow.location.reload()};
+</script>

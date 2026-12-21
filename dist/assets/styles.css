@@ -1993,27 +1993,165 @@ body.lang-zh .footer-pages-list {
   }
 }
 
-/* Card sections: one screen per section, gentle snap */
-html { scroll-snap-type: y proximity; }
-.hero, .intro-section, .what-section, .why-section, .impact-section, .home-closer { scroll-snap-align: start; }
-.intro-section, .why-section, .impact-section { min-height: 100svh; display: flex; align-items: center; }
-.intro-section > *, .why-section > *, .impact-section > * { width: 100%; }
-.what-section { min-height: 100svh; }
-.footer-tagline { display: none; }
-.impact-row { opacity: 0.28; }
-.impact-row.is-default-lit { opacity: 1; transform: none; }
-.impact-list:hover .impact-row { opacity: 0.28; }
-.impact-list .impact-row:hover { opacity: 1; transform: none; }
-.what-section { justify-content: center; }
-.work-card-arrow { opacity: 0.55; }
-.work-card:hover .work-card-arrow { opacity: 1; }
-.process-body { opacity: 0.85; }
+/* ---------- Section rhythm & clean free scrolling (no forced snap fighting footer) ---------- */
+html {
+  scroll-snap-type: none;
+}
+.intro-section,
+.why-section,
+.impact-section,
+.what-section {
+  margin: 0;
+  border-radius: 0;
+  min-height: auto;
+}
+.what-section {
+  min-height: min(92svh, 760px);
+  padding-top: 96px;
+  justify-content: center;
+}
+.footer-tagline {
+  display: none;
+}
+.impact-row {
+  opacity: 0.28;
+}
+.impact-row.is-default-lit {
+  opacity: 1;
+  transform: none;
+}
+.impact-list:hover .impact-row {
+  opacity: 0.28;
+}
+.impact-list .impact-row:hover,
+.impact-list .impact-row:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+.work-card-arrow {
+  opacity: 0.55;
+}
+.work-card:hover .work-card-arrow {
+  opacity: 1;
+}
+.process-body {
+  opacity: 0.85;
+}
+.brand-strip a {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1;
+}
+.footer-main {
+  grid-template-columns: 1fr auto;
+}
+.footer-main > *:nth-child(2) {
+  justify-self: end;
+}
+.footer-main > *:nth-child(3) {
+  display: none;
+}
+
+/* ---------- Dedicated Chinese Typography System (decoupled from English scale/measure) ---------- */
+body.lang-zh {
+  line-height: 1.84;
+  letter-spacing: 0.025em;
+  font-feature-settings: "halt" 1;
+}
+body.lang-zh h1,
+body.lang-zh h2,
+body.lang-zh h3 {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+body.lang-zh p {
+  max-width: 34em;
+  line-height: 1.84;
+}
+body.lang-zh .page-hero h1 {
+  font-size: clamp(28px, 3.6vw, 48px);
+  max-width: 16em;
+  line-height: 1.32;
+}
+body.lang-zh .intro-left h2 {
+  font-size: clamp(24px, 2.5vw, 36px);
+  max-width: 13em;
+  line-height: 1.38;
+}
+body.lang-zh .intro-lede,
+body.lang-zh .why-statement,
+body.lang-zh .what-statement,
+body.lang-zh .about-main-copy {
+  max-width: 24em;
+  line-height: 1.68;
+  letter-spacing: 0.025em;
+}
+body.lang-zh .intro-sub,
+body.lang-zh .page-standfirst,
+body.lang-zh .contact-hero-lead {
+  max-width: 32em;
+  line-height: 1.84;
+}
+body.lang-zh .impact-title {
+  font-size: clamp(19px, 1.75vw, 24px);
+  line-height: 1.44;
+  letter-spacing: 0.02em;
+}
+body.lang-zh .impact-outcome {
+  max-width: 30em;
+  line-height: 1.82;
+}
+body.lang-zh .work-card-summary,
+body.lang-zh .process-body,
+body.lang-zh .service-panel-body p,
+body.lang-zh .brief-copy p,
+body.lang-zh .case-quad p {
+  max-width: 30em;
+  line-height: 1.82;
+  letter-spacing: 0.02em;
+}
+body.lang-zh .eyebrow,
+body.lang-zh .footer-col-heading,
+body.lang-zh .work-card-scope {
+  letter-spacing: 0.12em;
+}
+body.lang-zh nav.primary-nav {
+  letter-spacing: 0.05em;
+}
+body.lang-zh .tlink {
+  letter-spacing: 0.06em;
+}
+body.lang-zh .brand-strip a {
+  letter-spacing: 0;
+}
+
+@media (hover: none) {
+  .impact-row {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+  .footer-main > *:nth-child(2) {
+    justify-self: start;
+  }
+  .what-section {
+    padding-top: 76px;
+    min-height: auto;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .hero-slide img,
+  .hero-slide video,
   .contact-hero-media img {
     animation: none;
   }
@@ -2025,3 +2163,4 @@ html { scroll-snap-type: y proximity; }
     transition-duration: 0.01ms !important;
   }
 }
+

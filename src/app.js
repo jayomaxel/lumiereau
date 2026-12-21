@@ -80,7 +80,7 @@
   /* 02 · Home Full-Screen Atmosphere Carousel */
   function initHero(root) {
     if (heroTimer) {
-      clearInterval(heroTimer);
+      clearTimeout(heroTimer);
       heroTimer = null;
     }
     var hero = qs('.hero', root);
@@ -94,10 +94,20 @@
     var idx = 0;
     var playing = !reduceMotion;
 
+    if (reduceMotion) {
+      qsa('video', hero).forEach(function (v) {
+        v.removeAttribute('autoplay');
+        v.pause();
+      });
+    }
+
     function showSlide(i) {
       idx = (i + slides.length) % slides.length;
       slides.forEach(function (s, k) {
-        s.classList.toggle('is-active', k === idx);
+        var on = k === idx;
+        s.classList.toggle('is-active', on);
+        var v = s.querySelector('video');
+        if (v && !on) v.pause();
       });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
@@ -107,9 +117,17 @@
 
     function syncTimer() {
       if (heroTimer) clearTimeout(heroTimer);
+      var vid = slides[idx].querySelector('video');
+      if (vid) {
+        if (playing && !reduceMotion) {
+          vid.muted = true;
+          var p = vid.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          vid.pause();
+        }
+      }
       if (playing && slides.length > 1) {
-        var vid = slides[idx].querySelector('video');
-        if (vid) { vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
         var dwell = vid ? 12500 : 4800;
         heroTimer = setTimeout(function () {
           showSlide(idx + 1);
