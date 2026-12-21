@@ -2922,10 +2922,10 @@ body.lang-zh .footer-pages-list {
       if (hero && document.body.dataset.page === 'home') {
         var heroH = hero.offsetHeight || window.innerHeight || 700;
         header.classList.toggle('is-hidden', y < heroH * 0.42);
-        header.classList.toggle('is-full', y > heroH + 260);
+        header.classList.remove('is-full');
       } else {
         header.classList.remove('is-hidden');
-        header.classList.toggle('is-full', y > 96);
+        header.classList.remove('is-full');
       }
     }
 
@@ -2995,11 +2995,15 @@ body.lang-zh .footer-pages-list {
     }
 
     function syncTimer() {
-      if (heroTimer) clearInterval(heroTimer);
+      if (heroTimer) clearTimeout(heroTimer);
       if (playing && slides.length > 1) {
-        heroTimer = setInterval(function () {
+        var vid = slides[idx].querySelector('video');
+        if (vid) { vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+        var dwell = vid ? 12500 : 4800;
+        heroTimer = setTimeout(function () {
           showSlide(idx + 1);
-        }, 4800);
+          syncTimer();
+        }, dwell);
       }
       if (pauseBtn) {
         pauseBtn.textContent = playing ? (pauseBtn.dataset.pause || 'Pause') : (pauseBtn.dataset.play || 'Play');
