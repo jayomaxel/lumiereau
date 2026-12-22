@@ -19,6 +19,8 @@
   --maxw: 1400px;
   --sans: 'Archivo', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
   --serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --zh-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --zh-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
 }
 
 *, *::before, *::after {
@@ -44,7 +46,7 @@ body {
 }
 
 body.lang-zh {
-  font-family: 'Noto Sans SC', 'Archivo', -apple-system, 'PingFang SC', sans-serif;
+  font-family: var(--zh-sans);
   line-height: 1.78;
 }
 
@@ -329,7 +331,7 @@ header.site-header.is-full .lang-switch {
     transition: opacity 0.35s ease, visibility 0.35s ease;
   }
   body.lang-zh nav.primary-nav {
-    font-family: 'Noto Serif SC', serif;
+    font-family: var(--zh-serif);
   }
   nav.primary-nav a {
     color: rgba(250, 248, 244, 0.78);
@@ -452,7 +454,7 @@ header.site-header.is-full .lang-switch {
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.3);
 }
 body.lang-zh .hero-title {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(19px, 1.95vw, 27px);
   letter-spacing: 0.06em;
 }
@@ -549,7 +551,7 @@ body.lang-zh .intro-left h2 {
   color: var(--ink);
 }
 body.lang-zh .intro-lede {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(19px, 1.75vw, 25px);
   line-height: 1.7;
 }
@@ -632,7 +634,7 @@ body.lang-zh .intro-lede {
   max-width: 24ch;
 }
 body.lang-zh .what-statement {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(23px, 2.75vw, 40px);
   line-height: 1.56;
   max-width: 25ch;
@@ -671,7 +673,7 @@ body.lang-zh .what-statement {
   color: #fff;
 }
 body.lang-zh .what-card h3 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(20px, 1.9vw, 26px);
 }
 .what-card p {
@@ -709,7 +711,7 @@ body.lang-zh .what-card h3 {
   max-width: 26ch;
 }
 body.lang-zh .why-statement {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(23px, 2.7vw, 38px);
   line-height: 1.58;
   max-width: 26ch;
@@ -778,7 +780,7 @@ body.lang-zh .why-statement em {
   line-height: 1.15;
 }
 body.lang-zh .impact-head h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(25px, 2.9vw, 38px);
 }
 
@@ -818,7 +820,7 @@ body.lang-zh .impact-head h2 {
   transition: color 0.25s ease;
 }
 body.lang-zh .impact-title {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(20px, 1.85vw, 26px);
 }
 .impact-outcome {
@@ -854,7 +856,7 @@ body.lang-zh .impact-title {
   margin: 18px auto 0;
 }
 body.lang-zh .home-closer h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(27px, 3.5vw, 48px);
   line-height: 1.35;
 }
@@ -876,7 +878,7 @@ body.lang-zh .home-closer h2 {
   max-width: 19ch;
 }
 body.lang-zh .page-hero h1 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.28;
@@ -912,7 +914,7 @@ body.lang-zh .page-hero h1 {
   color: var(--ink);
 }
 body.lang-zh .about-main-copy {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(20px, 1.9vw, 27px);
   line-height: 1.7;
 }
@@ -929,7 +931,7 @@ body.lang-zh .about-main-copy {
   color: var(--ink);
 }
 body.lang-zh .about-side-copy .loc-note {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
 }
 
 .questions-band {
@@ -946,7 +948,7 @@ body.lang-zh .about-side-copy .loc-note {
   line-height: 1.18;
 }
 body.lang-zh .questions-band h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(24px, 2.8vw, 38px);
 }
 .q-item {
@@ -971,7 +973,7 @@ body.lang-zh .questions-band h2 {
   line-height: 1.24;
 }
 body.lang-zh .q-item p {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(20px, 2.2vw, 31px);
 }
 
@@ -993,7 +995,7 @@ body.lang-zh .q-item p {
   line-height: 1.1;
 }
 body.lang-zh .process-head h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(26px, 3.2vw, 44px);
 }
 .process-lead {
@@ -1003,7 +1005,7 @@ body.lang-zh .process-head h2 {
   color: var(--ink);
 }
 body.lang-zh .process-lead {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(18.5px, 1.65vw, 24px);
   line-height: 1.66;
 }
@@ -1055,7 +1057,7 @@ body.lang-zh .process-lead {
   transition: color 0.28s ease;
 }
 body.lang-zh .process-step h3 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(19.5px, 1.75vw, 24px);
 }
 .process-body {
@@ -1133,7 +1135,7 @@ body.lang-zh .process-output {
   transition: color 0.3s ease;
 }
 body.lang-zh .service-trigger h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(21px, 2.5vw, 34px);
 }
 .service-trigger .icon {
@@ -1330,7 +1332,7 @@ body.lang-zh .work-card-scope {
   max-width: 28ch;
 }
 body.lang-zh .briefs-block h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(24px, 2.8vw, 38px);
   line-height: 1.35;
 }
@@ -1357,7 +1359,7 @@ body.lang-zh .briefs-block h2 {
   line-height: 1.18;
 }
 body.lang-zh .brief-item h3 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(22px, 2.2vw, 30px);
 }
 .brief-copy strong {
@@ -1419,7 +1421,7 @@ body.lang-zh .brief-item h3 {
   color: var(--ink);
 }
 body.lang-zh .case-summary {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(19px, 1.85vw, 26px);
   line-height: 1.62;
 }
@@ -1445,7 +1447,7 @@ body.lang-zh .case-summary {
   line-height: 1.15;
 }
 body.lang-zh .case-framework h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(24px, 2.9vw, 40px);
 }
 .case-quadrants {
@@ -1481,7 +1483,7 @@ body.lang-zh .case-framework h2 {
   line-height: 1.2;
 }
 body.lang-zh .case-quad h3 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(20px, 1.95vw, 27px);
 }
 .case-quad p {
@@ -1548,7 +1550,7 @@ body.lang-zh .case-quad h3 {
   max-width: 16ch;
 }
 body.lang-zh .contact-hero h1 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-weight: 500;
   font-size: clamp(32px, 4.2vw, 56px);
   line-height: 1.28;
@@ -1567,7 +1569,7 @@ body.lang-zh .contact-hero h1 {
   color: var(--clay);
 }
 body.lang-zh .contact-hero-loc {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(16px, 1.3vw, 19px);
 }
 .contact-hero-media {
@@ -1605,7 +1607,7 @@ body.lang-zh .contact-hero-loc {
   line-height: 1.26;
 }
 body.lang-zh .contact-aside-card h2 {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(20px, 1.85vw, 26px);
 }
 .contact-aside-list {
@@ -1806,7 +1808,7 @@ body.lang-zh .footer-col-heading {
   line-height: 1.3;
 }
 body.lang-zh .footer-pages-list {
-  font-family: 'Noto Serif SC', serif;
+  font-family: var(--zh-serif);
   font-size: clamp(17px, 1.45vw, 21px);
 }
 .footer-services-list {

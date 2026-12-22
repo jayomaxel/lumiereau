@@ -13,6 +13,7 @@ Outputs:
 
 from __future__ import annotations
 import base64
+import hashlib
 import json
 import shutil
 from html import escape
@@ -584,6 +585,8 @@ def render_shell(
     body_html: str,
     cfg: dict,
     slug: str | None = None,
+    css_ver: str = "",
+    js_ver: str = "",
 ) -> str:
     t = CONTENT[lang]
     route = route_path(page_key, lang, slug)
@@ -595,13 +598,39 @@ def render_shell(
         brand = next(b for b in BRANDS if b["slug"] == slug)
         title = f'{brand["name"]} — {t["titles"]["work"]}'
         desc = brand[lang]["summary"]
+        og_img_name = brand["image"]
+        og_img_alt = f'{brand["name"]} — Lumière Australia'
     else:
         title = t["titles"][page_key]
         desc = t["descriptions"][page_key]
+        og_img_name = "atmosphere-01-flower.jpg"
+        og_img_alt = "Lumière Australia — Melbourne brand consultancy"
 
+    og_img_url = f"{site_url}/assets/images/{og_img_name}"
     robots = "index,follow" if cfg.get("allow_indexing") else "noindex,nofollow"
     asset_fn = lambda rel: rel_asset(route, rel)
     active_nav_key = "work" if page_key == "case" else page_key
+    css_href = asset_fn("styles.css") + (f"?v={css_ver}" if css_ver else "")
+    js_href = asset_fn("app.js") + (f"?v={js_ver}" if js_ver else "")
+
+    json_ld = ""
+    if page_key == "home":
+        schema = {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Lumière Australia",
+            "url": f"{site_url}/",
+            "logo": f"{site_url}/assets/logo-black.svg",
+            "description": desc,
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Melbourne",
+                "addressRegion": "VIC",
+                "addressCountry": "AU",
+            },
+            "areaServed": ["Australia", "Asia"],
+        }
+        json_ld = f'\n  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
 
     nav_links = []
     for k, _, label_en, label_zh in PAGES:
@@ -640,12 +669,18 @@ def render_shell(
   <meta property="og:description" content="{escape(desc)}">
   <meta property="og:url" content="{site_url}{route}">
   <meta property="og:locale" content="{t["og_locale"]}">
+  <meta property="og:image" content="{og_img_url}">
+  <meta property="og:image:alt" content="{escape(og_img_alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(desc)}">
+  <meta name="twitter:image" content="{og_img_url}">
   <meta name="theme-color" content="#faf8f4">
-  <link rel="icon" href="{asset_fn("logo-black.svg")}" type="image/svg+xml">
+  <link rel="icon" href="{asset_fn("favicon.svg")}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_fn("styles.css")}">
+  <link rel="stylesheet" href="{css_href}">{json_ld}
 </head>
 <body class="{body_cls}" data-page="{page_key}">
   <a class="skip-link" href="#main-content">{escape(t["skip"])}</a>
@@ -705,7 +740,7 @@ def render_shell(
     </div>
   </footer>
 
-  <script src="{asset_fn("app.js")}" defer></script>
+  <script src="{js_href}" defer></script>
 </body>
 </html>
 """
@@ -718,6 +753,90 @@ def write_page(route: str, html_str: str) -> None:
     (out_dir / "index.html").write_text(html_str, encoding="utf-8")
 
 
+def render_404(css_ver: str = "") -> str:
+    css_href = "/assets/styles.css" + (f"?v={css_ver}" if css_ver else "")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404 — Page Not Found · Lumière Australia</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{css_href}">
+  <style>
+    .nf-shell {{
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px var(--pad);
+      background: var(--paper);
+      color: var(--ink);
+      gap: 20px;
+    }}
+    .nf-logo img {{ height: 42px; width: auto; display: block; }}
+    .nf-code {{
+      font-family: var(--serif);
+      font-size: clamp(72px, 14vw, 132px);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 8px;
+    }}
+    .nf-title {{
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 400;
+      line-height: 1.25;
+    }}
+    .nf-desc {{
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 440px;
+      line-height: 1.75;
+    }}
+    .nf-desc-zh {{
+      font-family: var(--zh-sans);
+      font-size: 14px;
+      color: var(--mute);
+      margin-top: -8px;
+    }}
+    .nf-links {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 12px;
+    }}
+  </style>
+</head>
+<body class="lang-en">
+  <main class="nf-shell" id="main-content">
+    <a class="nf-logo" href="/" aria-label="Lumière Australia">
+      <img src="/assets/logo-black.svg" alt="Lumière Australia" width="500" height="500">
+    </a>
+    <div class="nf-code" aria-hidden="true">404</div>
+    <h1 class="nf-title">This page could not be found.</h1>
+    <p class="nf-desc">The link may have moved or is no longer available.</p>
+    <p class="nf-desc-zh">页面可能已移动或暂不可用，请返回首页继续浏览。</p>
+    <div class="nf-links">
+      <a class="tlink" href="/">Return Home <span aria-hidden="true">→</span></a>
+      <a class="tlink" href="/zh/">返回中文首页 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</body>
+</html>
+"""
+
+
 def build_multi_page(cfg: dict) -> list[str]:
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -726,12 +845,17 @@ def build_multi_page(cfg: dict) -> list[str]:
     # Copy unmodified SVGs, optimized images, CSS, and JS
     shutil.copy2(ASSETS_SRC / "logo-black.svg", DIST / "assets" / "logo-black.svg")
     shutil.copy2(ASSETS_SRC / "logo-white.svg", DIST / "assets" / "logo-white.svg")
+    shutil.copy2(ASSETS_SRC / "favicon.svg", DIST / "assets" / "favicon.svg")
     for img in (ASSETS_SRC / "images").glob("*.jpg"):
         shutil.copy2(img, DIST / "assets" / "images" / img.name)
     for vid in (ASSETS_SRC / "images").glob("*.mp4"):
         shutil.copy2(vid, DIST / "assets" / "images" / vid.name)
-    shutil.copy2(SRC_DIR / "styles.css", DIST / "assets" / "styles.css")
-    shutil.copy2(SRC_DIR / "app.js", DIST / "assets" / "app.js")
+    css_bytes = (SRC_DIR / "styles.css").read_bytes()
+    js_bytes = (SRC_DIR / "app.js").read_bytes()
+    css_ver = hashlib.sha256(css_bytes).hexdigest()[:8]
+    js_ver = hashlib.sha256(js_bytes).hexdigest()[:8]
+    (DIST / "assets" / "styles.css").write_bytes(css_bytes)
+    (DIST / "assets" / "app.js").write_bytes(js_bytes)
 
     all_routes: list[str] = []
     renderers = {
@@ -748,7 +872,7 @@ def build_multi_page(cfg: dict) -> list[str]:
             asset_fn = lambda rel, r=route: rel_asset(r, rel)
             href_fn = lambda target: rel_href(route, target, spa=False)
             body = renderers[page_key](lang, route, asset_fn, href_fn, cfg)
-            write_page(route, render_shell(page_key, lang, body, cfg))
+            write_page(route, render_shell(page_key, lang, body, cfg, css_ver=css_ver, js_ver=js_ver))
             all_routes.append(route)
 
         if cfg.get("show_authorized_brands", True):
@@ -757,8 +881,11 @@ def build_multi_page(cfg: dict) -> list[str]:
                 asset_fn = lambda rel, r=route: rel_asset(r, rel)
                 href_fn = lambda target: rel_href(route, target, spa=False)
                 body = render_case(lang, idx, route, asset_fn, href_fn, cfg)
-                write_page(route, render_shell("case", lang, body, cfg, slug=b["slug"]))
+                write_page(route, render_shell("case", lang, body, cfg, slug=b["slug"], css_ver=css_ver, js_ver=js_ver))
                 all_routes.append(route)
+
+    # Custom bilingual 404 page
+    (DIST / "404.html").write_text(render_404(css_ver=css_ver), encoding="utf-8")
 
     # Generate sitemap.xml and robots.txt
     site_url = cfg["site_url"].rstrip("/")
@@ -808,6 +935,7 @@ def build_single_file_preview(cfg: dict) -> Path:
     uri_cache: dict[str, str] = {
         "logo-black.svg": data_uri(ASSETS_SRC / "logo-black.svg"),
         "logo-white.svg": data_uri(ASSETS_SRC / "logo-white.svg"),
+        "favicon.svg": data_uri(ASSETS_SRC / "favicon.svg"),
     }
     for img in (ASSETS_SRC / "images").glob("*.jpg"):
         uri_cache[f"images/{img.name}"] = data_uri(img)
@@ -919,7 +1047,7 @@ def build_single_file_preview(cfg: dict) -> Path:
   <title>{escape(t_en["titles"]["home"])}</title>
   <meta name="description" content="{escape(t_en["descriptions"]["home"])}">
   <meta name="robots" content="noindex,nofollow">
-  <link rel="icon" href="{uri_cache["logo-black.svg"]}" type="image/svg+xml">
+  <link rel="icon" href="{uri_cache["favicon.svg"]}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
