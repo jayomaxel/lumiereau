@@ -9,7 +9,7 @@
   "allow_indexing": false,
   "public_enquiry_email": null,
   "form_mode": "endpoint",
-  "form_endpoint": "https://formsubmit.co/ajax/contact@lumiereaustralia.com.au",
+  "form_endpoint": "https://formsubmit.co/ajax/lyn@lumiereaustralia.com.au",
   "netlify_forms": false,
   "show_authorized_brands": true
 }
