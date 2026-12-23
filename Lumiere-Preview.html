@@ -2957,6 +2957,279 @@ body.lang-zh .about-card-copy p {
   }
 }
 
+/* ==========================================================================
+   Mobile Polish Pass (<= 760px) — Desktop (> 900px) 100% untouched
+   Fixes footer flex-direction bug (was causing 449px horizontal zoom-out),
+   hero bottom bar collision, mobile intro blank scroll-reveal, nav capsule
+   sizing, iOS input auto-zoom, and page spacing rhythm.
+   ========================================================================== */
+@media (max-width: 760px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Fix hero tagline wrapping safely on narrow screens */
+  body.lang-en .hero-title {
+    white-space: normal;
+    max-width: 28ch;
+    text-wrap: balance;
+    line-height: 1.5;
+    padding: 0 18px;
+  }
+
+  /* Keep hero logo proportional */
+  .hero-logo {
+    --logo-w: clamp(168px, 48vw, 210px);
+  }
+
+  /* Ensure hero footer never collides on 390px screens */
+  .hero-foot {
+    left: 20px;
+    right: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+  .hero-dots {
+    gap: 5px;
+  }
+  .hero-dots button {
+    width: 18px;
+  }
+
+  /* Keep Home intro immediately visible on mobile (avoid blank white section before observer fires) */
+  body[data-page="home"] .intro-grid.is-scroll-reveal .intro-left > *,
+  body[data-page="home"] .intro-grid.is-scroll-reveal .intro-right > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  /* Home rhythm & readability */
+  .intro-section {
+    padding: clamp(72px, 16vw, 96px) 0 clamp(48px, 12vw, 68px);
+  }
+  .intro-right .cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .what-section {
+    padding: 64px 0 68px;
+  }
+  .brand-only {
+    padding: 40px 0 56px;
+  }
+
+  /* About cards: show title + concise description together cleanly on touch screens */
+  .about-card {
+    aspect-ratio: auto;
+    min-height: 176px;
+  }
+  .about-card-overlay {
+    position: relative;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 48px 20px 20px;
+    background: linear-gradient(180deg, rgba(15, 13, 11, 0.28), rgba(15, 13, 11, 0.72));
+  }
+  .about-card-number {
+    top: 16px;
+    left: 20px;
+  }
+  .about-card-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-items: start;
+    text-align: left;
+    gap: 8px;
+    min-height: 0;
+  }
+  .about-card-copy h2,
+  .about-card:is(:hover, :focus-visible, .is-open) .about-card-copy h2 {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .about-card-copy p,
+  .about-card:is(:hover, :focus-visible, .is-open) .about-card-copy p,
+  body.lang-zh .about-card-copy p {
+    opacity: 0.9;
+    transform: none;
+    visibility: visible;
+    width: 100%;
+    max-width: 34ch;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  /* Services mobile balance */
+  .service-trigger {
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .service-title {
+    font-size: clamp(20px, 5.4vw, 24px);
+    line-height: 1.28;
+  }
+
+  /* Selected Work mobile balance */
+  .work-card-body {
+    padding: 18px 18px 20px;
+  }
+  .brief-item {
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  /* Contact form mobile usability (prevent iOS Safari auto-zoom) */
+  .contact-hero-media {
+    margin-top: 24px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .contact-form-section {
+    padding: 40px 0 68px;
+  }
+  .enquiry-form input[type="text"],
+  .enquiry-form input[type="email"],
+  .enquiry-form input[type="url"],
+  .enquiry-form textarea {
+    font-size: 16px;
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .submit-btn,
+  .download-brief-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* CRITICAL FIX: Footer vertical stack (overrides earlier horizontal display:flex) */
+  footer.site-footer {
+    padding: 52px 0 max(24px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  footer.site-footer > .wrap {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    grid-column: span 1;
+    width: 100%;
+    max-width: 100%;
+  }
+  .footer-brand .brand-logo {
+    --logo-w: 156px;
+  }
+  .footer-tagline {
+    margin-top: 22px;
+    max-width: 30ch;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: rgba(250, 248, 244, 0.78);
+  }
+  .footer-wwu-wrap {
+    margin-top: 22px;
+  }
+  .footer-col {
+    justify-self: start;
+    width: 100%;
+  }
+  .footer-pages-list,
+  body.lang-zh .footer-pages-list {
+    align-items: flex-start;
+    text-align: left;
+    font-size: 19px;
+    gap: 10px;
+  }
+  .footer-bottom {
+    margin-top: 40px;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .footer-location {
+    margin-left: 0;
+    text-align: left;
+  }
+  .footer-bottom .back-top {
+    margin-left: 0;
+    margin-top: 6px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Compact floating pill nav on phones */
+  .nav-bar {
+    height: 54px;
+    width: calc(100% - 24px);
+    margin: 12px auto 0;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .nav-bar .brand-logo {
+    --logo-w: 106px;
+  }
+  .nav-right {
+    gap: 8px;
+  }
+  .lang-switch {
+    font-size: 11px;
+  }
+  .lang-switch a {
+    padding: 5px 9px;
+  }
+  .menu-toggle {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 8px 4px;
+    min-height: 40px;
+  }
+  /* Prevent closed drawer from expanding viewport width */
+  header.site-header:not(.menu-open) nav.primary-nav {
+    display: none;
+  }
+  header.site-header.menu-open nav.primary-nav {
+    display: flex;
+    padding: 104px 26px 48px;
+    gap: 12px;
+    font-size: clamp(22px, 6vw, 28px);
+  }
+}
+
+@media (max-width: 520px) {
+  /* Clean hero bottom row: dots left, language right — zero text collision */
+  .hero-scroll-hint {
+    display: none;
+  }
+  .hero-dots button {
+    width: 16px;
+  }
+}
+
+
 </style>
 </head>
 <body class="lang-en" data-page="home">
