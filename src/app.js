@@ -528,7 +528,7 @@
         if (submitBtn) submitBtn.disabled = true;
         statusEl.className = 'form-status';
         statusEl.textContent = isZh ? '正在提交…' : 'Sending…';
-        var payload = {
+        var params = new URLSearchParams({
           name: name,
           email: email,
           company: company,
@@ -539,14 +539,13 @@
           _template: 'table',
           _captcha: 'false',
           _honey: ''
-        };
+        });
         fetch(endpoint, {
           method: 'POST',
           headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
+            'Accept': 'application/json'
           },
-          body: JSON.stringify(payload)
+          body: params
         }).then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
             var ok = res.ok && (data.success === true || data.success === 'true' || data.ok === true);
