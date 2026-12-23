@@ -91,16 +91,25 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
     dots_html = []
     offset = 0
     if include_video:
-        # First slide: 12s atmosphere video (played by app.js only when prefers-reduced-motion is not set)
-        slides_html.append(
-            '<div class="hero-slide is-active">'
-            f'<video muted loop playsinline preload="metadata" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="Lumière Australia atmosphere film">'
-            f'<source src="{asset_fn("images/hero-light-portrait.mp4")}" type="video/mp4" media="(max-width: 680px)">'
-            f'<source src="{asset_fn("images/hero-light-landscape.mp4")}" type="video/mp4">'
-            "</video></div>"
+        # Keep portrait and landscape source files as separate slides so both
+        # are visible in the carousel on every viewport and browser.
+        video_slides = (
+            ("hero-light-landscape.mp4", "Lumière Australia landscape atmosphere film"),
+            ("hero-light-portrait.mp4", "Lumière Australia portrait atmosphere film"),
         )
-        dots_html.append('<button type="button" class="is-active" aria-label="Slide 1" aria-pressed="true"><span></span></button>')
-        offset = 1
+        for video_index, (video_name, video_alt) in enumerate(video_slides):
+            active = " is-active" if video_index == 0 else ""
+            slides_html.append(
+                f'<div class="hero-slide{active}">'
+                f'<video muted loop playsinline preload="metadata" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
+                f'<source src="{asset_fn("images/" + video_name)}" type="video/mp4">'
+                "</video></div>"
+            )
+            dots_html.append(
+                f'<button type="button" class="{"is-active" if video_index == 0 else ""}" '
+                f'aria-label="Slide {video_index + 1}" aria-pressed="{"true" if video_index == 0 else "false"}"><span></span></button>'
+            )
+        offset = len(video_slides)
     for idx_img, (img_name, alt_en, alt_zh) in enumerate(HERO_SLIDES):
         i = idx_img + offset
         active = " is-active" if i == 0 else ""
@@ -191,8 +200,8 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
         <p class="intro-sub">{escape(t["home_p2"])}</p>
         <div class="cta-row">
           <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-          <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
           <a class="tlink" href="{escape(href_fn(route_path("work", lang)))}">{escape(t["cta_work"])} <span aria-hidden="true">→</span></a>
+          <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -210,7 +219,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
 def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
     cards_html = "".join(
-        f'<article class="about-card">'
+        f'<article class="about-card" tabindex="0" aria-label="{escape(title)}">'
         f'<img src="{asset_fn("images/" + image)}" alt="" loading="lazy">'
         f'<div class="about-card-overlay"><span class="about-card-number">{escape(num)}</span>'
         f'<div class="about-card-copy"><h2>{escape(title)}</h2><p>{escape(copy)}</p></div></div></article>'
@@ -239,7 +248,7 @@ def render_services(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
     items_html = []
     for i, svc in enumerate(t["services"]):
-        is_open = i == 0
+        is_open = False
         tags = "".join(f"<li>{escape(tag)}</li>" for tag in svc["tags"])
         items_html.append(
             f'<article class="service-item{" is-open" if is_open else ""}" id="{escape(svc["id"])}" data-service-id="{escape(svc["id"])}">'
@@ -268,7 +277,7 @@ def render_services(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
 
 <section class="services-section">
   <div class="wrap">
-    <div>{''.join(items_html)}</div>
+    <div class="services-list">{''.join(items_html)}</div>
     <div class="services-cta">
       <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["svc_cta"])} <span aria-hidden="true">→</span></a>
     </div>
@@ -405,24 +414,6 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     netlify_hidden = '<input type="hidden" name="form-name" value="lumiere-enquiry">' if cfg.get("netlify_forms") else ""
     preview_notice = f'<div class="form-notice">{escape(t["form_preview_notice"])}</div>' if form_mode == "preview_download" else ""
 
-    aside_title = "Starting a conversation" if lang == "en" else "咨询前只需准备"
-    aside_rows = (
-        [
-            ("Base", "Melbourne, Australia"),
-            ("Markets", "Australia & Asia"),
-            ("Languages", "English & 中文"),
-            ("Scope", "Defined project or staged retainer"),
-        ]
-        if lang == "en"
-        else [
-            ("所在地", "澳大利亚墨尔本"),
-            ("覆盖市场", "澳洲与亚洲"),
-            ("工作语言", "英文 & 中文"),
-            ("合作方式", "单项评估落地或阶段陪伴"),
-        ]
-    )
-    aside_li = "".join(f"<li><span>{escape(k)}</span><span>{escape(v)}</span></li>" for k, v in aside_rows)
-
     return f"""
 <section class="contact-hero">
   <div class="wrap contact-hero-grid">
@@ -440,14 +431,6 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
 
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
-    <aside class="contact-aside">
-      <div class="contact-aside-card">
-        <div class="eyebrow">{escape(t["contact_stage_eyebrow"])}</div>
-        <h2>{escape(aside_title)}</h2>
-        <ul class="contact-aside-list">{aside_li}</ul>
-      </div>
-    </aside>
-
     <form class="enquiry-form" novalidate
       data-mode="{escape(form_mode)}"
       data-endpoint="{escape(endpoint)}"
@@ -594,7 +577,7 @@ def render_shell(
   <link rel="icon" href="{asset_fn("favicon.svg")}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{css_href}">{json_ld}
 </head>
 <body class="{body_cls}" data-page="{page_key}">
@@ -676,7 +659,7 @@ def render_404(css_ver: str = "") -> str:
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{css_href}">
   <style>
     .nf-shell {{
@@ -849,12 +832,14 @@ def build_single_file_preview(cfg: dict) -> Path:
     }
     for img in (ASSETS_SRC / "images").glob("*.jpg"):
         uri_cache[f"images/{img.name}"] = data_uri(img)
+    for vid in (ASSETS_SRC / "images").glob("*.mp4"):
+        uri_cache[f"images/{vid.name}"] = data_uri(vid)
 
     asset_fn = lambda rel: f"__ASSET__:{rel}"
     href_fn = lambda target: rel_href("/", target, spa=True)
 
     renderers = {
-        "home": lambda l, r, af, hf, c: render_home(l, r, af, hf, c, include_video=False),
+        "home": lambda l, r, af, hf, c: render_home(l, r, af, hf, c, include_video=True),
         "about": render_about,
         "services": render_services,
         "work": render_work,
@@ -960,7 +945,7 @@ def build_single_file_preview(cfg: dict) -> Path:
   <link rel="icon" href="{uri_cache["favicon.svg"]}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <style>{css}</style>
 </head>
 <body class="lang-en" data-page="home">
@@ -1018,13 +1003,26 @@ def build_single_file_preview(cfg: dict) -> Path:
   <script>
   (function(){{
     var ASSETS = {json.dumps(uri_cache, ensure_ascii=False)};
-    var imgs = document.querySelectorAll('img[src^="__ASSET__:"]');
-    for (var m = 0; m < imgs.length; m++) {{
-      var key = imgs[m].getAttribute('src').slice(10);
-      if (ASSETS[key]) imgs[m].setAttribute('src', ASSETS[key]);
+    var assetNodes = document.querySelectorAll('[src^="__ASSET__:"], [poster^="__ASSET__:"]');
+    for (var m = 0; m < assetNodes.length; m++) {{
+      ['src', 'poster'].forEach(function(attr) {{
+        var value = assetNodes[m].getAttribute(attr);
+        if (value && value.indexOf('__ASSET__:') === 0) {{
+          var key = value.slice(10);
+          if (ASSETS[key]) assetNodes[m].setAttribute(attr, ASSETS[key]);
+        }}
+      }});
     }}
+    document.querySelectorAll('video').forEach(function(video) {{
+      video.load();
+      if (video.closest('.hero-slide.is-active')) {{
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function() {{}});
+      }}
+    }});
     var META = {json.dumps(meta_map, ensure_ascii=False)};
     var NAV = {json.dumps(nav_labels, ensure_ascii=False)};
+    var currentRoute = null;
     function normalizeHash() {{
       var raw = (location.hash || '#/').replace(/^#/, '');
       var sectionAnchor = '';
@@ -1041,8 +1039,13 @@ def build_single_file_preview(cfg: dict) -> Path:
       return {{ route: raw, anchor: sectionAnchor }};
     }}
     function applySpaRoute() {{
+      var siteHeader = document.getElementById('site-header');
+      var menuWasOpen = !!(siteHeader && siteHeader.classList.contains('menu-open'));
       var parsed = normalizeHash();
       var r = parsed.route, info = META[r];
+      var previousInfo = currentRoute ? META[currentRoute] : null;
+      var keepViewport = !!(previousInfo && previousInfo.page === info.page && previousInfo.lang !== info.lang);
+      var previousScrollY = window.scrollY || window.pageYOffset || 0;
       var lang = info.lang, ch = NAV.chrome[lang];
       document.documentElement.lang = info.htmlLang;
       document.body.className = lang === 'zh' ? 'lang-zh' : 'lang-en';
@@ -1089,8 +1092,16 @@ def build_single_file_preview(cfg: dict) -> Path:
       document.getElementById('footer-location').textContent = ch.loc;
       document.getElementById('footer-top-label').textContent = ch.top;
 
-      window.scrollTo(0, 0);
+      if (!keepViewport) window.scrollTo(0, 0);
       if (window.LumiereInit) window.LumiereInit(activeView || document);
+      if (menuWasOpen && siteHeader) {{
+        siteHeader.classList.add('menu-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.textContent = toggle.dataset.closeLabel || ch.close;
+        document.body.style.overflow = 'hidden';
+      }}
+      currentRoute = r;
+      if (keepViewport) window.scrollTo(0, previousScrollY);
 
       if (parsed.anchor && activeView) {{
         var target = activeView.querySelector('[data-service-id="' + parsed.anchor + '"]');

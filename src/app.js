@@ -8,6 +8,10 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroTimer = null;
+  var homeSnapBound = false;
+  var homeSnapBusy = false;
+  var homeSnapUnlockTimer = null;
+  var homeSnapMinUntil = 0;
 
   function qs(sel, root) {
     return (root || document).querySelector(sel);
@@ -32,7 +36,11 @@
       var hero = qs('.hero', activeRoot);
       if (hero && document.body.dataset.page === 'home') {
         var heroH = hero.offsetHeight || window.innerHeight || 700;
-        header.classList.toggle('is-hidden', y < heroH);
+        var intro = qs('.intro-section', activeRoot);
+        var introTop = intro ? intro.getBoundingClientRect().top + y : heroH;
+        // Tie the reveal point to the next section itself so it stays in sync
+        // with the snap target across viewport sizes and animated scrolls.
+        header.classList.toggle('is-hidden', y < Math.max(0, introTop - 48));
         header.classList.remove('is-full');
       } else {
         header.classList.remove('is-hidden', 'is-full');
@@ -76,13 +84,149 @@
     updateNavOnScroll();
   }
 
+  /* 02 · Home scroll transition: reveal the intro as it enters view. */
+  function initHomeScroll(root) {
+    if (document.body.dataset.page !== 'home') return;
+    var sections = qsa('.intro-section', root);
+    var heroes = qsa('.hero', root);
+    var section = sections[0];
+    var grid = qs('.intro-grid', section || root);
+    var hero = heroes[0];
+    if (!section || !grid || !hero) return;
+
+    if (!grid.dataset.scrollRevealBound) {
+      grid.dataset.scrollRevealBound = '1';
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        grid.classList.add('is-scroll-entered');
+      } else {
+        grid.classList.add('is-scroll-reveal');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              grid.classList.add('is-scroll-entered');
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+        observer.observe(grid);
+      }
+    }
+
+    function activeHomeParts() {
+      var activeRoot = qs('.spa-view.is-active') || document;
+      return { hero: qs('.hero', activeRoot), intro: qs('.intro-section', activeRoot) };
+    }
+    function topOf(el) {
+      return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+    }
+    function isControl(target) {
+      return !!(target && target.closest && target.closest('a, button, input, textarea, select, [role="button"]'));
+    }
+    function snapTo(el) {
+      if (!el || homeSnapBusy) return;
+      homeSnapBusy = true;
+      var start = window.scrollY || window.pageYOffset || 0;
+      var destination = topOf(el);
+      var duration = reduceMotion ? 0 : 920;
+      var startTime = 0;
+      homeSnapMinUntil = Date.now() + (reduceMotion ? 80 : 980);
+      function animate(time) {
+        if (!startTime) startTime = time;
+        var progress = Math.min(1, (time - startTime) / duration);
+        // A small, controlled overshoot gives the section landing a soft “duang”.
+        var eased = progress < 1
+          ? 1 + 2.15 * Math.pow(progress - 1, 3) + 1.15 * Math.pow(progress - 1, 2)
+          : 1;
+        window.scrollTo(0, start + (destination - start) * eased);
+        if (progress < 1) window.requestAnimationFrame(animate);
+        else {
+          window.scrollTo(0, destination);
+          // Ensure fixed-header state is recalculated after the final snap frame.
+          window.dispatchEvent(new Event('scroll'));
+        }
+      }
+      if (duration) window.requestAnimationFrame(animate);
+      else window.scrollTo(0, destination);
+      if (homeSnapUnlockTimer) clearTimeout(homeSnapUnlockTimer);
+      homeSnapUnlockTimer = setTimeout(function () { homeSnapBusy = false; }, reduceMotion ? 100 : 1220);
+    }
+    function bindSwipe(area, direction) {
+      if (!area || area.dataset.snapTouchBound) return;
+      area.dataset.snapTouchBound = '1';
+      var startY = null;
+      var startTarget = null;
+      area.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) { startY = null; return; }
+        startY = e.touches[0].clientY;
+        startTarget = e.target;
+      }, { passive: true });
+      area.addEventListener('touchmove', function (e) {
+        if (startY === null || homeSnapBusy || isControl(startTarget) || !e.touches.length) return;
+        var delta = startY - e.touches[0].clientY;
+        if (Math.abs(delta) < 42) return;
+        var parts = activeHomeParts();
+        if (!parts.hero || !parts.intro) return;
+        var heroEnd = topOf(parts.hero) + parts.hero.offsetHeight;
+        var y = window.scrollY || window.pageYOffset || 0;
+        var next = direction === 'down' && delta > 0 && y < heroEnd - 4;
+        var previous = direction === 'up' && delta < 0 && y >= heroEnd - 10 && y <= heroEnd + 10;
+        if (next || previous) {
+          if (e.cancelable) e.preventDefault();
+          startY = null;
+          snapTo(next ? parts.intro : parts.hero);
+        }
+      }, { passive: false });
+      area.addEventListener('touchend', function () { startY = null; }, { passive: true });
+      area.addEventListener('touchcancel', function () { startY = null; }, { passive: true });
+    }
+    heroes.forEach(function (item) { bindSwipe(item, 'down'); });
+    sections.forEach(function (item) { bindSwipe(item, 'up'); });
+
+    if (homeSnapBound) return;
+    homeSnapBound = true;
+    window.addEventListener('wheel', function (e) {
+      if (document.body.dataset.page !== 'home' || e.ctrlKey || isControl(e.target)) return;
+      if (homeSnapBusy) {
+        if (e.cancelable) e.preventDefault();
+        if (homeSnapUnlockTimer) clearTimeout(homeSnapUnlockTimer);
+        homeSnapUnlockTimer = setTimeout(function () {
+          var remaining = homeSnapMinUntil - Date.now();
+          if (remaining > 0) {
+            homeSnapUnlockTimer = setTimeout(function () { homeSnapBusy = false; }, remaining + 220);
+          } else {
+            homeSnapBusy = false;
+          }
+        }, 240);
+        return;
+      }
+      if (Math.abs(e.deltaY) < 14) return;
+      var parts = activeHomeParts();
+      if (!parts.hero || !parts.intro) return;
+      var heroEnd = topOf(parts.hero) + parts.hero.offsetHeight;
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (e.deltaY > 0 && y < heroEnd - 4) {
+        if (e.cancelable) e.preventDefault();
+        snapTo(parts.intro);
+      } else if (e.deltaY < 0 && y >= heroEnd - 10 && y <= heroEnd + 10) {
+        if (e.cancelable) e.preventDefault();
+        snapTo(parts.hero);
+      }
+    }, { passive: false });
+  }
+
   /* 02 · Home Full-Screen Atmosphere Carousel */
   function initHero(root) {
     if (heroTimer) {
       clearTimeout(heroTimer);
       heroTimer = null;
     }
-    var hero = qs('.hero', root);
+    // The single-file preview contains every bilingual route in the DOM.
+    // On DOMContentLoaded initPage(document) runs after the SPA router and
+    // must bind to the currently visible route rather than the hidden English
+    // home view at the start of the document.
+    var activeView = qs('.spa-view.is-active', root);
+    var heroRoot = activeView || root;
+    var hero = qs('.hero', heroRoot);
     if (!hero) return;
 
     var slides = qsa('.hero-slide', hero);
@@ -91,7 +235,9 @@
     if (!slides.length) return;
 
     var idx = 0;
-    var playing = !reduceMotion;
+    // The homepage hero is an explicit user-requested carousel, so keep it
+    // moving on all browser defaults (including OS reduced-motion settings).
+    var playing = true;
 
     if (reduceMotion) {
       qsa('video', hero).forEach(function (v) {
@@ -105,8 +251,6 @@
       slides.forEach(function (s, k) {
         var on = k === idx;
         s.classList.toggle('is-active', on);
-        var v = s.querySelector('video');
-        if (v && !on) v.pause();
       });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
@@ -118,7 +262,7 @@
       if (heroTimer) clearTimeout(heroTimer);
       var vid = slides[idx].querySelector('video');
       if (vid) {
-        if (playing && !reduceMotion) {
+        if (playing) {
           vid.muted = true;
           var p = vid.play();
           if (p && p.catch) p.catch(function () {});
@@ -127,7 +271,7 @@
         }
       }
       if (playing && slides.length > 1) {
-        var dwell = vid ? 12500 : 4800;
+        var dwell = slides[idx].querySelector('video') ? 8000 : 5000;
         heroTimer = setTimeout(function () {
           showSlide(idx + 1);
           syncTimer();
@@ -239,10 +383,28 @@
     });
   }
 
+  /* About page cards: reveal each description on hover, focus, or tap. */
+  function initAboutCards(root) {
+    var cards = qsa('.about-card', root);
+    cards.forEach(function (card) {
+      if (card.dataset.interactionBound) return;
+      card.dataset.interactionBound = '1';
+      card.addEventListener('click', function () {
+        var wasOpen = card.classList.contains('is-open');
+        cards.forEach(function (other) { other.classList.remove('is-open'); });
+        card.classList.toggle('is-open', !wasOpen);
+      });
+      card.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') card.classList.remove('is-open');
+      });
+    });
+  }
+
   /* Services Page Accordion + Hash Target Auto-Open */
   function initServicesAccordion(root) {
     var items = qsa('.service-item', root);
     if (!items.length) return;
+    var list = qs('.services-list', root);
 
     function openOnly(targetItem) {
       items.forEach(function (item) {
@@ -258,6 +420,12 @@
       item.dataset.bound = '1';
       var btn = qs('.service-trigger', item);
       if (!btn) return;
+      item.addEventListener('mouseenter', function () {
+        openOnly(item);
+      });
+      btn.addEventListener('focus', function () {
+        openOnly(item);
+      });
       btn.addEventListener('click', function () {
         var already = item.classList.contains('is-open');
         if (already) {
@@ -268,6 +436,13 @@
         }
       });
     });
+
+    if (list && !list.dataset.hoverBound) {
+      list.dataset.hoverBound = '1';
+      list.addEventListener('mouseleave', function () {
+        if (!list.contains(document.activeElement)) openOnly(null);
+      });
+    }
 
     // If URL hash points to a specific service ID (e.g. #brand-incubation), open and scroll to it
     var rawHash = (window.location.hash || '').replace(/^#/, '');
@@ -383,11 +558,13 @@
   function initPage(scope) {
     var root = scope || document;
     initHeader();
+    initHomeScroll(root);
     initHero(root);
     initWhatKeywords(root);
     initImpactScroll(root);
     initProcessSteps(root);
     initServicesAccordion(root);
+    initAboutCards(root);
     initContactForm(root);
     initBackToTop();
   }

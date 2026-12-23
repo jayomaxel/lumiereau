@@ -192,7 +192,7 @@ CONTENT = {
         "home_p2": "Whether you’re entering a new market, building a brand from scratch or finding better ways to reach customers, we help you decide what to do first and put that decision into practice.",
         "cta_services": "Explore our services",
         "cta_services_view": "View services",
-        "cta_work": "See what the work looks like",
+        "cta_work": "View selected work",
         "cta_contact": "Discuss your project",
         # HOME — What we do (Mother Design underlined keyword interaction)
         "what_kicker": "What we do",
@@ -271,9 +271,9 @@ CONTENT = {
         "about_kicker": "About",
         "about_h1": "Commercial thinking. Local execution.",
         "about_cards": [
-            ("01", "Team & collaboration", "Based in Melbourne, we work in English and Chinese across Australia and Asia, keeping brand teams and local partners aligned from planning through delivery.", "about-question-01.jpg"),
-            ("02", "Commercial questions", "Who is the product for? Where will they buy it? What will it cost to reach them?", "about-question-02.jpg"),
-            ("03", "How we work", "Define the decision, test assumptions with market and customer feedback, then build a plan with clear priorities, owners and review points.", "about-question-03.jpg"),
+            ("01", "Our role & collaboration scope", "Based in Melbourne, we work in English and Chinese with brand teams and local partners across Australia and Asia, aligning strategy and delivery.", "about-question-01.jpg"),
+            ("02", "Commercial decision-making approach", "We clarify the customer, buying context and cost to reach them, then use market and customer insight to set priorities before recommending activity.", "about-question-02.jpg"),
+            ("03", "Project collaboration process", "We agree on scope, test key assumptions and set clear responsibilities. As the work progresses, we adapt to feedback and review each stage together.", "about-question-03.jpg"),
         ],
         "about_main": "We start with those questions before recommending a campaign or a channel.",
         "about_context": "Based in Melbourne, we work across Australia and Asia in English and Chinese, helping brand teams and local partners stay aligned from planning through to delivery.",
@@ -435,7 +435,7 @@ CONTENT = {
         "home_p2": "无论是进入新市场、从零搭建品牌，还是寻找更有效的获客方式，我们先帮你决定哪一步最值得做，再把它变成团队能执行的计划。",
         "cta_services": "了解服务",
         "cta_services_view": "查看服务",
-        "cta_work": "查看项目方向",
+        "cta_work": "查看合作案例",
         "cta_contact": "聊聊你的项目",
         # HOME — What we do
         "what_kicker": "核心业务",
@@ -514,9 +514,9 @@ CONTENT = {
         "about_kicker": "关于我们",
         "about_h1": "从商业判断出发，把事情落地。",
         "about_cards": [
-            ("01", "团队定位与协作范围", "立足墨尔本，以中英文服务澳洲与亚洲品牌，协助品牌团队与本地伙伴从方案到执行保持协同。", "about-question-01.jpg"),
-            ("02", "商业判断问题", "产品卖给谁？顾客会在哪买？获客需要投入多少？", "about-question-02.jpg"),
-            ("03", "推进方式", "先想清楚问题，再制定方案、验证假设、安排执行与复盘。", "about-question-03.jpg"),
+            ("01", "团队定位与协作范围", "团队立足墨尔本，以中英文与澳洲及亚洲的品牌团队和本地伙伴协作。从市场判断到品牌规划与执行，帮助各方对齐目标、同步信息，让计划落地。", "about-question-01.jpg"),
+            ("02", "商业判断方法", "我们先弄清产品面向谁、顾客会在哪里购买，以及触达他们需要多少投入。再结合市场、竞品与顾客反馈，判断机会是否成立、优先解决什么，避免方向未明时就急着投放。", "about-question-02.jpg"),
+            ("03", "项目合作流程", "合作从明确目标和范围开始。我们一起确认关键假设，制定分阶段计划与责任分工；推进过程中根据市场反馈调整，并在每个阶段复盘结果、确定下一步。", "about-question-03.jpg"),
         ],
         "about_main": "在推荐一次投放或一个渠道之前，我们先把这些问题想清楚。",
         "about_context": "团队立足墨尔本，以中英文在澳洲和亚洲协作，让品牌团队与本地伙伴从制定方案到执行都对齐重点。",
