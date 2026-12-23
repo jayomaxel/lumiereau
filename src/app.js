@@ -16,7 +16,7 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   }
 
-  /* 01 & 03 · Dual-State Floating -> Full-Width Navigation + Mobile Drawer */
+  /* 01 · Floating Navigation appears after the homepage hero + Mobile Drawer */
   function initHeader() {
     var header = qs('#site-header');
     if (!header) return;
@@ -32,11 +32,10 @@
       var hero = qs('.hero', activeRoot);
       if (hero && document.body.dataset.page === 'home') {
         var heroH = hero.offsetHeight || window.innerHeight || 700;
-        header.classList.toggle('is-hidden', y < heroH * 0.42);
+        header.classList.toggle('is-hidden', y < heroH);
         header.classList.remove('is-full');
       } else {
-        header.classList.remove('is-hidden');
-        header.classList.remove('is-full');
+        header.classList.remove('is-hidden', 'is-full');
       }
     }
 

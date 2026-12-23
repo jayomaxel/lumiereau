@@ -143,10 +143,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
                 f'data-href="{escape(svc_href)}">{escape(label)}</span>'
             )
 
-    first_kw = t["keywords"][0]
-    first_kw_href = href_fn(f'{route_path("services", lang)}#{first_kw["id"]}')
-
-    # Authorized brand wordmarks row under Why we do it
+    # Authorized brand wordmarks row retained as a continuous collaboration marquee
     brands_block = ""
     if cfg.get("show_authorized_brands", True):
         brand_links = "".join(
@@ -156,21 +153,12 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
         brands_block = (
             f'<div class="why-brands">'
             f'<div class="eyebrow">{escape(t["why_brands_kicker"])}</div>'
-            f'<div class="brand-strip">{brand_links}</div>'
+            f'<div class="brand-strip" aria-label="{escape(t["why_brands_kicker"])}">'
+            f'<div class="brand-strip-track">'
+            f'<div class="brand-strip-group">{brand_links}</div>'
+            f'<div class="brand-strip-group" aria-hidden="true">{brand_links}</div>'
+            f'</div></div>'
             f"</div>"
-        )
-
-    # Impact & Services: Service Name is Primary Title, Outcome is Secondary Body beside it (all 4 fit in 1 screen)
-    impact_rows = []
-    for item in t["impact_items"]:
-        svc_href = href_fn(f'{route_path("services", lang)}#{item["id"]}')
-        impact_rows.append(
-            f'<a class="impact-row" href="{escape(svc_href)}">'
-            f'<span class="impact-num">{escape(item["num"])}</span>'
-            f'<h3 class="impact-title">{escape(item["service_title"])}</h3>'
-            f'<p class="impact-outcome">{escape(item["outcome"])}</p>'
-            f'<span class="impact-arrow" aria-hidden="true">→</span>'
-            f"</a>"
         )
 
     return f"""
@@ -183,7 +171,11 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
   <div class="hero-foot">
     <div class="hero-dots" role="group" aria-label="Hero slides">{''.join(dots_html)}</div>
     <span class="hero-scroll-hint">{escape(t["hero_scroll"])}</span>
-    <button type="button" class="hero-ctrl" data-pause="{escape(t["hero_pause"])}" data-play="{escape(t["hero_play"])}">{escape(t["hero_pause"])}</button>
+    <div class="hero-lang-switch" role="group" aria-label="{escape(t["lang_switch_label"])}">
+      <a href="{escape(href_fn(route_path("home", "en")))}" lang="en" class="{"is-active" if lang == "en" else ""}"{aria_cur(lang == "en", "true")}>EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="{escape(href_fn(route_path("home", "zh")))}" lang="zh-Hans" class="{"is-active" if lang == "zh" else ""}"{aria_cur(lang == "zh", "true")}>中文</a>
+    </div>
   </div>
 </section>
 
@@ -199,57 +191,16 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
         <p class="intro-sub">{escape(t["home_p2"])}</p>
         <div class="cta-row">
           <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-          <a class="tlink" href="{escape(href_fn(route_path("work", lang)))}">{escape(t["cta_work"])} <span aria-hidden="true">→</span></a>
           <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
+          <a class="tlink" href="{escape(href_fn(route_path("work", lang)))}">{escape(t["cta_work"])} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="what-section" aria-label="{escape(t["what_kicker"])}">
-    <div class="what-layers">{''.join(what_layers)}</div>
-    <div class="what-inner">
-      <div>
-        <div class="eyebrow">{escape(t["what_kicker"])}</div>
-        <p class="what-statement">{''.join(sentence_parts)}</p>
-      </div>
-      <div class="what-foot" aria-live="polite">
-        <div class="what-card">
-          <h3 class="what-card-title">{escape(first_kw["title"])}</h3>
-          <p class="what-card-desc">{escape(first_kw["desc"])}</p>
-          <a class="tlink what-card-link" href="{escape(first_kw_href)}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="what-count">01 / 04</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="why-section">
+  <section class="why-section brand-only">
     <div class="wrap">
-      <div class="eyebrow">{escape(t["why_kicker"])}</div>
-      <p class="why-statement">{t["why_html"]}</p>
       {brands_block}
-    </div>
-  </section>
-
-  <section class="impact-section">
-    <div class="wrap">
-      <div class="impact-head">
-        <div>
-          <div class="eyebrow">{escape(t["impact_kicker"])}</div>
-          <h2>{escape(t["impact_h2"])}</h2>
-        </div>
-        <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="impact-list">{''.join(impact_rows)}</div>
-    </div>
-  </section>
-
-  <section class="home-closer">
-    <div class="wrap">
-      <div class="eyebrow">{escape(t["hero_sub"])}</div>
-      <h2>{escape(t["home_closer_h2"])}</h2>
-      <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </div>
@@ -258,63 +209,27 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
 
 def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
-    qs_html = "".join(
-        f'<div class="q-item"><span class="num">{escape(num)}</span><p>{escape(q)}</p></div>'
-        for num, q in t["about_qs"]
-    )
-    steps_html = "".join(
-        f'<article class="process-step{" is-active" if i == 0 else ""}" tabindex="0">'
-        f'<div>'
-        f'<span class="num">{escape(num)}</span>'
-        f'<h3>{escape(title)}</h3>'
-        f'<p class="process-body">{escape(desc)}</p>'
-        f"</div>"
-        f'<div class="process-output">{escape(output)}</div>'
-        f"</article>"
-        for i, (num, title, desc, output) in enumerate(t["how_steps"])
+    cards_html = "".join(
+        f'<article class="about-card">'
+        f'<img src="{asset_fn("images/" + image)}" alt="" loading="lazy">'
+        f'<div class="about-card-overlay"><span class="about-card-number">{escape(num)}</span>'
+        f'<div class="about-card-copy"><h2>{escape(title)}</h2><p>{escape(copy)}</p></div></div></article>'
+        for num, title, copy, image in t["about_cards"]
     )
     return f"""
-<section class="page-hero">
+<section class="about-page">
   <div class="wrap">
     <div class="eyebrow">{escape(t["about_kicker"])}</div>
-    <h1>{escape(t["about_h1"])}</h1>
-  </div>
-</section>
-
-<section class="about-editorial">
-  <div class="wrap about-cols">
-    <p class="about-main-copy">{escape(t["about_main"])}</p>
-    <div class="about-side-copy">
-      <p>{escape(t["about_sub"])}</p>
-      <p class="loc-note">{escape(t["contact_loc"])}</p>
-      <div class="cta-row">
-        <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-        <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
+    <div class="about-layout">
+      <div class="about-copy">
+        <h1 class="about-title">{escape(t["about_h1"])}</h1>
+        <div class="about-card-grid">{cards_html}</div>
+        <div class="cta-row about-cta">
+          <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
+          <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="questions-band">
-  <div class="wrap">
-    <div class="eyebrow">{escape(t["about_qs_kicker"])}</div>
-    <h2>{escape(t["about_qs_h2"])}</h2>
-    <div>{qs_html}</div>
-  </div>
-</section>
-
-<section class="process-section">
-  <div class="wrap">
-    <div class="process-head">
-      <div>
-        <div class="eyebrow">{escape(t["how_kicker"])}</div>
-        <h2>{escape(t["how_h2"])}</h2>
-      </div>
-      <div>
-        <p class="process-lead">{escape(t["how_lead"])}</p>
-      </div>
-    </div>
-    <div class="process-grid">{steps_html}</div>
   </div>
 </section>
 """
@@ -725,16 +640,11 @@ def render_shell(
           </div>
         </div>
 
-        <div class="footer-col">
-          <div class="footer-col-heading">{escape(t["footer_nav_heading"])}</div>
-          <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
-            {f_pages}
-          </nav>
-        </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Lumière Australia · {escape(t["footer_loc"])}</span>
+        <span>© 2026 Lumière Australia</span>
+        <span class="footer-location">{escape(t["footer_loc"])}</span>
         <a class="back-top" href="#main-content"><span>{escape(t["footer_top"])}</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
@@ -1095,15 +1005,10 @@ def build_single_file_preview(cfg: dict) -> Path:
             </a>
           </div>
         </div>
-        <div class="footer-col">
-          <div class="footer-col-heading" id="footer-nav-head">{escape(t_en["footer_nav_heading"])}</div>
-          <nav class="footer-nav-list footer-pages-list footer-dim-group" aria-label="Footer pages">
-            {f_pages_spa}
-          </nav>
-        </div>
       </div>
       <div class="footer-bottom">
-        <span id="footer-copy">© 2026 Lumière Australia · {escape(t_en["footer_loc"])}</span>
+        <span id="footer-copy">© 2026 Lumière Australia</span>
+        <span id="footer-location">{escape(t_en["footer_loc"])}</span>
         <a class="back-top" href="#main-content"><span id="footer-top-label">{escape(t_en["footer_top"])}</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
@@ -1178,11 +1083,10 @@ def build_single_file_preview(cfg: dict) -> Path:
       toggle.textContent = ch.menu;
 
       document.getElementById('footer-tagline').textContent = ch.tagline;
-      document.getElementById('footer-nav-head').textContent = ch.navHead;
       document.getElementById('footer-wwu').setAttribute('href', ch.wwuHref);
       document.getElementById('footer-wwu-default').textContent = ch.wwu;
       document.getElementById('footer-wwu-reveal').textContent = ch.wwuReveal;
-      document.getElementById('footer-copy').textContent = '© 2026 Lumière Australia · ' + ch.loc;
+      document.getElementById('footer-location').textContent = ch.loc;
       document.getElementById('footer-top-label').textContent = ch.top;
 
       window.scrollTo(0, 0);
