@@ -438,6 +438,10 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       data-msg-success="{escape(t["form_success"])}"
       data-msg-preview-ready="{escape(t["form_preview_ready"])}"{netlify_attr}>
       {netlify_hidden}
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
       {preview_notice}
       <div class="form-row-two">
         <div class="form-field">

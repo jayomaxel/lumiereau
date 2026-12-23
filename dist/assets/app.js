@@ -499,6 +499,12 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var honeyEl = qs('[name="_honey"]', form);
+      if (honeyEl && (honeyEl.value || '').trim() !== '') {
+        return;
+      }
+
+      var submitBtn = qs('.submit-btn', form);
       var name = (qs('[name="name"]', form).value || '').trim();
       var email = (qs('[name="email"]', form).value || '').trim();
       var company = (qs('[name="company"]', form).value || '').trim();
@@ -518,10 +524,54 @@
       var isZh = document.documentElement.lang.indexOf('zh') === 0;
       lastBriefText = buildBriefText({ name: name, email: email, company: company, website: website, message: message }, isZh);
 
-      if ((mode === 'endpoint' && endpoint) || mode === 'netlify_forms') {
-        var targetUrl = mode === 'netlify_forms' ? window.location.pathname : endpoint;
+      if (mode === 'endpoint' && endpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        statusEl.className = 'form-status';
+        statusEl.textContent = isZh ? '正在提交…' : 'Sending…';
+        var payload = {
+          name: name,
+          email: email,
+          company: company,
+          website: website,
+          message: message,
+          _replyto: email,
+          _subject: 'New Website Enquiry — Lumière Australia',
+          _template: 'table',
+          _captcha: 'false',
+          _honey: ''
+        };
+        fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            var ok = res.ok && (data.success === true || data.success === 'true' || data.ok === true);
+            if (!ok) throw new Error(data.message || ('HTTP ' + res.status));
+            return data;
+          });
+        }).then(function () {
+          statusEl.className = 'form-status is-ok';
+          statusEl.textContent = form.dataset.msgSuccess || 'Thanks for getting in touch. We’ve received your enquiry.';
+          if (dlBtn) dlBtn.classList.remove('is-ready');
+          form.reset();
+        }).catch(function (err) {
+          statusEl.className = 'form-status is-error';
+          statusEl.textContent = isZh
+            ? '提交暂时未成功，请稍后重试或先下载本地咨询简报。'
+            : 'Submission could not be completed right now. You can download your brief below.';
+          if (dlBtn) dlBtn.classList.add('is-ready');
+          if (window.console && console.warn) console.warn('Form submit error:', err);
+        }).then(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+      } else if (mode === 'netlify_forms') {
+        if (submitBtn) submitBtn.disabled = true;
         var body = new URLSearchParams(new FormData(form)).toString();
-        fetch(targetUrl, {
+        fetch(window.location.pathname, {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body
@@ -529,11 +579,14 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           statusEl.className = 'form-status is-ok';
           statusEl.textContent = form.dataset.msgSuccess || 'Thanks for getting in touch. We’ve received your enquiry.';
+          if (dlBtn) dlBtn.classList.remove('is-ready');
           form.reset();
         }).catch(function () {
           statusEl.className = 'form-status is-error';
           statusEl.textContent = isZh ? '提交暂时未成功，请稍后重试或先下载本地咨询简报。' : 'Submission could not be completed right now. You can download your brief below.';
           if (dlBtn) dlBtn.classList.add('is-ready');
+        }).then(function () {
+          if (submitBtn) submitBtn.disabled = false;
         });
       } else {
         // Honest preview mode: never show fake sent confirmation before inbox verification

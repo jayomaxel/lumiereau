@@ -1764,6 +1764,19 @@ body.lang-zh .form-field label {
   min-height: 52px;
   transition: background 0.25s ease, transform 0.25s ease;
 }
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
 .submit-btn:hover {
   background: var(--clay);
 }
@@ -3086,13 +3099,17 @@ body.lang-zh .about-card-copy p {
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
     <form class="enquiry-form" novalidate
-      data-mode="preview_download"
-      data-endpoint=""
+      data-mode="endpoint"
+      data-endpoint="https://formsubmit.co/ajax/contact@lumiereaustralia.com.au"
       data-msg-error="Please enter your name, a valid work email, your brand or company, and what you’d like help with."
       data-msg-success="Thanks for getting in touch. We’ve received your enquiry."
       data-msg-preview-ready="Enquiry brief validated (not transmitted in preview). Use “Download enquiry brief (.txt)” below to save a copy.">
       
-      <div class="form-notice">Preview mode: inbox routing is being verified ahead of launch, so submitting will not send an email yet. You can validate your details below and download a local enquiry brief (.txt).</div>
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      
       <div class="form-row-two">
         <div class="form-field">
           <label for="f-name-en">Name *</label>
@@ -3414,13 +3431,17 @@ body.lang-zh .about-card-copy p {
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
     <form class="enquiry-form" novalidate
-      data-mode="preview_download"
-      data-endpoint=""
+      data-mode="endpoint"
+      data-endpoint="https://formsubmit.co/ajax/contact@lumiereaustralia.com.au"
       data-msg-error="请完整填写姓名、有效的工作邮箱、品牌或公司，以及希望我们协助的事项。"
       data-msg-success="谢谢你的联系，我们已收到你的项目咨询。"
       data-msg-preview-ready="咨询信息已核对通过（预览环境未发送至服务器）。可点击下方“下载项目咨询简报 (.txt)”保存留档。">
       
-      <div class="form-notice">预览提示：正式收件邮箱正在上线前核验中，当前提交不会直接发送邮件。你可在此核对填写内容，并一键下载本地咨询简报 (.txt)。</div>
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      
       <div class="form-row-two">
         <div class="form-field">
           <label for="f-name-zh">姓名 *</label>
@@ -4154,6 +4175,12 @@ body.lang-zh .about-card-copy p {
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var honeyEl = qs('[name="_honey"]', form);
+      if (honeyEl && (honeyEl.value || '').trim() !== '') {
+        return;
+      }
+
+      var submitBtn = qs('.submit-btn', form);
       var name = (qs('[name="name"]', form).value || '').trim();
       var email = (qs('[name="email"]', form).value || '').trim();
       var company = (qs('[name="company"]', form).value || '').trim();
@@ -4173,10 +4200,54 @@ body.lang-zh .about-card-copy p {
       var isZh = document.documentElement.lang.indexOf('zh') === 0;
       lastBriefText = buildBriefText({ name: name, email: email, company: company, website: website, message: message }, isZh);
 
-      if ((mode === 'endpoint' && endpoint) || mode === 'netlify_forms') {
-        var targetUrl = mode === 'netlify_forms' ? window.location.pathname : endpoint;
+      if (mode === 'endpoint' && endpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        statusEl.className = 'form-status';
+        statusEl.textContent = isZh ? '正在提交…' : 'Sending…';
+        var payload = {
+          name: name,
+          email: email,
+          company: company,
+          website: website,
+          message: message,
+          _replyto: email,
+          _subject: 'New Website Enquiry — Lumière Australia',
+          _template: 'table',
+          _captcha: 'false',
+          _honey: ''
+        };
+        fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            var ok = res.ok && (data.success === true || data.success === 'true' || data.ok === true);
+            if (!ok) throw new Error(data.message || ('HTTP ' + res.status));
+            return data;
+          });
+        }).then(function () {
+          statusEl.className = 'form-status is-ok';
+          statusEl.textContent = form.dataset.msgSuccess || 'Thanks for getting in touch. We’ve received your enquiry.';
+          if (dlBtn) dlBtn.classList.remove('is-ready');
+          form.reset();
+        }).catch(function (err) {
+          statusEl.className = 'form-status is-error';
+          statusEl.textContent = isZh
+            ? '提交暂时未成功，请稍后重试或先下载本地咨询简报。'
+            : 'Submission could not be completed right now. You can download your brief below.';
+          if (dlBtn) dlBtn.classList.add('is-ready');
+          if (window.console && console.warn) console.warn('Form submit error:', err);
+        }).then(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+      } else if (mode === 'netlify_forms') {
+        if (submitBtn) submitBtn.disabled = true;
         var body = new URLSearchParams(new FormData(form)).toString();
-        fetch(targetUrl, {
+        fetch(window.location.pathname, {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body
@@ -4184,11 +4255,14 @@ body.lang-zh .about-card-copy p {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           statusEl.className = 'form-status is-ok';
           statusEl.textContent = form.dataset.msgSuccess || 'Thanks for getting in touch. We’ve received your enquiry.';
+          if (dlBtn) dlBtn.classList.remove('is-ready');
           form.reset();
         }).catch(function () {
           statusEl.className = 'form-status is-error';
           statusEl.textContent = isZh ? '提交暂时未成功，请稍后重试或先下载本地咨询简报。' : 'Submission could not be completed right now. You can download your brief below.';
           if (dlBtn) dlBtn.classList.add('is-ready');
+        }).then(function () {
+          if (submitBtn) submitBtn.disabled = false;
         });
       } else {
         // Honest preview mode: never show fake sent confirmation before inbox verification

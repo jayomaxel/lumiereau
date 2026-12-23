@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css?v=2341e23f">
+  <link rel="stylesheet" href="../../assets/styles.css?v=82fb6ea0">
 </head>
 <body class="lang-zh" data-page="contact">
   <a class="skip-link" href="#main-content">跳至正文内容</a>
@@ -70,13 +70,17 @@
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
     <form class="enquiry-form" novalidate
-      data-mode="preview_download"
-      data-endpoint=""
+      data-mode="endpoint"
+      data-endpoint="https://formsubmit.co/ajax/contact@lumiereaustralia.com.au"
       data-msg-error="请完整填写姓名、有效的工作邮箱、品牌或公司，以及希望我们协助的事项。"
       data-msg-success="谢谢你的联系，我们已收到你的项目咨询。"
       data-msg-preview-ready="咨询信息已核对通过（预览环境未发送至服务器）。可点击下方“下载项目咨询简报 (.txt)”保存留档。">
       
-      <div class="form-notice">预览提示：正式收件邮箱正在上线前核验中，当前提交不会直接发送邮件。你可在此核对填写内容，并一键下载本地咨询简报 (.txt)。</div>
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      
       <div class="form-row-two">
         <div class="form-field">
           <label for="f-name-zh">姓名 *</label>
@@ -141,6 +145,6 @@
     </div>
   </footer>
 
-  <script src="../../assets/app.js?v=f0808a4f" defer></script>
+  <script src="../../assets/app.js?v=4e2bbe05" defer></script>
 </body>
 </html>
