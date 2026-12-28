@@ -6095,3 +6095,30 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     box-sizing: border-box;
   }
 }
+
+/* The directory reuses the hero media surface, including its live video. */
+.directory-backdrop .hero-slides { position: absolute; inset: 0; overflow: hidden; }
+.directory-backdrop .hero-slide { position: absolute; inset: 0; }
+.directory-backdrop .hero-slide img,
+.directory-backdrop .hero-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.directory-backdrop .hero-slide img { filter: blur(18px); }
+.directory-backdrop .hero-slide video {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Decorative films never receive native video-player clicks in WebKit. */
+.hero-slide video {
+  pointer-events: none;
+  -webkit-media-controls: none;
+}
+.hero-slide video::-webkit-media-controls,
+.hero-slide video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}

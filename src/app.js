@@ -144,6 +144,8 @@
     directory.dataset.bound = '1';
     var open = false;
     var lockUntil = 0;
+    var backdrop = qs('.directory-backdrop', directory);
+    var deck = qs('.hero-slides', hero);
     var active = function () {
       var activeView = qs('.spa-view.is-active');
       return document.body.dataset.page === 'home' && (!activeView || activeView.contains(directory));
@@ -152,6 +154,12 @@
     function setOpen(next, move) {
       if (open === next) return;
       open = next;
+      // Keep a single video surface. WebKit can composite hidden duplicate
+      // video layers over the page when the directory is transformed.
+      if (deck && backdrop) {
+        if (open) backdrop.appendChild(deck);
+        else hero.insertBefore(deck, hero.firstChild);
+      }
       lockUntil = Date.now() + (reduceMotion ? 120 : 850);
       document.body.classList.toggle('directory-open', open);
       directory.classList.toggle('is-open', open);
@@ -218,7 +226,7 @@
           directory.setAttribute('inert', '');
           hero.removeAttribute('inert');
           hero.setAttribute('aria-hidden', 'false');
-          open = false;
+          setOpen(false, false);
           lockUntil = 0;
         });
       });
@@ -386,7 +394,18 @@
     var hero = qs('.hero', heroRoot);
     if (!hero) return;
 
-    var slides = qsa('.hero-slide', hero);
+    var deck = qs('.hero-slides', hero) || qs('.home-directory .hero-slides', hero.parentElement);
+    var slides = deck ? qsa('.hero-slide', deck) : [];
+    // Safari requires the muted property before requesting autoplay.
+    slides.forEach(function (slide) {
+      var video = qs('video', slide);
+      if (!video) return;
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+    });
     var dots = qsa('.hero-dots button', hero);
     var pauseBtn = qs('.hero-ctrl', hero);
     if (!slides.length) return;
@@ -402,24 +421,24 @@
         var on = k === idx;
         s.classList.toggle('is-active', on);
       });
-      var directorySlides = qsa('.directory-slide', hero.parentElement);
-      directorySlides.forEach(function (slide, k) {
-        slide.classList.toggle('is-active', k === idx);
-        var video = slide.querySelector('video');
-        if (video && k === idx) {
-          var original = slides[k].querySelector('video');
-          if (original && Math.abs(video.currentTime - original.currentTime) > 0.5) {
-            try { video.currentTime = original.currentTime; } catch (e) {}
-          }
-          video.muted = true;
-          var playback = video.play();
-          if (playback && playback.catch) playback.catch(function () {});
-        } else if (video) video.pause();
-      });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
         d.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
       });
+    }
+
+    function retryVisibleVideo() {
+      if (!playing) return;
+      var video = qs('video', slides[idx]);
+      if (!video || !video.paused) return;
+      video.muted = true;
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    }
+    if (!hero.dataset.videoGestureBound) {
+      hero.dataset.videoGestureBound = '1';
+      document.addEventListener('pointerdown', retryVisibleVideo, { passive: true });
+      document.addEventListener('keydown', retryVisibleVideo);
     }
 
     function syncTimer() {

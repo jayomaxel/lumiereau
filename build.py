@@ -103,7 +103,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
             active = " is-active" if video_index == 0 else ""
             slides_html.append(
                 f'<div class="hero-slide{active}">'
-                f'<video muted loop playsinline{" autoplay" if video_index == 0 else ""} preload="auto" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
+                f'<video muted loop playsinline webkit-playsinline{" autoplay" if video_index == 0 else ""} preload="auto" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
                 f'<source src="{asset_fn("images/" + video_name)}" type="video/mp4">'
                 "</video></div>"
             )
@@ -247,7 +247,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
         )
         directory = f"""
 <section class="home-directory" aria-label="{labels[0]}" aria-hidden="true" inert>
-  <div class="directory-backdrop" aria-hidden="true">{''.join(slides_html).replace('hero-slide', 'directory-slide')}</div>
+  <div class="directory-backdrop" aria-hidden="true"></div>
   <div class="directory-inner">
     <div class="directory-language" role="group" aria-label="{escape(t["lang_switch_label"])}">
       <a data-directory-lang href="{escape(href_fn(route_path("home", "en")))}" lang="en" class="{"is-active" if lang == "en" else ""}"{aria_cur(lang == "en", "true")}>EN</a>

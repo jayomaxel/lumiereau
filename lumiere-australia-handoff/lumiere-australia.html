@@ -6107,6 +6107,33 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     box-sizing: border-box;
   }
 }
+
+/* The directory reuses the hero media surface, including its live video. */
+.directory-backdrop .hero-slides { position: absolute; inset: 0; overflow: hidden; }
+.directory-backdrop .hero-slide { position: absolute; inset: 0; }
+.directory-backdrop .hero-slide img,
+.directory-backdrop .hero-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.directory-backdrop .hero-slide img { filter: blur(18px); }
+.directory-backdrop .hero-slide video {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Decorative films never receive native video-player clicks in WebKit. */
+.hero-slide video {
+  pointer-events: none;
+  -webkit-media-controls: none;
+}
+.hero-slide video::-webkit-media-controls,
+.hero-slide video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
 </style>
 </head>
 <body class="lang-en" data-page="home">
@@ -6135,7 +6162,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
   <main id="main-content">
     <div class="spa-view is-active" data-route="/" data-lang="en" data-page="home" style="display:block">
 <section class="hero" aria-label="Lumière Australia">
-  <div class="hero-slides"><div class="hero-slide is-active"><video muted loop playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Soft white botanical form behind sheer fabric in warm light" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Translucent pale silk folds moving through quiet light" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Editorial portrait silhouette softened through translucent veil" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Warm out-of-focus studio light reflections" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Motion-blurred figures walking across a minimal architectural room" loading="eager"></div></div>
+  <div class="hero-slides"><div class="hero-slide is-active"><video muted loop playsinline webkit-playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Soft white botanical form behind sheer fabric in warm light" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Translucent pale silk folds moving through quiet light" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Editorial portrait silhouette softened through translucent veil" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Warm out-of-focus studio light reflections" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Motion-blurred figures walking across a minimal architectural room" loading="eager"></div></div>
   <div class="hero-center">
     <span class="brand-logo is-white hero-logo"><img class="logo-black" src="__ASSET__:logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="__ASSET__:logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
     <div class="hero-message">
@@ -6156,7 +6183,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 
 
 <section class="home-directory" aria-label="Navigation" aria-hidden="true" inert>
-  <div class="directory-backdrop" aria-hidden="true"><div class="directory-slide is-active"><video muted loop playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="directory-slide"><video muted loop playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Soft white botanical form behind sheer fabric in warm light" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Translucent pale silk folds moving through quiet light" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Editorial portrait silhouette softened through translucent veil" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Warm out-of-focus studio light reflections" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Motion-blurred figures walking across a minimal architectural room" loading="eager"></div></div>
+  <div class="directory-backdrop" aria-hidden="true"></div>
   <div class="directory-inner">
     <div class="directory-language" role="group" aria-label="Language switcher">
       <a data-directory-lang href="#/" lang="en" class="is-active" aria-current="true">EN</a>
@@ -6409,7 +6436,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 </a>
 </div><div class="spa-view" data-route="/zh/" data-lang="zh" data-page="home" style="display:none">
 <section class="hero" aria-label="Lumière Australia">
-  <div class="hero-slides"><div class="hero-slide is-active"><video muted loop playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="暖色柔光与薄纱后的白色花朵氛围意象" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="轻柔光影中流动的浅色丝绸褶皱" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="半透明薄纱后的柔和光影轮廓" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="温暖散焦光斑与柔和质感氛围" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="极简留白空间中行进的动态模糊人物意象" loading="eager"></div></div>
+  <div class="hero-slides"><div class="hero-slide is-active"><video muted loop playsinline webkit-playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="暖色柔光与薄纱后的白色花朵氛围意象" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="轻柔光影中流动的浅色丝绸褶皱" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="半透明薄纱后的柔和光影轮廓" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="温暖散焦光斑与柔和质感氛围" loading="eager"></div><div class="hero-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="极简留白空间中行进的动态模糊人物意象" loading="eager"></div></div>
   <div class="hero-center">
     <span class="brand-logo is-white hero-logo"><img class="logo-black" src="__ASSET__:logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="__ASSET__:logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
     <div class="hero-message">
@@ -6430,7 +6457,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 
 
 <section class="home-directory" aria-label="导航" aria-hidden="true" inert>
-  <div class="directory-backdrop" aria-hidden="true"><div class="directory-slide is-active"><video muted loop playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="directory-slide"><video muted loop playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="暖色柔光与薄纱后的白色花朵氛围意象" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="轻柔光影中流动的浅色丝绸褶皱" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="半透明薄纱后的柔和光影轮廓" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="温暖散焦光斑与柔和质感氛围" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="极简留白空间中行进的动态模糊人物意象" loading="eager"></div></div>
+  <div class="directory-backdrop" aria-hidden="true"></div>
   <div class="directory-inner">
     <div class="directory-language" role="group" aria-label="语言切换">
       <a data-directory-lang href="#/" lang="en" class="">EN</a>
@@ -6859,6 +6886,8 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     directory.dataset.bound = '1';
     var open = false;
     var lockUntil = 0;
+    var backdrop = qs('.directory-backdrop', directory);
+    var deck = qs('.hero-slides', hero);
     var active = function () {
       var activeView = qs('.spa-view.is-active');
       return document.body.dataset.page === 'home' && (!activeView || activeView.contains(directory));
@@ -6867,6 +6896,12 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     function setOpen(next, move) {
       if (open === next) return;
       open = next;
+      // Keep a single video surface. WebKit can composite hidden duplicate
+      // video layers over the page when the directory is transformed.
+      if (deck && backdrop) {
+        if (open) backdrop.appendChild(deck);
+        else hero.insertBefore(deck, hero.firstChild);
+      }
       lockUntil = Date.now() + (reduceMotion ? 120 : 850);
       document.body.classList.toggle('directory-open', open);
       directory.classList.toggle('is-open', open);
@@ -6933,7 +6968,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
           directory.setAttribute('inert', '');
           hero.removeAttribute('inert');
           hero.setAttribute('aria-hidden', 'false');
-          open = false;
+          setOpen(false, false);
           lockUntil = 0;
         });
       });
@@ -7101,7 +7136,18 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     var hero = qs('.hero', heroRoot);
     if (!hero) return;
 
-    var slides = qsa('.hero-slide', hero);
+    var deck = qs('.hero-slides', hero) || qs('.home-directory .hero-slides', hero.parentElement);
+    var slides = deck ? qsa('.hero-slide', deck) : [];
+    // Safari requires the muted property before requesting autoplay.
+    slides.forEach(function (slide) {
+      var video = qs('video', slide);
+      if (!video) return;
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+    });
     var dots = qsa('.hero-dots button', hero);
     var pauseBtn = qs('.hero-ctrl', hero);
     if (!slides.length) return;
@@ -7117,24 +7163,24 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         var on = k === idx;
         s.classList.toggle('is-active', on);
       });
-      var directorySlides = qsa('.directory-slide', hero.parentElement);
-      directorySlides.forEach(function (slide, k) {
-        slide.classList.toggle('is-active', k === idx);
-        var video = slide.querySelector('video');
-        if (video && k === idx) {
-          var original = slides[k].querySelector('video');
-          if (original && Math.abs(video.currentTime - original.currentTime) > 0.5) {
-            try { video.currentTime = original.currentTime; } catch (e) {}
-          }
-          video.muted = true;
-          var playback = video.play();
-          if (playback && playback.catch) playback.catch(function () {});
-        } else if (video) video.pause();
-      });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
         d.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
       });
+    }
+
+    function retryVisibleVideo() {
+      if (!playing) return;
+      var video = qs('video', slides[idx]);
+      if (!video || !video.paused) return;
+      video.muted = true;
+      var attempt = video.play();
+      if (attempt && attempt.catch) attempt.catch(function () {});
+    }
+    if (!hero.dataset.videoGestureBound) {
+      hero.dataset.videoGestureBound = '1';
+      document.addEventListener('pointerdown', retryVisibleVideo, { passive: true });
+      document.addEventListener('keydown', retryVisibleVideo);
     }
 
     function syncTimer() {
