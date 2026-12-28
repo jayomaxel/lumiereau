@@ -59,9 +59,9 @@ def route_path(page_key: str, lang: str, slug: str | None = None) -> str:
 
 
 def rel_asset(route: str, asset_rel: str) -> str:
-    depth = len([seg for seg in route.strip("/").split("/") if seg])
-    up = "../" * depth
-    return f"{up}assets/{asset_rel}"
+    # Production pages are served from the domain root, even when a CDN
+    # rewrites a directory URL to its index file.
+    return f"/assets/{asset_rel}"
 
 
 def rel_href(from_route: str, to_route: str, spa: bool = False) -> str:
@@ -616,8 +616,10 @@ def render_shell(
     robots = "index,follow" if cfg.get("allow_indexing") else "noindex,nofollow"
     asset_fn = lambda rel: rel_asset(route, rel)
     active_nav_key = "work" if page_key == "case" else ("services" if page_key == "service" else page_key)
-    css_href = asset_fn("styles.css") + (f"?v={css_ver}" if css_ver else "")
-    js_href = asset_fn("app.js") + (f"?v={js_ver}" if js_ver else "")
+    # Keep the layout and behavior with the document so a stale or blocked
+    # asset request cannot leave the production page partially styled.
+    page_css = (SRC_DIR / "styles.css").read_text(encoding="utf-8")
+    page_js = (SRC_DIR / "app.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
 
     json_ld = ""
     if page_key == "home":
@@ -685,8 +687,8 @@ def render_shell(
   <link rel="icon" href="{asset_fn("favicon.svg")}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{css_href}">{json_ld}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>{page_css}</style>{json_ld}
 </head>
 <body class="{body_cls}" data-page="{page_key}">
   <a class="skip-link" href="#main-content">{escape(t["skip"])}</a>
@@ -731,7 +733,7 @@ def render_shell(
     </div>
   </footer>
 
-  <script src="{js_href}" defer></script>
+  <script>{page_js}</script>
 </body>
 </html>
 """
