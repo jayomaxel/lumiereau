@@ -103,7 +103,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
             active = " is-active" if video_index == 0 else ""
             slides_html.append(
                 f'<div class="hero-slide{active}">'
-                f'<video muted loop playsinline webkit-playsinline{" autoplay" if video_index == 0 else ""} preload="auto" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
+                f'<video muted loop playsinline webkit-playsinline{" autoplay" if video_index == 0 else ""} preload="metadata" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
                 f'<source src="{asset_fn("images/" + video_name)}" type="video/mp4">'
                 "</video></div>"
             )
@@ -115,7 +115,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
     for idx_img, (img_name, alt_en, alt_zh) in enumerate(HERO_SLIDES):
         i = idx_img + offset
         active = " is-active" if i == 0 else ""
-        prio = ' fetchpriority="high"' if i == 0 else ' loading="eager"'
+        prio = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
         alt = alt_en if lang == "en" else alt_zh
         slides_html.append(
             f'<div class="hero-slide{active}">'

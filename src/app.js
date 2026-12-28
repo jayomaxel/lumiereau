@@ -90,8 +90,7 @@
       if (toggle) {
         toggle.addEventListener('click', function () {
           if (document.body.dataset.page !== 'home') {
-            var home = qs('#header-home-link', header);
-            if (home) navigateSoftly(home.getAttribute('href'), true);
+            openPageMenu(header, toggle);
             return;
           }
           var open = header.classList.toggle('menu-open');
@@ -124,6 +123,57 @@
     updateNavOnScroll();
   }
 
+  // Open navigation over the current page without visiting the home route.
+  function openPageMenu(header, toggle) {
+    var existing = qs('.site-menu-overlay');
+    if (existing) { existing.closeMenu(); return; }
+    var overlay = document.createElement('section');
+    overlay.className = 'site-menu-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', document.documentElement.lang.indexOf('zh') === 0 ? '导航' : 'Navigation');
+    var inner = document.createElement('div');
+    inner.className = 'site-menu-overlay-inner';
+    var language = qs('.lang-switch', header);
+    if (language) inner.appendChild(language.cloneNode(true));
+    var nav = document.createElement('nav');
+    nav.className = 'site-menu-overlay-links';
+    qsa('.primary-nav a', header).forEach(function (link) {
+      nav.appendChild(link.cloneNode(true));
+    });
+    inner.appendChild(nav);
+    overlay.appendChild(inner);
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'site-menu-overlay-close';
+    close.textContent = toggle.dataset.closeLabel || 'Close';
+    overlay.appendChild(close);
+    var previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.appendChild(overlay);
+    toggle.setAttribute('aria-expanded', 'true');
+    function onKey(event) {
+      if (event.key === 'Escape') overlay.closeMenu();
+      if (event.key !== 'Tab') return;
+      var controls = qsa('a, button', overlay);
+      if (event.shiftKey && document.activeElement === controls[0]) {
+        event.preventDefault(); controls[controls.length - 1].focus();
+      } else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) {
+        event.preventDefault(); controls[0].focus();
+      }
+    }
+    overlay.closeMenu = function () {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+      toggle.setAttribute('aria-expanded', 'false');
+      overlay.remove();
+      toggle.focus({ preventScroll: true });
+    };
+    close.addEventListener('click', overlay.closeMenu);
+    document.addEventListener('keydown', onKey);
+    close.focus({ preventScroll: true });
+  }
+
   /* 02 · Home scroll transition: reveal the intro as it enters view. */
   function initHomeDirectory(root) {
     var view = qs('.spa-view.is-active', root) || root;
@@ -154,8 +204,7 @@
     function setOpen(next, move) {
       if (open === next) return;
       open = next;
-      // Keep a single video surface. WebKit can composite hidden duplicate
-      // video layers over the page when the directory is transformed.
+      // Keep one media surface for the hero and directory.
       if (deck && backdrop) {
         if (open) backdrop.appendChild(deck);
         else hero.insertBefore(deck, hero.firstChild);
@@ -417,9 +466,11 @@
 
     function showSlide(i) {
       idx = (i + slides.length) % slides.length;
-      slides.forEach(function (s, k) {
+      slides.forEach(function (slide, k) {
         var on = k === idx;
-        s.classList.toggle('is-active', on);
+        slide.classList.toggle('is-active', on);
+        var video = qs('video', slide);
+        if (video && !on) video.pause();
       });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
@@ -443,27 +494,41 @@
 
     function syncTimer() {
       if (heroTimer) clearTimeout(heroTimer);
-      var vid = slides[idx].querySelector('video');
-      if (vid) {
-        if (playing) {
-          vid.muted = true;
-          var p = vid.play();
-          if (p && p.catch) p.catch(function () {});
-        } else {
-          vid.pause();
-        }
+      heroTimer = null;
+      var slide = slides[idx];
+      var vid = qs('video', slide);
+      if (vid && playing && !document.hidden) {
+        vid.muted = true;
+        var p = vid.play();
+        if (p && p.catch) p.catch(function () {});
+      } else if (vid) {
+        vid.pause();
       }
-      if (playing && slides.length > 1) {
-        var dwell = slides[idx].querySelector('video') ? 8000 : 5000;
+      if (playing && !document.hidden && slides.length > 1) {
         heroTimer = setTimeout(function () {
           showSlide(idx + 1);
           syncTimer();
-        }, dwell);
+        }, vid ? 8000 : 5000);
       }
       if (pauseBtn) {
         pauseBtn.textContent = playing ? (pauseBtn.dataset.pause || 'Pause') : (pauseBtn.dataset.play || 'Play');
         pauseBtn.setAttribute('aria-pressed', playing ? 'false' : 'true');
       }
+    }
+
+    if (!hero.dataset.visibilityBound) {
+      hero.dataset.visibilityBound = '1';
+      document.addEventListener('visibilitychange', syncTimer);
+      window.addEventListener('pageshow', function () { showSlide(idx); syncTimer(); });
+      slides.forEach(function (slide, i) {
+        var video = qs('video', slide);
+        if (video) video.addEventListener('canplay', function () {
+          if (i === idx && playing && !document.hidden && video.paused) {
+            var attempt = video.play();
+            if (attempt && attempt.catch) attempt.catch(function () {});
+          }
+        });
+      });
     }
 
     if (!hero.dataset.bound) {
@@ -1067,29 +1132,162 @@
   }
   window.LumiereLanguageState = { capture: captureLanguageState, restore: restoreLanguageState };
 
-  // Static pages use the same state transfer across document navigations.
+  // Translate static pages in place. Retain existing elements and their event
+  // listeners, media playback, form values and interactive state.
   if (!qs('.spa-view')) {
+    var languageRequest = 0;
+    var languageBusy = false;
+    var languageDocuments = new Map();
+    function translateNode(current, incoming, base) {
+      if (current.nodeType === 3 && incoming.nodeType === 3) {
+        if (current.nodeValue !== incoming.nodeValue) current.nodeValue = incoming.nodeValue;
+        return;
+      }
+      if (current.nodeType !== 1 || incoming.nodeType !== 1 || current.tagName !== incoming.tagName) return;
+      var tag = current.tagName;
+      if (/^(SCRIPT|STYLE|VIDEO|SOURCE|INPUT|TEXTAREA|SELECT|svg|SVG)$/.test(tag)) return;
+      Array.prototype.forEach.call(incoming.attributes, function (attr) {
+        var name = attr.name;
+        if (name === 'class' || name === 'style' || name === 'aria-expanded' ||
+            name === 'aria-selected' || name === 'aria-current' || name === 'tabindex' ||
+            name === 'hidden' || name === 'inert' || name.indexOf('data-bound') === 0) return;
+        var value = attr.value;
+        if ((name === 'href' || name === 'data-href') && value && !/^(#|[a-z]+:|\/)/i.test(value)) {
+          var resolved = new URL(value, base);
+          value = resolved.pathname + resolved.search + resolved.hash;
+        }
+        if (current.getAttribute(name) !== value) current.setAttribute(name, value);
+      });
+      if (current.matches('.lang-switch a, .hero-lang-switch a, [data-directory-lang]')) {
+        current.classList.toggle('is-active', incoming.classList.contains('is-active'));
+      }
+      function meaningful(nodes) {
+        return Array.prototype.filter.call(nodes, function (node) {
+          if (node.nodeType === 1 && node.matches('.profile-swipe-nav, .route-veil')) return false;
+          return node.nodeType === 1 || (node.nodeType === 3 && /\S/.test(node.nodeValue));
+        });
+      }
+      var a = meaningful(current.childNodes);
+      var b = meaningful(incoming.childNodes);
+      var same = a.length === b.length && a.every(function (n, i) {
+        return n.nodeType === b[i].nodeType && (n.nodeType !== 1 || n.tagName === b[i].tagName);
+      });
+      if (!same) {
+        var ae = a.filter(function (n) { return n.nodeType === 1; });
+        var be = b.filter(function (n) { return n.nodeType === 1; });
+        if (ae.length && ae.length === be.length && ae.every(function (n, i) { return n.tagName === be[i].tagName; })) {
+          ae.forEach(function (node, i) { translateNode(node, be[i], base); });
+          var at = a.filter(function (n) { return n.nodeType === 3; });
+          var bt = b.filter(function (n) { return n.nodeType === 3; });
+          if (at.length === bt.length) at.forEach(function (node, i) { translateNode(node, bt[i], base); });
+          return;
+        }
+        if (/^(H[1-6]|P|A|BUTTON|SPAN|BLOCKQUOTE|LABEL|DIV)$/.test(tag) &&
+            !current.querySelector('video, img, input, button, a, form, section')) {
+          current.innerHTML = incoming.innerHTML;
+        }
+        return;
+      }
+      a.forEach(function (node, i) { translateNode(node, b[i], base); });
+    }
+    function readingAnchor() {
+      var nodes = qsa('main h1, main h2, main h3, main p, main .service-item, main .profile-card');
+      var y = window.innerHeight * .35;
+      var best = null, distance = Infinity;
+      nodes.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height || r.bottom < 0 || r.top > window.innerHeight) return;
+        var d = Math.abs(r.top - y);
+        if (d < distance) { best = el; distance = d; }
+      });
+      return best ? { el: best, top: best.getBoundingClientRect().top } : null;
+    }
+    function switchLanguage(url, push) {
+      var request = ++languageRequest;
+      languageBusy = true;
+      var cached = languageDocuments.get(url);
+      var load = cached ? Promise.resolve(cached) : fetch(url, { credentials: 'same-origin', headers: { Accept: 'text/html' } })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Language page unavailable');
+          return response.text();
+        }).then(function (html) {
+          // The document embeds its CSS and JS. Neither is needed for translation.
+          var content = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+          var parsed = new DOMParser().parseFromString(content, 'text/html');
+          if (languageDocuments.size >= 4) languageDocuments.delete(languageDocuments.keys().next().value);
+          languageDocuments.set(url, parsed);
+          return parsed;
+        });
+      load.then(function (next) {
+          if (request !== languageRequest) return;
+          if (!next.querySelector('main') || next.documentElement.lang === document.documentElement.lang) return;
+          var anchor = readingAnchor();
+          var y = window.scrollY || 0;
+          ['.skip-link', '#site-header', 'main', '.site-footer'].forEach(function (selector) {
+            var a = qs(selector), b = next.querySelector(selector);
+            if (a && b) translateNode(a, b, url);
+          });
+          // The home directory can be moved outside its original container
+          // while open. Update its text and controls without remounting it.
+          ['.hero-title', '.hero-positioning-detail', '.hero-scroll-hint',
+            '.hero-lang-switch a', '.directory-link', '.directory-services',
+            '[data-directory-lang]'].forEach(function (selector) {
+            var current = qsa(selector), translated = qsa(selector, next);
+            if (current.length !== translated.length) return;
+            current.forEach(function (el, i) { translateNode(el, translated[i], url); });
+          });
+          // Runtime controls may insert nodes between the original sections.
+          // Match editorial text independently so those controls stay mounted.
+          ['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'figcaption', '.eyebrow'].forEach(function (selector) {
+            var current = qsa(selector, qs('main'));
+            var translated = qsa(selector, next.querySelector('main'));
+            if (current.length !== translated.length) return;
+            current.forEach(function (el, i) {
+              var source = translated[i];
+              if (el.querySelector('a, button, input, video, img, select, textarea')) return;
+              if (el.innerHTML !== source.innerHTML) el.innerHTML = source.innerHTML;
+            });
+          });
+          document.documentElement.lang = next.documentElement.lang;
+          document.body.classList.toggle('lang-zh', next.documentElement.lang.indexOf('zh') === 0);
+          document.body.classList.toggle('lang-en', next.documentElement.lang.indexOf('zh') !== 0);
+          document.title = next.title;
+          var overlay = qs('.site-menu-overlay');
+          if (overlay) {
+            var menuLinks = qsa('.site-menu-overlay-links a', overlay);
+            var headerLinks = qsa('.primary-nav a', qs('#site-header'));
+            menuLinks.forEach(function (link, i) {
+              if (headerLinks[i]) translateNode(link, headerLinks[i], url);
+            });
+            var menuLanguage = qs('.lang-switch', overlay);
+            var headerLanguage = qs('.lang-switch', qs('#site-header'));
+            if (menuLanguage && headerLanguage) translateNode(menuLanguage, headerLanguage, url);
+            var close = qs('.site-menu-overlay-close', overlay);
+            if (close) close.textContent = qs('#menu-toggle').dataset.closeLabel;
+          }
+          if (push) history.pushState({ lumiereLanguage: true }, '', url);
+          function restorePosition() {
+            var delta = anchor && anchor.el.isConnected ? anchor.el.getBoundingClientRect().top - anchor.top : 0;
+            window.scrollTo({ top: Math.max(0, (window.scrollY || 0) + delta), behavior: 'instant' });
+          }
+          restorePosition();
+          requestAnimationFrame(restorePosition);
+        }).catch(function (error) {
+          console.warn('Language switch failed:', error);
+        }).then(function () { if (request === languageRequest) languageBusy = false; });
+    }
     document.addEventListener('click', function (event) {
       var link = event.target.closest('.lang-switch a, .hero-lang-switch a, [data-directory-lang]');
-      if (!link || link.classList.contains('is-active')) return;
-      try {
-        sessionStorage.setItem('lumiere-language-state', JSON.stringify({
-          path: new URL(link.href).pathname, state: captureLanguageState(qs('main') || document)
-        }));
-      } catch (e) {}
-    });
-    window.addEventListener('pageshow', function () {
-      try {
-        var saved = JSON.parse(sessionStorage.getItem('lumiere-language-state') || 'null');
-        sessionStorage.removeItem('lumiere-language-state');
-        if (saved && saved.path === location.pathname) {
-          if (window.LumiereInit) window.LumiereInit(document);
-          restoreLanguageState(qs('main') || document, saved.state);
-        }
-      } catch (e) {}
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!link.classList.contains('is-active')) switchLanguage(new URL(link.href).href, true);
+    }, true);
+    window.addEventListener('popstate', function () {
+      if (!languageBusy) switchLanguage(location.href, false);
     });
   }
-
   window.LumiereInit = initPage;
 
   if (document.readyState === 'loading') {

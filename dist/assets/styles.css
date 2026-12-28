@@ -6122,3 +6122,66 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
   display: none !important;
   -webkit-appearance: none;
 }
+
+/* Avoid animating media layers that are fully transparent. */
+.hero-slide:not(.is-active) img,
+.hero-slide:not(.is-active) video { animation-play-state: paused; }
+
+/* Page navigation opens in place, keeping the current page and scroll intact. */
+.site-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  isolation: isolate;
+  background: #28231e;
+  color: #fffaf2;
+}
+.site-menu-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  background: linear-gradient(rgba(25,20,16,.48), rgba(25,20,16,.48)),
+    url("/assets/images/atmosphere-01-flower.jpg") center / cover;
+  filter: blur(18px);
+}
+.site-menu-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 6.5vh, 48px);
+  padding: 24px;
+}
+.site-menu-overlay .lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.site-menu-overlay .lang-switch a { color: #e0d7cb; }
+.site-menu-overlay .lang-switch a.is-active { color: white; border-bottom: 1px solid; }
+.site-menu-overlay-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2.5vh, 25px);
+}
+.site-menu-overlay-links a {
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.65vw, 27px);
+  line-height: 1.4;
+  color: #fffaf2;
+}
+.lang-zh .site-menu-overlay-links a { font-family: var(--zh-serif); }
+.site-menu-overlay-links a:hover,
+.site-menu-overlay-links a:focus-visible { color: white; }
+.site-menu-overlay-close {
+  position: absolute;
+  top: max(24px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+  color: #fffaf2;
+  padding: 8px 12px;
+}
