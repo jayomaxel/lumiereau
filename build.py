@@ -19,7 +19,7 @@ import shutil
 from html import escape
 from pathlib import Path
 
-from src.content import BRANDS, CONTENT, PAGES
+from src.content import BRANDS, CONTENT, PAGES, SERVICE_DETAILS
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -50,6 +50,8 @@ def route_path(page_key: str, lang: str, slug: str | None = None) -> str:
         return prefix
     if page_key == "case" and slug:
         return f"{prefix}selected-work/{slug}/"
+    if page_key == "service" and slug:
+        return f"{prefix}services/{slug}/"
     for k, sub, _, _ in PAGES:
         if k == page_key:
             return f"{prefix}{sub}"
@@ -101,7 +103,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
             active = " is-active" if video_index == 0 else ""
             slides_html.append(
                 f'<div class="hero-slide{active}">'
-                f'<video muted loop playsinline preload="metadata" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
+                f'<video muted loop playsinline{" autoplay" if video_index == 0 else ""} preload="auto" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
                 f'<source src="{asset_fn("images/" + video_name)}" type="video/mp4">'
                 "</video></div>"
             )
@@ -170,16 +172,18 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
             f"</div>"
         )
 
-    return f"""
+    home_html = f"""
 <section class="hero" aria-label="Lumière Australia">
   <div class="hero-slides">{''.join(slides_html)}</div>
   <div class="hero-center">
     {render_brand_logo(asset_fn, white=True, extra_cls="hero-logo")}
-    <h1 class="hero-title">{escape(t["hero_tag"])}</h1>
+    <div class="hero-message">
+      <h1 class="hero-title">{escape(t["hero_tag"])}</h1>
+    </div>
   </div>
   <div class="hero-foot">
     <div class="hero-dots" role="group" aria-label="Hero slides">{''.join(dots_html)}</div>
-    <span class="hero-scroll-hint">{escape(t["hero_scroll"])}</span>
+    <button type="button" class="hero-scroll-hint" data-home-next>{escape(t["hero_scroll"])}</button>
     <div class="hero-lang-switch" role="group" aria-label="{escape(t["lang_switch_label"])}">
       <a href="{escape(href_fn(route_path("home", "en")))}" lang="en" class="{"is-active" if lang == "en" else ""}"{aria_cur(lang == "en", "true")}>EN</a>
       <span aria-hidden="true">/</span>
@@ -194,19 +198,34 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
       <div class="intro-left">
         <div class="eyebrow">{escape(t["home_intro_kicker"])}</div>
         <h2>{escape(t["home_intro_h2"])}</h2>
+        <p class="intro-lede">{escape(t["home_lede"])}</p>
+        <a class="tlink home-section-link" href="{escape(href_fn(route_path("about", lang)))}">{escape(t["home_about_link"])} <span aria-hidden="true">→</span></a>
       </div>
       <div class="intro-right">
-        <p class="intro-lede">{escape(t["home_lede"])}</p>
-        <p class="intro-sub">{escape(t["home_p2"])}</p>
-        <div class="cta-row">
-          <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-          <a class="tlink" href="{escape(href_fn(route_path("work", lang)))}">{escape(t["cta_work"])} <span aria-hidden="true">→</span></a>
-          <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
+        <div class="intro-image">
+          <img src="{asset_fn("images/home-about-light.webp")}" alt="" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
+  <section class="home-expertise">
+    <div class="wrap">
+      <div class="expertise-heading"><h2>{escape(t["home_expertise_kicker"])}</h2></div>
+      <p class="expertise-intro">{escape(t["home_expertise_intro"])}</p>
+      <div class="services-list home-service-list">
+        {''.join(render_home_service_row(s) for s in t["services"])}
+      </div>
+      <a class="tlink home-services-link" href="{escape(href_fn(route_path("services", lang)))}">{"探索更多服务" if lang == "zh" else "Explore all services"} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  {f'''<section class="home-work"><div class="wrap">
+    <div class="expertise-heading"><h2>{escape(t["home_work_kicker"])}</h2>
+      <a class="tlink" href="{escape(href_fn(route_path("work", lang)))}">{escape(t["home_work_kicker"])} <span aria-hidden="true">→</span></a></div>
+    <p class="expertise-intro">{escape(t["home_work_intro"])}</p>
+    <div class="home-work-grid">
+      {''.join(f'<a class="home-work-card" href="{escape(href_fn(route_path("case", lang, b["slug"])))}"><img src="{asset_fn("images/" + b["image"])}" alt="" loading="lazy"><div><span class="eyebrow">{escape(b[lang]["scope"])}</span><h3>{escape(b["name"])} <span aria-hidden="true">→</span></h3><p>{escape(b[lang]["summary"])}</p></div></a>' for b in BRANDS[:2])}
+    </div></div></section>''' if cfg.get("show_authorized_brands", True) else ""}
   <section class="why-section brand-only">
     <div class="wrap">
       {brands_block}
@@ -214,75 +233,155 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
   </section>
 </div>
 """
+    if cfg.get("home_mode") == "directory":
+        labels = ("导航", "首页", "关于我们", "服务", "精选项目", "联系我们", "返回首页") if lang == "zh" else ("Navigation", "Home", "About us", "Services", "Selected work", "Contact", "Back to home")
+        links = "".join(
+            f'<a class="directory-link" href="{escape(href_fn(route_path(key, lang)))}">{escape(label)}</a>'
+            for key, label in zip(("about", "services", "work", "contact"), labels[2:6])
+        )
+        directory = f"""
+<section class="home-directory" aria-label="{labels[0]}" aria-hidden="true" inert>
+  <div class="directory-inner">
+    <div class="directory-language" role="group" aria-label="{escape(t["lang_switch_label"])}">
+      <a data-directory-lang href="{escape(href_fn(route_path("home", "en")))}" lang="en" class="{"is-active" if lang == "en" else ""}"{aria_cur(lang == "en", "true")}>EN</a>
+      <span aria-hidden="true">/</span>
+      <a data-directory-lang href="{escape(href_fn(route_path("home", "zh")))}" lang="zh-Hans" class="{"is-active" if lang == "zh" else ""}"{aria_cur(lang == "zh", "true")}>中文</a>
+    </div>
+    <nav class="directory-links" aria-label="{labels[0]}">
+      {links}
+    </nav>
+    <p class="directory-services">{escape(" · ".join(t["hero_services"]))}</p>
+  </div>
+</section>"""
+        return home_html.split('<div class="home-sheet">', 1)[0] + directory
+    return home_html
 
 
 def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
-    cards_html = "".join(
-        f'<article class="about-card" tabindex="0" aria-label="{escape(title)}">'
+    title = "关于我们" if lang == "zh" else "About Us"
+    sections = "".join(
+        f'<article class="profile-card" id="profile-{lang}-{escape(num)}">'
         f'<img src="{asset_fn("images/" + image)}" alt="" loading="lazy">'
-        f'<div class="about-card-overlay"><span class="about-card-number">{escape(num)}</span>'
-        f'<div class="about-card-copy"><h2>{escape(title)}</h2><p>{escape(copy)}</p></div></div></article>'
-        for num, title, copy, image in t["about_cards"]
+        f'<button type="button" class="profile-card-trigger" aria-expanded="false" '
+        f'aria-controls="profile-copy-{lang}-{escape(num)}">'
+        f'<span class="profile-card-number">{escape(num)}</span>'
+        f'<span class="profile-card-title">{escape(heading)}</span></button>'
+        f'<div class="profile-card-copy" id="profile-copy-{lang}-{escape(num)}"><p>{escape(copy)}</p></div>'
+        f'</article>'
+        for num, heading, copy, image in t["about_cards"]
     )
     return f"""
-<section class="about-page">
-  <div class="wrap">
-    <div class="eyebrow">{escape(t["about_kicker"])}</div>
-    <div class="about-layout">
-      <div class="about-copy">
-        <h1 class="about-title">{escape(t["about_h1"])}</h1>
-        <div class="about-card-grid">{cards_html}</div>
-        <div class="cta-row about-cta">
-          <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["cta_contact"])} <span aria-hidden="true">→</span></a>
-          <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
-        </div>
+<article class="profile-page">
+  <div class="profile-container">
+    <div class="profile-overview">
+      <div class="profile-overview-copy">
+        <h1 class="profile-title">{title}</h1>
+        <div class="profile-intro"><p>{escape(t["about_intro"])}</p></div>
       </div>
+      <figure class="profile-image">
+        <img src="{asset_fn("images/atmosphere-04-bokeh.jpg")}" alt="" loading="eager">
+      </figure>
+    </div>
+    <section class="profile-sections" aria-label="{escape(t["how_h2"])}">
+      <div class="profile-chapter-label">{'工作方法' if lang == 'zh' else 'Our Approach'}</div>
+      <h2 class="profile-sections-title">{escape(t["how_h2"])}</h2>
+      <div class="profile-cards">{sections}</div>
+    </section>
+    <div class="cta-row profile-cta">
+      <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">{escape(t["cta_services"])} <span aria-hidden="true">→</span></a>
     </div>
   </div>
-</section>
+</article>
 """
+
+
+def render_home_service_row(svc: dict) -> str:
+    return (
+        f'<article class="home-service-row">'
+        f'<h3>{escape(svc["title"])}</h3><span class="num">{escape(svc["num"])}</span>'
+        f'</article>'
+    )
 
 
 def render_services(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     t = CONTENT[lang]
-    items_html = []
-    for i, svc in enumerate(t["services"]):
-        is_open = False
-        tags = "".join(f"<li>{escape(tag)}</li>" for tag in svc["tags"])
-        items_html.append(
-            f'<article class="service-item{" is-open" if is_open else ""}" id="{escape(svc["id"])}" data-service-id="{escape(svc["id"])}">'
-            f'<button type="button" class="service-trigger" aria-expanded="{"true" if is_open else "false"}">'
-            f'<span class="num">{escape(svc["num"])}</span>'
-            f'<h2>{escape(svc["title"])}</h2>'
-            f'<span class="icon" aria-hidden="true">+</span>'
-            f"</button>"
-            f'<div class="service-panel"><div class="service-panel-inner">'
-            f'<div class="service-panel-body">'
-            f"<span></span>"
-            f'<p>{escape(svc["body"])}</p>'
-            f'<ul class="service-tags">{tags}</ul>'
-            f"</div></div></div>"
-            f"</article>"
+    scope_label = "服务范围" if lang == "zh" else "Scope of work"
+    output_label = "预期交付" if lang == "zh" else "Indicative deliverables"
+    sections = []
+    service_images = {
+        "market-entry": "atmosphere-05-figures.jpg",
+        "brand-incubation": "atmosphere-01-flower.jpg",
+        "integrated-marketing": "atmosphere-02-silk.jpg",
+        "creator-campaigns": "atmosphere-03-veil.jpg",
+    }
+    for svc in t["services"]:
+        detail = SERVICE_DETAILS[lang][svc["id"]]
+        panel_id = f'service-panel-{lang}-{svc["id"]}'
+        tab_base = f'scope-{lang}-{svc["id"]}'
+        scope_tabs = "".join(
+            f'<button type="button" role="tab" id="{escape(tab_base)}-tab-{i}" '
+            f'class="{"is-active" if i == 0 else ""}" aria-controls="{escape(tab_base)}-panel-{i}" aria-selected="{"true" if i == 0 else "false"}" '
+            f'tabindex="{0 if i == 0 else -1}">{escape(title)}</button>'
+            for i, (title, copy) in enumerate(detail["scope"])
         )
-
+        scope_panels = "".join(
+            f'<div class="scope-tab-panel" role="tabpanel" id="{escape(tab_base)}-panel-{i}" '
+            f'aria-labelledby="{escape(tab_base)}-tab-{i}" tabindex="0"{" hidden" if i else ""}>'
+            f'<p>{escape(copy)}</p></div>'
+            for i, (title, copy) in enumerate(detail["scope"])
+        )
+        sections.append(
+            f'<section class="service-item" id="{escape(svc["id"])}">'
+            f'<h2 class="service-heading"><button type="button" class="service-trigger" '
+            f'aria-expanded="false" aria-controls="{escape(panel_id)}">'
+            f'<span class="service-name">{escape(svc["title"])}</span>'
+            f'<span class="num">{escape(svc["num"])}</span><span class="icon" aria-hidden="true">+</span>'
+            f'</button></h2>'
+            f'<div class="service-panel" id="{escape(panel_id)}" inert>'
+            f'<div class="service-panel-inner"><div class="service-expanded">'
+            f'<figure class="service-visual"><img src="{asset_fn("images/" + service_images[svc["id"]])}" alt="" loading="lazy"></figure>'
+            f'<div class="service-copy">'
+            f'<p class="service-full-lead">{escape(svc["body"])}</p>'
+            f'<div class="scope-interactive"><h3 class="scope-label" id="{escape(tab_base)}-label">{scope_label}</h3>'
+            f'<div class="scope-tabs" role="tablist" aria-labelledby="{escape(tab_base)}-label">{scope_tabs}</div>'
+            f'<div class="scope-panels">{scope_panels}</div></div>'
+            f'<div class="detail-output"><h3>{output_label}</h3><p>{escape(detail["output"])}</p></div>'
+            f'</div></div></div></div></section>'
+        )
     return f"""
-<section class="page-hero">
-  <div class="wrap">
-    <div class="eyebrow">{escape(t["svc_kicker"])}</div>
-    <h1>{escape(t["svc_h1"])}</h1>
-    <p class="page-standfirst">{escape(t["svc_intro"])}</p>
-  </div>
-</section>
+<div class="services-section services-index"><div class="wrap">
+  <h1 class="services-sr-only">{escape(t["svc_h1"])}</h1>
+  <div class="services-list">{''.join(sections)}</div>
+  <div class="services-cta"><a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["svc_cta"])} <span aria-hidden="true">→</span></a></div>
+</div></div>
+"""
 
-<section class="services-section">
-  <div class="wrap">
-    <div class="services-list">{''.join(items_html)}</div>
-    <div class="services-cta">
-      <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["svc_cta"])} <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
+
+def render_service_detail(lang: str, slug: str, asset_fn, href_fn, cfg: dict) -> str:
+    svc = next(s for s in CONTENT[lang]["services"] if s["id"] == slug)
+    detail = SERVICE_DETAILS[lang][slug]
+    labels = (
+        ("服务范围", "预期交付", "返回服务", "聊聊你的项目")
+        if lang == "zh" else
+        ("Scope of work", "Indicative deliverables", "Back to services", "Discuss your project")
+    )
+    scope = "".join(
+        f'<article class="detail-scope-item"><h3>{escape(title)}</h3><p>{escape(copy)}</p></article>'
+        for title, copy in detail["scope"]
+    )
+    return f"""
+<section class="page-hero service-detail-hero"><div class="wrap">
+  <a class="tlink" href="{escape(href_fn(route_path("services", lang)))}">← {labels[2]}</a>
+  <div class="eyebrow">{escape(svc["num"])} · {escape(CONTENT[lang]["svc_kicker"])}</div>
+  <h1>{escape(svc["title"])}</h1>
+  <p class="page-standfirst">{escape(svc["body"])}</p>
+</div></section>
+<section class="service-detail-scope"><div class="wrap">
+  <h2>{labels[0]}</h2><div class="detail-scope-grid">{scope}</div>
+  <div class="detail-output"><h2>{labels[1]}</h2><p>{escape(detail["output"])}</p></div>
+  <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{labels[3]} <span aria-hidden="true">→</span></a>
+</div></section>
 """
 
 
@@ -319,15 +418,6 @@ def render_work(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
             f'<div class="work-grid">{"".join(cards)}</div>'
         )
 
-    brief_rows = "".join(
-        f'<article class="brief-item">'
-        f'<span class="num">{escape(num)}</span>'
-        f"<h3>{escape(title)}</h3>"
-        f'<div class="brief-copy"><strong>{escape(lead)}</strong><p>{escape(body)}</p></div>'
-        f"</article>"
-        for num, title, lead, body in t["briefs"]
-    )
-
     return f"""
 <section class="page-hero">
   <div class="wrap">
@@ -340,11 +430,6 @@ def render_work(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
 <section class="work-section">
   <div class="wrap">
     {quad_block}
-    <div class="briefs-block">
-      <div class="eyebrow">{escape(t["briefs_kicker"])}</div>
-      <h2>{escape(t["briefs_h2"])}</h2>
-      <div>{brief_rows}</div>
-    </div>
     <div class="work-cta">
       <a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["work_cta"])} <span aria-hidden="true">→</span></a>
     </div>
@@ -492,7 +577,13 @@ def render_shell(
     zh_route = route_path(page_key, "zh", slug)
     site_url = cfg["site_url"].rstrip("/")
 
-    if page_key == "case" and slug:
+    if page_key == "service" and slug:
+        svc = next(s for s in t["services"] if s["id"] == slug)
+        title = f'{svc["title"]} — Lumière Australia'
+        desc = svc["body"]
+        og_img_name = "atmosphere-01-flower.jpg"
+        og_img_alt = "Lumière Australia"
+    elif page_key == "case" and slug:
         brand = next(b for b in BRANDS if b["slug"] == slug)
         title = f'{brand["name"]} — {t["titles"]["work"]}'
         desc = brand[lang]["summary"]
@@ -507,7 +598,7 @@ def render_shell(
     og_img_url = f"{site_url}/assets/images/{og_img_name}"
     robots = "index,follow" if cfg.get("allow_indexing") else "noindex,nofollow"
     asset_fn = lambda rel: rel_asset(route, rel)
-    active_nav_key = "work" if page_key == "case" else page_key
+    active_nav_key = "work" if page_key == "case" else ("services" if page_key == "service" else page_key)
     css_href = asset_fn("styles.css") + (f"?v={css_ver}" if css_ver else "")
     js_href = asset_fn("app.js") + (f"?v={js_ver}" if js_ver else "")
 
@@ -585,7 +676,7 @@ def render_shell(
 
   <header class="{header_cls}" id="site-header">
     <div class="nav-bar">
-      <a href="{escape(route_path("home", lang))}" aria-label="Lumière Australia — {escape(page_map["home"])}">
+      <a id="header-home-link" href="{escape(route_path("home", lang))}" aria-label="Lumière Australia — {escape(page_map["home"])}">
         {render_brand_logo(asset_fn)}
       </a>
       <nav class="primary-nav" id="primary-nav" aria-label="{escape(t["nav_label"])}">
@@ -593,7 +684,7 @@ def render_shell(
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="{escape(t["lang_switch_label"])}">
-          <a href="{escape(en_route)}" lang="en" class="{"is-active" if lang == "en" else ""}"{aria_cur(lang == "en", "true")}>English</a>
+          <a href="{escape(en_route)}" lang="en" class="{"is-active" if lang == "en" else ""}"{aria_cur(lang == "en", "true")}>EN</a>
           <a href="{escape(zh_route)}" lang="zh-Hans" class="{"is-active" if lang == "zh" else ""}"{aria_cur(lang == "zh", "true")}>中文</a>
         </div>
         <button type="button" class="menu-toggle" id="menu-toggle"
@@ -622,12 +713,15 @@ def render_shell(
             </a>
           </div>
         </div>
-
+        <nav class="footer-menu" aria-label="{escape(t["footer_nav_heading"])}">
+          <span class="footer-col-heading">{escape(t["footer_nav_heading"])}</span>
+          {f_pages}
+        </nav>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia</span>
-        <span class="footer-location">{escape(t["footer_loc"])}</span>
+
         <a class="back-top" href="#main-content"><span>{escape(t["footer_top"])}</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
@@ -739,7 +833,7 @@ def build_multi_page(cfg: dict) -> list[str]:
     shutil.copy2(ASSETS_SRC / "logo-black.svg", DIST / "assets" / "logo-black.svg")
     shutil.copy2(ASSETS_SRC / "logo-white.svg", DIST / "assets" / "logo-white.svg")
     shutil.copy2(ASSETS_SRC / "favicon.svg", DIST / "assets" / "favicon.svg")
-    for img in (ASSETS_SRC / "images").glob("*.jpg"):
+    for img in (p for p in (ASSETS_SRC / "images").iterdir() if p.suffix.lower() in {".jpg", ".webp", ".png"}):
         shutil.copy2(img, DIST / "assets" / "images" / img.name)
     for vid in (ASSETS_SRC / "images").glob("*.mp4"):
         shutil.copy2(vid, DIST / "assets" / "images" / vid.name)
@@ -819,7 +913,7 @@ def build_multi_page(cfg: dict) -> list[str]:
 
 def data_uri(path: Path) -> str:
     ext = path.suffix.lower()
-    mime = "image/svg+xml" if ext == ".svg" else ("image/png" if ext == ".png" else ("video/mp4" if ext == ".mp4" else "image/jpeg"))
+    mime = {".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4"}.get(ext, "image/jpeg")
     b64 = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:{mime};base64,{b64}"
 
@@ -830,7 +924,7 @@ def build_single_file_preview(cfg: dict) -> Path:
         "logo-white.svg": data_uri(ASSETS_SRC / "logo-white.svg"),
         "favicon.svg": data_uri(ASSETS_SRC / "favicon.svg"),
     }
-    for img in (ASSETS_SRC / "images").glob("*.jpg"):
+    for img in (p for p in (ASSETS_SRC / "images").iterdir() if p.suffix.lower() in {".jpg", ".webp", ".png"}):
         uri_cache[f"images/{img.name}"] = data_uri(img)
     for vid in (ASSETS_SRC / "images").glob("*.mp4"):
         uri_cache[f"images/{vid.name}"] = data_uri(vid)
@@ -961,7 +1055,7 @@ def build_single_file_preview(cfg: dict) -> Path:
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <a href="#/" id="lang-en" lang="en" class="is-active" aria-current="true">English</a>
+          <a href="#/" id="lang-en" lang="en" class="is-active" aria-current="true">EN</a>
           <a href="#/zh/" id="lang-zh" lang="zh-Hans">中文</a>
         </div>
         <button type="button" class="menu-toggle" id="menu-toggle"
@@ -990,10 +1084,14 @@ def build_single_file_preview(cfg: dict) -> Path:
             </a>
           </div>
         </div>
+        <nav class="footer-menu" aria-label="Navigation">
+          <span class="footer-col-heading" id="footer-nav-heading">Navigation</span>
+          {f_pages_spa}
+        </nav>
       </div>
       <div class="footer-bottom">
         <span id="footer-copy">© 2026 Lumière Australia</span>
-        <span id="footer-location">{escape(t_en["footer_loc"])}</span>
+
         <a class="back-top" href="#main-content"><span id="footer-top-label">{escape(t_en["footer_top"])}</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
@@ -1046,6 +1144,9 @@ def build_single_file_preview(cfg: dict) -> Path:
       var previousInfo = currentRoute ? META[currentRoute] : null;
       var keepViewport = !!(previousInfo && previousInfo.page === info.page && previousInfo.lang !== info.lang);
       var previousScrollY = window.scrollY || window.pageYOffset || 0;
+      var oldView = document.querySelector('.spa-view.is-active');
+      var languageState = keepViewport && oldView && window.LumiereLanguageState
+        ? window.LumiereLanguageState.capture(oldView) : null;
       var lang = info.lang, ch = NAV.chrome[lang];
       document.documentElement.lang = info.htmlLang;
       document.body.className = lang === 'zh' ? 'lang-zh' : 'lang-en';
@@ -1086,32 +1187,55 @@ def build_single_file_preview(cfg: dict) -> Path:
       toggle.textContent = ch.menu;
 
       document.getElementById('footer-tagline').textContent = ch.tagline;
+      document.getElementById('footer-nav-heading').textContent = ch.navHead;
+      document.querySelector('.footer-menu').setAttribute('aria-label', ch.navHead);
       document.getElementById('footer-wwu').setAttribute('href', ch.wwuHref);
       document.getElementById('footer-wwu-default').textContent = ch.wwu;
       document.getElementById('footer-wwu-reveal').textContent = ch.wwuReveal;
-      document.getElementById('footer-location').textContent = ch.loc;
       document.getElementById('footer-top-label').textContent = ch.top;
 
-      if (!keepViewport) window.scrollTo(0, 0);
+      if (!keepViewport) window.scrollTo({{ top: 0, left: 0, behavior: 'instant' }});
       if (window.LumiereInit) window.LumiereInit(activeView || document);
-      if (menuWasOpen && siteHeader) {{
+      if (menuWasOpen && siteHeader && previousInfo && previousInfo.page === info.page && previousInfo.lang !== info.lang) {{
         siteHeader.classList.add('menu-open');
         toggle.setAttribute('aria-expanded', 'true');
         toggle.textContent = toggle.dataset.closeLabel || ch.close;
         document.body.style.overflow = 'hidden';
       }}
       currentRoute = r;
-      if (keepViewport) window.scrollTo(0, previousScrollY);
+      if (window.lumiereKeepDirectory && info.page === 'home') {{
+        window.lumiereKeepDirectory = false;
+        var directory = activeView && activeView.querySelector('.home-directory');
+        if (directory && directory.openMenu) {{
+          directory.classList.add('is-swapping');
+          directory.openMenu();
+          setTimeout(function () {{ directory.classList.remove('is-swapping'); }}, 320);
+        }}
+      }}
+      if (languageState && window.LumiereLanguageState) {{
+        window.LumiereLanguageState.restore(activeView, languageState);
+      }} else if (keepViewport) window.scrollTo({{ top: previousScrollY, left: 0, behavior: 'instant' }});
 
       if (parsed.anchor && activeView) {{
-        var target = activeView.querySelector('[data-service-id="' + parsed.anchor + '"]');
+        var target = Array.prototype.find.call(activeView.querySelectorAll('[id], [data-service-id]'), function (el) {{ return el.id === parsed.anchor || el.dataset.serviceId === parsed.anchor; }});
         if (target) {{
           var btn = target.querySelector('.service-trigger');
           if (btn && !target.classList.contains('is-open')) btn.click();
-          setTimeout(function(){{ target.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }}, 80);
+          setTimeout(function(){{ target.scrollIntoView({{ behavior: 'instant', block: 'start' }}); }}, 80);
         }}
       }}
     }}
+    window.LumiereNavigate = function (href) {{
+      history.pushState(null, '', href);
+      applySpaRoute();
+    }};
+    window.LumiereSwitchDirectoryLanguage = window.LumiereNavigate;
+    document.addEventListener('click', function (event) {{
+      var link = event.target.closest('.lang-switch a, .hero-lang-switch a, [data-directory-lang]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!link.classList.contains('is-active')) window.LumiereNavigate(link.getAttribute('href'));
+    }});
     window.addEventListener('hashchange', applySpaRoute);
     applySpaRoute();
   }})();

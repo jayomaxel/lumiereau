@@ -26,14 +26,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/styles.css?v=2341e23f">
+  <link rel="stylesheet" href="../assets/styles.css?v=56b4f698">
 </head>
 <body class="lang-en" data-page="about">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="site-header">
     <div class="nav-bar">
-      <a href="/" aria-label="Lumière Australia — Home">
+      <a id="header-home-link" href="/" aria-label="Lumière Australia — Home">
         <span class="brand-logo"><img class="logo-black" src="../assets/logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="../assets/logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
       </a>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
@@ -41,7 +41,7 @@
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <a href="/about/" lang="en" class="is-active" aria-current="true">English</a>
+          <a href="/about/" lang="en" class="is-active" aria-current="true">EN</a>
           <a href="/zh/about/" lang="zh-Hans" class="">中文</a>
         </div>
         <button type="button" class="menu-toggle" id="menu-toggle"
@@ -53,21 +53,27 @@
 
   <main id="main-content">
     
-<section class="about-page">
-  <div class="wrap">
-    <div class="eyebrow">About</div>
-    <div class="about-layout">
-      <div class="about-copy">
-        <h1 class="about-title">Commercial thinking. Local execution.</h1>
-        <div class="about-card-grid"><article class="about-card" tabindex="0" aria-label="Our role &amp; collaboration scope"><img src="../assets/images/about-question-01.jpg" alt="" loading="lazy"><div class="about-card-overlay"><span class="about-card-number">01</span><div class="about-card-copy"><h2>Our role &amp; collaboration scope</h2><p>Based in Melbourne, we work in English and Chinese with brand teams and local partners across Australia and Asia, aligning strategy and delivery.</p></div></div></article><article class="about-card" tabindex="0" aria-label="Commercial decision-making approach"><img src="../assets/images/about-question-02.jpg" alt="" loading="lazy"><div class="about-card-overlay"><span class="about-card-number">02</span><div class="about-card-copy"><h2>Commercial decision-making approach</h2><p>We clarify the customer, buying context and cost to reach them, then use market and customer insight to set priorities before recommending activity.</p></div></div></article><article class="about-card" tabindex="0" aria-label="Project collaboration process"><img src="../assets/images/about-question-03.jpg" alt="" loading="lazy"><div class="about-card-overlay"><span class="about-card-number">03</span><div class="about-card-copy"><h2>Project collaboration process</h2><p>We agree on scope, test key assumptions and set clear responsibilities. As the work progresses, we adapt to feedback and review each stage together.</p></div></div></article></div>
-        <div class="cta-row about-cta">
-          <a class="tlink" href="/contact/">Discuss your project <span aria-hidden="true">→</span></a>
-          <a class="tlink" href="/services/">Explore our services <span aria-hidden="true">→</span></a>
-        </div>
+<article class="profile-page">
+  <div class="profile-container">
+    <div class="profile-overview">
+      <div class="profile-overview-copy">
+        <h1 class="profile-title">About Us</h1>
+        <div class="profile-intro"><p>Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands. We work with emerging and growing businesses across Australia and Asia, bringing brand development, market strategy and integrated marketing into one growth plan. Working in English and Chinese, we connect brand teams with local partners from planning through to delivery.</p></div>
       </div>
+      <figure class="profile-image">
+        <img src="../assets/images/atmosphere-04-bokeh.jpg" alt="" loading="eager">
+      </figure>
+    </div>
+    <section class="profile-sections" aria-label="How we work">
+      <div class="profile-chapter-label">Our Approach</div>
+      <h2 class="profile-sections-title">How we work</h2>
+      <div class="profile-cards"><article class="profile-card" id="profile-en-01"><img src="../assets/images/about-question-01.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-en-01"><span class="profile-card-number">01</span><span class="profile-card-title">Our Role &amp; Collaboration Scope</span></button><div class="profile-card-copy" id="profile-copy-en-01"><p>Based in Melbourne, we work in English and Chinese with brand teams and local partners across Australia and Asia, aligning strategy and delivery.</p></div></article><article class="profile-card" id="profile-en-02"><img src="../assets/images/about-question-02.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-en-02"><span class="profile-card-number">02</span><span class="profile-card-title">Commercial Decision-Making Approach</span></button><div class="profile-card-copy" id="profile-copy-en-02"><p>We clarify the customer, buying context and cost to reach them, then use market and customer insight to set priorities before recommending activity.</p></div></article><article class="profile-card" id="profile-en-03"><img src="../assets/images/about-question-03.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-en-03"><span class="profile-card-number">03</span><span class="profile-card-title">Project Collaboration Process</span></button><div class="profile-card-copy" id="profile-copy-en-03"><p>We agree on scope, test key assumptions and set clear responsibilities. As the work progresses, we adapt to feedback and review each stage together.</p></div></article></div>
+    </section>
+    <div class="cta-row profile-cta">
+      <a class="tlink" href="/services/">Explore our services <span aria-hidden="true">→</span></a>
     </div>
   </div>
-</section>
+</article>
 
   </main>
 
@@ -86,17 +92,20 @@
             </a>
           </div>
         </div>
-
+        <nav class="footer-menu" aria-label="Navigation">
+          <span class="footer-col-heading">Navigation</span>
+          <a href="/">Home</a><a href="/about/" aria-current="page">About</a><a href="/services/">Services</a><a href="/selected-work/">Selected Work</a><a href="/contact/">Contact</a>
+        </nav>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia</span>
-        <span class="footer-location">Melbourne, Australia · English &amp; 中文</span>
+
         <a class="back-top" href="#main-content"><span>Back to top</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/app.js?v=f0808a4f" defer></script>
+  <script src="../assets/app.js?v=74140dce" defer></script>
 </body>
 </html>

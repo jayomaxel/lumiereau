@@ -26,14 +26,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/styles.css?v=2341e23f">
+  <link rel="stylesheet" href="../../assets/styles.css?v=56b4f698">
 </head>
 <body class="lang-zh" data-page="services">
   <a class="skip-link" href="#main-content">跳至正文内容</a>
 
   <header class="site-header" id="site-header">
     <div class="nav-bar">
-      <a href="/zh/" aria-label="Lumière Australia — 首页">
+      <a id="header-home-link" href="/zh/" aria-label="Lumière Australia — 首页">
         <span class="brand-logo"><img class="logo-black" src="../../assets/logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="../../assets/logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
       </a>
       <nav class="primary-nav" id="primary-nav" aria-label="主导航">
@@ -41,7 +41,7 @@
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="语言切换">
-          <a href="/services/" lang="en" class="">English</a>
+          <a href="/services/" lang="en" class="">EN</a>
           <a href="/zh/services/" lang="zh-Hans" class="is-active" aria-current="true">中文</a>
         </div>
         <button type="button" class="menu-toggle" id="menu-toggle"
@@ -53,22 +53,11 @@
 
   <main id="main-content">
     
-<section class="page-hero">
-  <div class="wrap">
-    <div class="eyebrow">服务</div>
-    <h1>四项服务，可以单项合作，也可以组合。</h1>
-    <p class="page-standfirst">可以从一个项目开始。开始前先定好范围和分工。</p>
-  </div>
-</section>
-
-<section class="services-section">
-  <div class="wrap">
-    <div class="services-list"><article class="service-item" id="market-entry" data-service-id="market-entry"><button type="button" class="service-trigger" aria-expanded="false"><span class="num">01</span><h2>澳洲市场进入评估</h2><span class="icon" aria-hidden="true">+</span></button><div class="service-panel"><div class="service-panel-inner"><div class="service-panel-body"><span></span><p>适合在判断要不要进澳洲的团队。需求、竞品、定价、渠道，先给判断，再小范围验证。</p><ul class="service-tags"><li>需求与品类梳理</li><li>竞品与定价对照</li><li>渠道选择</li><li>首轮验证方案</li></ul></div></div></div></article><article class="service-item" id="brand-incubation" data-service-id="brand-incubation"><button type="button" class="service-trigger" aria-expanded="false"><span class="num">02</span><h2>品牌孵化与增长</h2><span class="icon" aria-hidden="true">+</span></button><div class="service-panel"><div class="service-panel-inner"><div class="service-panel-body"><span></span><p>适合从零起步，或准备往前走一步的品牌。定位、产品与渠道，一张清楚的路线图。</p><ul class="service-tags"><li>品牌定位</li><li>产品与销售方案</li><li>渠道与上市节奏</li><li>增长路线图</li></ul></div></div></div></article><article class="service-item" id="integrated-marketing" data-service-id="integrated-marketing"><button type="button" class="service-trigger" aria-expanded="false"><span class="num">03</span><h2>整合营销与本地执行</h2><span class="icon" aria-hidden="true">+</span></button><div class="service-panel"><div class="service-panel-inner"><div class="service-panel-body"><span></span><p>适合准备接触顾客的品牌。快闪、展会、零售、线上推广同一套计划，活动后跟进和衡量一并安排。</p><ul class="service-tags"><li>快闪与展会</li><li>零售活动</li><li>线上推广安排</li><li>活动跟进与衡量</li></ul></div></div></div></article><article class="service-item" id="creator-campaigns" data-service-id="creator-campaigns"><button type="button" class="service-trigger" aria-expanded="false"><span class="num">04</span><h2>达人合作与品牌传播</h2><span class="icon" aria-hidden="true">+</span></button><div class="service-panel"><div class="service-panel-inner"><div class="service-panel-body"><span></span><p>适合想找对人、不是只买曝光的品牌。按受众选达人，brief 与交付标准提前说清。</p><ul class="service-tags"><li>达人筛选匹配</li><li>内容 brief</li><li>Instagram &amp; 小红书</li><li>交付与评估标准</li></ul></div></div></div></article></div>
-    <div class="services-cta">
-      <a class="tlink" href="/zh/contact/">聊聊适合你的合作范围 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
+<div class="services-section services-index"><div class="wrap">
+  <h1 class="services-sr-only">四项服务，可以单项合作，也可以组合。</h1>
+  <div class="services-list"><section class="service-item" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-market-entry"><span class="service-name">澳洲市场进入评估</span><span class="num">01</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-market-entry" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="../../assets/images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">面向正在评估澳洲市场的团队。我们梳理需求、竞品、定价与渠道，判断进入机会，并设计小范围试点来验证关键假设。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-market-entry-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-market-entry-label"><button type="button" role="tab" id="scope-zh-market-entry-tab-0" class="is-active" aria-controls="scope-zh-market-entry-panel-0" aria-selected="true" tabindex="0">品类与需求</button><button type="button" role="tab" id="scope-zh-market-entry-tab-1" class="" aria-controls="scope-zh-market-entry-panel-1" aria-selected="false" tabindex="-1">竞品与定价</button><button type="button" role="tab" id="scope-zh-market-entry-tab-2" class="" aria-controls="scope-zh-market-entry-panel-2" aria-selected="false" tabindex="-1">渠道选择</button><button type="button" role="tab" id="scope-zh-market-entry-tab-3" class="" aria-controls="scope-zh-market-entry-panel-3" aria-selected="false" tabindex="-1">首轮试点</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-0" aria-labelledby="scope-zh-market-entry-tab-0" tabindex="0"><p>梳理品类需求、目标客群及支持市场机会判断的初步信号。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-1" aria-labelledby="scope-zh-market-entry-tab-1" tabindex="0" hidden><p>比较相关品牌的定位、价格带和销售渠道。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-2" aria-labelledby="scope-zh-market-entry-tab-2" tabindex="0" hidden><p>结合品牌资源与目标，筛选零售、分销及线上渠道。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-3" aria-labelledby="scope-zh-market-entry-tab-3" tabindex="0" hidden><p>明确试点范围、需要验证的假设及下一步决策所需的反馈。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>市场评估、渠道候选清单及首轮试点建议。</p></div></div></div></div></div></section><section class="service-item" id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-brand-incubation"><span class="service-name">品牌孵化与增长</span><span class="num">02</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-brand-incubation" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="../../assets/images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">为初创及成长型品牌梳理定位、产品与销售渠道，把上市计划或下一阶段增长目标落实为分阶段路线图。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-brand-incubation-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-brand-incubation-label"><button type="button" role="tab" id="scope-zh-brand-incubation-tab-0" class="is-active" aria-controls="scope-zh-brand-incubation-panel-0" aria-selected="true" tabindex="0">品牌定位</button><button type="button" role="tab" id="scope-zh-brand-incubation-tab-1" class="" aria-controls="scope-zh-brand-incubation-panel-1" aria-selected="false" tabindex="-1">产品与销售方案</button><button type="button" role="tab" id="scope-zh-brand-incubation-tab-2" class="" aria-controls="scope-zh-brand-incubation-panel-2" aria-selected="false" tabindex="-1">渠道路线</button><button type="button" role="tab" id="scope-zh-brand-incubation-tab-3" class="" aria-controls="scope-zh-brand-incubation-panel-3" aria-selected="false" tabindex="-1">阶段目标</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-0" aria-labelledby="scope-zh-brand-incubation-tab-0" tabindex="0"><p>明确目标客群、品牌主张与竞争环境。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-1" aria-labelledby="scope-zh-brand-incubation-tab-1" tabindex="0" hidden><p>梳理产品组合、定价考虑及顾客选择品牌的理由。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-2" aria-labelledby="scope-zh-brand-incubation-tab-2" tabindex="0" hidden><p>确定优先渠道，规划上市或增长的推进顺序。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-3" aria-labelledby="scope-zh-brand-incubation-tab-3" tabindex="0" hidden><p>为路线图明确优先事项、责任分工与复盘节点。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>品牌定位与产品方案框架，以及分阶段增长路线图。</p></div></div></div></div></div></section><section class="service-item" id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-integrated-marketing"><span class="service-name">整合营销与本地执行</span><span class="num">03</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-integrated-marketing" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="../../assets/images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">围绕共同目标统筹快闪、展会、零售活动与线上推广。从现场顾客体验到活动后的线索跟进，提前规划执行与复盘。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-integrated-marketing-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-integrated-marketing-label"><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-0" class="is-active" aria-controls="scope-zh-integrated-marketing-panel-0" aria-selected="true" tabindex="0">营销方向</button><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-1" class="" aria-controls="scope-zh-integrated-marketing-panel-1" aria-selected="false" tabindex="-1">快闪与零售</button><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-2" class="" aria-controls="scope-zh-integrated-marketing-panel-2" aria-selected="false" tabindex="-1">线上协同</button><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-3" class="" aria-controls="scope-zh-integrated-marketing-panel-3" aria-selected="false" tabindex="-1">跟进与复盘</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-0" aria-labelledby="scope-zh-integrated-marketing-tab-0" tabindex="0"><p>明确商业目标、目标受众及各触点传递的核心信息。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-1" aria-labelledby="scope-zh-integrated-marketing-tab-1" tabindex="0" hidden><p>规划快闪、展会或零售活动中的顾客体验。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-2" aria-labelledby="scope-zh-integrated-marketing-tab-2" tabindex="0" hidden><p>让线上推广与现场体验、活动排期相互配合。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-3" aria-labelledby="scope-zh-integrated-marketing-tab-3" tabindex="0" hidden><p>约定衡量方式，安排咨询线索和活动反馈的后续跟进。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>涵盖渠道、执行时间与复盘指标的整合营销计划。</p></div></div></div></div></div></section><section class="service-item" id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-creator-campaigns"><span class="service-name">达人合作与品牌传播</span><span class="num">04</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-creator-campaigns" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="../../assets/images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">根据目标受众与传播目标筛选 Instagram、小红书达人，提前明确内容要求、交付排期与效果评估方式。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-creator-campaigns-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-creator-campaigns-label"><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-0" class="is-active" aria-controls="scope-zh-creator-campaigns-panel-0" aria-selected="true" tabindex="0">受众与信息</button><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-1" class="" aria-controls="scope-zh-creator-campaigns-panel-1" aria-selected="false" tabindex="-1">达人筛选</button><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-2" class="" aria-controls="scope-zh-creator-campaigns-panel-2" aria-selected="false" tabindex="-1">内容与交付</button><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-3" class="" aria-controls="scope-zh-creator-campaigns-panel-3" aria-selected="false" tabindex="-1">效果评估</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-0" aria-labelledby="scope-zh-creator-campaigns-tab-0" tabindex="0"><p>明确需要触达的人群，以及内容应传递的核心信息。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-1" aria-labelledby="scope-zh-creator-campaigns-tab-1" tabindex="0" hidden><p>评估受众匹配度、内容风格及相关平台经验。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-2" aria-labelledby="scope-zh-creator-campaigns-tab-2" tabindex="0" hidden><p>与选定达人确认内容要求、排期与审核节点。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-3" aria-labelledby="scope-zh-creator-campaigns-tab-3" tabindex="0" hidden><p>上线前约定交付标准与评估方式，结束后复盘可用数据。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>达人候选清单、内容 Brief、交付排期与评估框架。</p></div></div></div></div></div></section></div>
+  <div class="services-cta"><a class="tlink" href="/zh/contact/">聊聊适合你的合作范围 <span aria-hidden="true">→</span></a></div>
+</div></div>
 
   </main>
 
@@ -87,17 +76,20 @@
             </a>
           </div>
         </div>
-
+        <nav class="footer-menu" aria-label="页面导航">
+          <span class="footer-col-heading">页面导航</span>
+          <a href="/zh/">首页</a><a href="/zh/about/">关于我们</a><a href="/zh/services/" aria-current="page">服务</a><a href="/zh/selected-work/">精选项目</a><a href="/zh/contact/">联系我们</a>
+        </nav>
       </div>
 
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia</span>
-        <span class="footer-location">澳大利亚墨尔本 · English &amp; 中文</span>
+
         <a class="back-top" href="#main-content"><span>回到顶部</span> <span class="chevron" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script src="../../assets/app.js?v=f0808a4f" defer></script>
+  <script src="../../assets/app.js?v=74140dce" defer></script>
 </body>
 </html>

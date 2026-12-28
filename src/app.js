@@ -20,6 +20,41 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   }
 
+  // Cover the route change briefly so each destination settles without a scroll jump.
+  var routeTransitionBusy = false;
+  function navigateSoftly(href, openDirectory, beforeNavigate) {
+    if (!href || routeTransitionBusy) return;
+    routeTransitionBusy = true;
+    var veil = document.createElement('div');
+    veil.className = 'route-veil';
+    veil.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(veil);
+    function go() {
+      if (beforeNavigate) beforeNavigate();
+      if (openDirectory) {
+        window.lumiereKeepDirectory = true;
+        try { sessionStorage.setItem('lumiere-directory-language', '1'); } catch (e) {}
+      }
+      if (window.LumiereNavigate && href.charAt(0) === '#') {
+        window.LumiereNavigate(href);
+        try { sessionStorage.removeItem('lumiere-directory-language'); } catch (e) {}
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            veil.classList.remove('is-visible');
+            setTimeout(function () { veil.remove(); routeTransitionBusy = false; }, reduceMotion ? 0 : 360);
+          });
+        });
+      } else {
+        window.location.href = href;
+      }
+    }
+    if (reduceMotion) { go(); return; }
+    window.requestAnimationFrame(function () {
+      veil.classList.add('is-visible');
+      setTimeout(go, 200);
+    });
+  }
+
   /* 01 · Floating Navigation appears after the homepage hero + Mobile Drawer */
   function initHeader() {
     var header = qs('#site-header');
@@ -36,7 +71,7 @@
       var hero = qs('.hero', activeRoot);
       if (hero && document.body.dataset.page === 'home') {
         var heroH = hero.offsetHeight || window.innerHeight || 700;
-        var intro = qs('.intro-section', activeRoot);
+        var intro = qs('.home-directory, .intro-section', activeRoot);
         var introTop = intro ? intro.getBoundingClientRect().top + y : heroH;
         // Tie the reveal point to the next section itself so it stays in sync
         // with the snap target across viewport sizes and animated scrolls.
@@ -54,6 +89,11 @@
 
       if (toggle) {
         toggle.addEventListener('click', function () {
+          if (document.body.dataset.page !== 'home') {
+            var home = qs('#header-home-link', header);
+            if (home) navigateSoftly(home.getAttribute('href'), true);
+            return;
+          }
           var open = header.classList.toggle('menu-open');
           toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
           toggle.textContent = open ? (toggle.dataset.closeLabel || 'Close') : (toggle.dataset.menuLabel || 'Menu');
@@ -85,12 +125,114 @@
   }
 
   /* 02 · Home scroll transition: reveal the intro as it enters view. */
+  function initHomeDirectory(root) {
+    var view = qs('.spa-view.is-active', root) || root;
+    var directory = qs('.home-directory', view);
+    var hero = qs('.hero', view);
+    if (!directory || !hero) return false;
+    function restoreDirectoryLanguage() {
+      try {
+        if (sessionStorage.getItem('lumiere-directory-language') !== '1') return;
+        sessionStorage.removeItem('lumiere-directory-language');
+        if (directory.openMenu) directory.openMenu();
+      } catch (e) {}
+    }
+    if (directory.dataset.bound) {
+      restoreDirectoryLanguage();
+      return true;
+    }
+    directory.dataset.bound = '1';
+    var open = false;
+    var lockUntil = 0;
+    var active = function () {
+      var activeView = qs('.spa-view.is-active');
+      return document.body.dataset.page === 'home' && (!activeView || activeView.contains(directory));
+    };
+    function distance() { return Math.max(1, hero.offsetHeight); }
+    function setOpen(next, move) {
+      if (open === next) return;
+      open = next;
+      lockUntil = Date.now() + (reduceMotion ? 120 : 850);
+      document.body.classList.toggle('directory-open', open);
+      directory.classList.toggle('is-open', open);
+      directory.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) directory.removeAttribute('inert');
+      else directory.setAttribute('inert', '');
+      hero.setAttribute('aria-hidden', open ? 'true' : 'false');
+      if (open) hero.setAttribute('inert', '');
+      else hero.removeAttribute('inert');
+      if (move) window.scrollTo(0, open ? distance() : 0);
+    }
+    qsa('[data-directory-lang]', directory).forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (!window.LumiereSwitchDirectoryLanguage) return;
+        event.preventDefault();
+        if (link.classList.contains('is-active')) return;
+        if (window.LumiereSwitchDirectoryLanguage) {
+          window.LumiereSwitchDirectoryLanguage(link.getAttribute('href'));
+          return;
+        }
+        try { sessionStorage.setItem('lumiere-directory-language', '1'); } catch (e) {}
+        window.lumiereKeepDirectory = true;
+        setOpen(false, false);
+      });
+    });
+    directory.restoreOpen = function (next) {
+      setOpen(next, false);
+      document.body.classList.toggle('directory-open', next);
+    };
+    directory.openMenu = function () {
+      setOpen(true, false);
+      lockUntil = Date.now() + 1200;
+      window.scrollTo(0, distance());
+    };
+    restoreDirectoryLanguage();
+    var next = qs('[data-home-next]', hero);
+    var back = qs('[data-home-back]', directory);
+    if (next) next.addEventListener('click', function () { setOpen(true, true); });
+    if (back) back.addEventListener('click', function () { setOpen(false, true); });
+    window.addEventListener('scroll', function () {
+      if (!active()) return;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var h = distance();
+      if (Date.now() < lockUntil) return;
+      if (!open && y > Math.min(35, h * .04)) setOpen(true, true);
+      else if (open && y < h - Math.min(35, h * .04)) setOpen(false, true);
+    }, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (!active()) return;
+      if (e.key === 'Escape' || e.key === 'PageUp' || e.key === 'ArrowUp') {
+        if (open) { e.preventDefault(); setOpen(false, true); }
+      } else if ((e.key === 'PageDown' || e.key === 'ArrowDown') && !open) {
+        e.preventDefault(); setOpen(true, true);
+      }
+    });
+    qsa('a.directory-link', directory).forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        navigateSoftly(link.getAttribute('href'), false, function () {
+          document.body.classList.remove('directory-open');
+          directory.classList.remove('is-open');
+          directory.setAttribute('aria-hidden', 'true');
+          directory.setAttribute('inert', '');
+          hero.removeAttribute('inert');
+          hero.setAttribute('aria-hidden', 'false');
+          open = false;
+          lockUntil = 0;
+        });
+      });
+    });
+    return true;
+  }
+
   function initHomeScroll(root) {
     if (document.body.dataset.page !== 'home') return;
-    var sections = qsa('.intro-section', root);
+    if (initHomeDirectory(root)) return;
+    var sections = qsa('.home-directory, .intro-section', root);
     var heroes = qsa('.hero', root);
     var section = sections[0];
-    var grid = qs('.intro-grid', section || root);
+    var grid = qs('.directory-inner, .intro-grid', section || root);
     var hero = heroes[0];
     if (!section || !grid || !hero) return;
 
@@ -114,7 +256,7 @@
 
     function activeHomeParts() {
       var activeRoot = qs('.spa-view.is-active') || document;
-      return { hero: qs('.hero', activeRoot), intro: qs('.intro-section', activeRoot) };
+      return { hero: qs('.hero', activeRoot), intro: qs('.home-directory, .intro-section', activeRoot) };
     }
     function topOf(el) {
       return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
@@ -125,11 +267,22 @@
     function snapTo(el) {
       if (!el || homeSnapBusy) return;
       homeSnapBusy = true;
+      // Disable the site's global smooth-scroll rule while the custom RAF
+      // animation runs. Otherwise Chrome queues a second smooth animation for
+      // every frame and Safari may keep the page moving after the snap ends.
+      document.documentElement.classList.add('home-snap-in-progress');
       var start = window.scrollY || window.pageYOffset || 0;
       var destination = topOf(el);
       var duration = reduceMotion ? 0 : 920;
       var startTime = 0;
       homeSnapMinUntil = Date.now() + (reduceMotion ? 80 : 980);
+      function finishSnap() {
+        window.scrollTo(0, destination);
+        window.dispatchEvent(new Event('scroll'));
+        window.requestAnimationFrame(function () {
+          document.documentElement.classList.remove('home-snap-in-progress');
+        });
+      }
       function animate(time) {
         if (!startTime) startTime = time;
         var progress = Math.min(1, (time - startTime) / duration);
@@ -139,14 +292,10 @@
           : 1;
         window.scrollTo(0, start + (destination - start) * eased);
         if (progress < 1) window.requestAnimationFrame(animate);
-        else {
-          window.scrollTo(0, destination);
-          // Ensure fixed-header state is recalculated after the final snap frame.
-          window.dispatchEvent(new Event('scroll'));
-        }
+        else finishSnap();
       }
       if (duration) window.requestAnimationFrame(animate);
-      else window.scrollTo(0, destination);
+      else finishSnap();
       if (homeSnapUnlockTimer) clearTimeout(homeSnapUnlockTimer);
       homeSnapUnlockTimer = setTimeout(function () { homeSnapBusy = false; }, reduceMotion ? 100 : 1220);
     }
@@ -179,6 +328,14 @@
       area.addEventListener('touchend', function () { startY = null; }, { passive: true });
       area.addEventListener('touchcancel', function () { startY = null; }, { passive: true });
     }
+    qsa('[data-home-next]', root).forEach(function (button) {
+      if (button.dataset.nextBound) return;
+      button.dataset.nextBound = '1';
+      button.addEventListener('click', function () {
+        var parts = activeHomeParts();
+        if (parts.intro) snapTo(parts.intro);
+      });
+    });
     heroes.forEach(function (item) { bindSwipe(item, 'down'); });
     sections.forEach(function (item) { bindSwipe(item, 'up'); });
 
@@ -234,17 +391,10 @@
     var pauseBtn = qs('.hero-ctrl', hero);
     if (!slides.length) return;
 
-    var idx = 0;
+    var idx = Math.max(0, slides.findIndex(function (slide) { return slide.classList.contains('is-active'); }));
     // The homepage hero is an explicit user-requested carousel, so keep it
     // moving on all browser defaults (including OS reduced-motion settings).
     var playing = true;
-
-    if (reduceMotion) {
-      qsa('video', hero).forEach(function (v) {
-        v.removeAttribute('autoplay');
-        v.pause();
-      });
-    }
 
     function showSlide(i) {
       idx = (i + slides.length) % slides.length;
@@ -299,7 +449,7 @@
       }
     }
 
-    showSlide(0);
+    showSlide(idx);
     syncTimer();
   }
 
@@ -346,7 +496,8 @@
         });
       });
     }
-    activate(0);
+    var selected = triggers.findIndex(function (trigger) { return trigger.classList.contains('is-active'); });
+    activate(Math.max(0, selected));
   }
 
   /* 05 · COLLINS Scroll-Illuminated Service Impact Sentences */
@@ -385,6 +536,45 @@
 
   /* About page cards: reveal each description on hover, focus, or tap. */
   function initAboutCards(root) {
+    qsa('[data-profile-jump]', root).forEach(function (button) {
+      if (button.dataset.bound) return;
+      button.dataset.bound = '1';
+      button.addEventListener('click', function () {
+        var page = button.closest('.profile-page');
+        var target = page && qsa('.profile-section', page).find(function (section) { return section.id === button.dataset.profileJump; });
+        if (target && page.contains(target)) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+    qsa('.profile-card', root).forEach(function (card) {
+      if (card.dataset.bound) return;
+      card.dataset.bound = '1';
+      var trigger = qs('.profile-card-trigger', card);
+      if (!trigger) return;
+      function sync() {
+        var expanded = card.classList.contains('is-open') || card.classList.contains('is-preview');
+        trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
+      card.syncExpanded = sync;
+      card.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse') { card.classList.add('is-preview'); sync(); }
+      });
+      card.addEventListener('pointerleave', function () { card.classList.remove('is-preview'); sync(); });
+      trigger.addEventListener('focus', function () {
+        if (trigger.matches(':focus-visible')) { card.classList.add('is-preview'); sync(); }
+      });
+      trigger.addEventListener('blur', function () { card.classList.remove('is-preview'); sync(); });
+      trigger.addEventListener('click', function () {
+        card.classList.toggle('is-open');
+        sync();
+      });
+      trigger.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          card.classList.remove('is-open', 'is-preview');
+          sync();
+        }
+      });
+      sync();
+    });
     var cards = qsa('.about-card', root);
     cards.forEach(function (card) {
       if (card.dataset.interactionBound) return;
@@ -412,6 +602,8 @@
         item.classList.toggle('is-open', on);
         var btn = qs('.service-trigger', item);
         if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        var panel = qs('.service-panel', item);
+        if (panel) panel.inert = !on;
       });
     }
 
@@ -420,29 +612,11 @@
       item.dataset.bound = '1';
       var btn = qs('.service-trigger', item);
       if (!btn) return;
-      item.addEventListener('mouseenter', function () {
-        openOnly(item);
-      });
-      btn.addEventListener('focus', function () {
-        openOnly(item);
-      });
       btn.addEventListener('click', function () {
         var already = item.classList.contains('is-open');
-        if (already) {
-          item.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-        } else {
-          openOnly(item);
-        }
+        openOnly(already ? null : item);
       });
     });
-
-    if (list && !list.dataset.hoverBound) {
-      list.dataset.hoverBound = '1';
-      list.addEventListener('mouseleave', function () {
-        if (!list.contains(document.activeElement)) openOnly(null);
-      });
-    }
 
     // If URL hash points to a specific service ID (e.g. #brand-incubation), open and scroll to it
     var rawHash = (window.location.hash || '').replace(/^#/, '');
@@ -455,6 +629,38 @@
         }, 60);
       }
     }
+  }
+
+  function initServiceScopes(root) {
+    qsa('.scope-tabs', root).forEach(function (list) {
+      if (list.dataset.bound) return;
+      list.dataset.bound = '1';
+      var tabs = qsa('[role="tab"]', list);
+      function select(index, focus) {
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          tab.classList.toggle('is-active', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tabs[index].focus();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(i, false); });
+        tab.addEventListener('keydown', function (event) {
+          var next = i;
+          if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          select(next, true);
+        });
+      });
+    });
   }
 
   function initContactForm(root) {
@@ -564,9 +770,108 @@
     initImpactScroll(root);
     initProcessSteps(root);
     initServicesAccordion(root);
+    initServiceScopes(root);
     initAboutCards(root);
     initContactForm(root);
     initBackToTop();
+  }
+
+  // Transfer interaction state between equivalent language views.
+  var stateSelectors = [
+    ['.service-item', 'is-open'], ['.process-step', 'is-active'],
+    ['.about-card', 'is-open'], ['.profile-card', 'is-open'], ['.hero-slide', 'is-active'],
+    ['.kw-trigger', 'is-active'], ['.what-layer', 'is-active'],
+    ['.scope-tabs [role=tab]', 'is-active'],
+    ['.hero-dots button', 'is-active']
+  ];
+  function captureLanguageState(root) {
+    var state = { y: window.scrollY || 0, classes: {}, fields: {}, directory: !!qs('.home-directory.is-open', root) };
+    state.details = qsa('details', root).map(function (el) { return el.open; });
+    stateSelectors.forEach(function (entry) {
+      state.classes[entry[0]] = qsa(entry[0], root).map(function (el) { return el.classList.contains(entry[1]); });
+    });
+    qsa('input[name], textarea[name], select[name]', root).forEach(function (el) {
+      state.fields[el.name] = { value: el.value, checked: el.checked };
+    });
+    var anchors = qsa('h1, h2, h3, .service-item, .profile-section, .enquiry-form, .home-directory', root);
+    var best = Infinity;
+    anchors.forEach(function (el, i) {
+      var top = el.getBoundingClientRect().top;
+      if (top <= 140 && Math.abs(top - 110) < best) {
+        best = Math.abs(top - 110); state.anchor = i; state.offset = top;
+      }
+    });
+    return state;
+  }
+  function restoreLanguageState(root, state) {
+    if (!root || !state) return;
+    stateSelectors.forEach(function (entry) {
+      var flags = state.classes[entry[0]] || [];
+      qsa(entry[0], root).forEach(function (el, i) {
+        if (i >= flags.length) return;
+        el.classList.toggle(entry[1], flags[i]);
+        if (entry[0] === '.service-item') {
+          var btn = qs('.service-trigger', el), panel = qs('.service-panel', el);
+          if (btn) btn.setAttribute('aria-expanded', flags[i] ? 'true' : 'false');
+          if (panel) panel.inert = !flags[i];
+        }
+      });
+    });
+    qsa('input[name], textarea[name], select[name]', root).forEach(function (el) {
+      var field = state.fields[el.name];
+      if (field) { el.value = field.value; if (field.checked !== undefined) el.checked = field.checked; }
+    });
+    qsa('.profile-card', root).forEach(function (card) {
+      card.classList.remove('is-preview');
+      if (card.syncExpanded) card.syncExpanded();
+    });
+    // Run the active controls so their associated text and timers stay in sync.
+    ['.hero-dots button', '.kw-trigger'].forEach(function (selector) {
+      var flags = state.classes[selector] || [];
+      var index = flags.indexOf(true);
+      var control = qsa(selector, root)[index];
+      if (control) control.click();
+    });
+    qsa('.scope-tabs [role=tab]', root).forEach(function (tab, i) {
+      if ((state.classes['.scope-tabs [role=tab]'] || [])[i]) tab.click();
+    });
+    qsa('details', root).forEach(function (el, i) {
+      if (state.details && i < state.details.length) el.open = state.details[i];
+    });
+    var directory = qs('.home-directory', root);
+    if (directory && directory.restoreOpen) directory.restoreOpen(state.directory);
+    function restoreScroll() {
+      var anchors = qsa('h1, h2, h3, .service-item, .profile-section, .enquiry-form, .home-directory', root);
+      var anchor = anchors[state.anchor];
+      var y = anchor ? window.scrollY + anchor.getBoundingClientRect().top - state.offset : state.y;
+      window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'instant' });
+    }
+    restoreScroll();
+    window.requestAnimationFrame(restoreScroll);
+  }
+  window.LumiereLanguageState = { capture: captureLanguageState, restore: restoreLanguageState };
+
+  // Static pages use the same state transfer across document navigations.
+  if (!qs('.spa-view')) {
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('.lang-switch a, .hero-lang-switch a, [data-directory-lang]');
+      if (!link || link.classList.contains('is-active')) return;
+      try {
+        sessionStorage.setItem('lumiere-language-state', JSON.stringify({
+          path: new URL(link.href).pathname, state: captureLanguageState(qs('main') || document)
+        }));
+      } catch (e) {}
+    });
+    window.addEventListener('pageshow', function () {
+      try {
+        var saved = JSON.parse(sessionStorage.getItem('lumiere-language-state') || 'null');
+        sessionStorage.removeItem('lumiere-language-state');
+        if (saved && saved.path === location.pathname) {
+          if (window.LumiereInit) window.LumiereInit(document);
+          restoreLanguageState(qs('main') || document, saved.state);
+        }
+      } catch (e) {}
+    });
   }
 
   window.LumiereInit = initPage;

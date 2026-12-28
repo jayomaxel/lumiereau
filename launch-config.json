@@ -11,5 +11,6 @@
   "form_mode": "preview_download",
   "form_endpoint": null,
   "netlify_forms": false,
-  "show_authorized_brands": true
+  "show_authorized_brands": true,
+  "home_mode": "directory"
 }
