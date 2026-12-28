@@ -9,9 +9,50 @@ PAGES = [
     ("home", "", "Home", "首页"),
     ("about", "about/", "About", "关于我们"),
     ("services", "services/", "Services", "服务"),
-    ("work", "selected-work/", "Selected Work", "精选项目"),
+    ("work", "selected-work/", "Selected Work", "合作案例"),
     ("contact", "contact/", "Contact", "联系我们"),
 ]
+
+# Editorial draft for the Chantmily case study. Confirm scope and outcomes
+# with the project team before publishing as a factual client case study.
+CHANTMILY_STORY = {
+    "zh": {
+        "deck": "围绕品牌定位、产品规划与渠道增长，明确下一阶段的商业方向。",
+        "sections": [
+            ("品牌与市场背景", [
+                "Chantmily 的项目以成长型消费品牌的商业规划为出发点。随着品牌进入新的增长阶段，产品如何被理解、面向哪些顾客，以及优先在哪些渠道建立连接，成为需要共同梳理的方向。",
+                "项目围绕品牌价值与市场需求之间的关系展开，希望形成一套能够同时支持产品规划、价格沟通与渠道选择的思路。"
+            ]),
+            ("策略与执行范围", [
+                "品牌定位方面，我们围绕目标客群、使用场景与竞争环境梳理品牌的核心价值，明确哪些特点值得在产品和传播中持续表达。",
+                "产品与销售方案方面，工作重点包括产品组合、价格带与购买理由。结合不同渠道的展示方式和运营投入，梳理各个触点在认知建立与销售转化中的角色。",
+                "在增长规划中，我们将优先事项拆分为阶段目标，整理渠道选择、验证问题与复盘节点，为后续执行提供共同的工作框架。"
+            ]),
+            ("项目交付与成效", [
+                "项目的预期交付包括品牌定位与产品方案框架、渠道优先级建议，以及分阶段增长路线图。路线图用于明确下一步的工作重点和需要验证的假设。",
+                "具体交付范围、落地进展及销售或传播数据仍待项目团队确认。"
+            ])
+        ]
+    },
+    "en": {
+        "deck": "From brand positioning to channel growth, shaping the next commercial direction for a consumer brand.",
+        "sections": [
+            ("Brand & Market Context", [
+                "The Chantmily project takes the commercial planning needs of a growing consumer brand as its starting point. As the brand considers its next stage, the work centres on how the product is understood, whom it serves and where to build customer relationships first.",
+                "The project explores the relationship between brand value and market demand, with the aim of bringing product planning, pricing communication and channel choices into a shared framework."
+            ]),
+            ("Strategy & Scope of Work", [
+                "For brand positioning, the focus is on audiences, usage occasions and the competitive landscape. This helps identify which aspects of the brand’s value can be expressed consistently across product and communications.",
+                "Product and sales planning considers assortment, price bands and reasons to buy. Channel presentation and operating investment help shape the role of each touchpoint in building awareness or supporting purchase.",
+                "The growth plan organises priorities into phases, setting out channel choices, questions to validate and review points for the team’s subsequent work."
+            ]),
+            ("Deliverables & Outcomes", [
+                "Expected deliverables include a positioning and product framework, channel-priority recommendations and a phased growth roadmap. The roadmap sets out the next priorities and assumptions to test.",
+                "Final deliverables, implementation progress and any sales or communications results remain subject to confirmation by the project team."
+            ])
+        ]
+    }
+}
 
 BRANDS = [
     {
@@ -33,7 +74,7 @@ BRANDS = [
         "zh": {
             "scope": "品牌孵化与增长",
             "tags": ["品牌定位", "产品与销售方案", "渠道增长路线"],
-            "summary": "定位、产品、渠道，写进同一份计划。",
+            "summary": "以品牌定位为起点，统筹产品规划与渠道增长。",
             "quad": [
                 ("项目背景", "在澳洲和亚洲做消费品牌，想把下一步想清楚的团队。"),
                 ("核心挑战", "卖给谁，卖多少钱，哪个渠道先做。"),
@@ -61,12 +102,12 @@ BRANDS = [
         "zh": {
             "scope": "澳洲市场进入评估",
             "tags": ["品类需求梳理", "竞品定价对照", "首轮试点方案"],
-            "summary": "调研和试点结果，决定要不要投入。",
+            "summary": "以市场调研和小规模试点评估澳洲市场机会。",
             "quad": [
-                ("项目背景", "在考虑要不要进澳洲的品牌。"),
-                ("核心挑战", "这里有没有人买，对手是谁，从哪进，看清了再压货投放。"),
-                ("策略思路", "看需求、比竞品和价位，挑最值得先试的渠道。"),
-                ("执行推进", "给出判断，小范围试一次，看真实反馈再决定。"),
+                ("项目背景", "品牌正在评估进入澳洲市场的可行性。"),
+                ("核心挑战", "在投入库存与推广预算前，厘清本地需求、竞争格局及渠道适配度。"),
+                ("策略思路", "比较品类需求、竞品定位与价格带，筛选优先验证的渠道。"),
+                ("执行推进", "形成市场进入建议，并通过小规模试点收集反馈，支持后续决策。"),
             ],
         },
     },
@@ -89,12 +130,12 @@ BRANDS = [
         "zh": {
             "scope": "达人合作与品牌传播",
             "tags": ["受众达人匹配", "内容 Brief", "Instagram & 小红书"],
-            "summary": "找对创作者，brief 清晰可交付。",
+            "summary": "围绕品牌受众匹配创作者，明确内容与交付标准。",
             "quad": [
-                ("项目背景", "想在 Instagram 和小红书找到真正受众的品牌。"),
-                ("核心挑战", "不只看粉丝量，找真正适合品牌、能稳定交内容的人。"),
-                ("策略思路", "受众和要说的话定下来，选人，交付标准提前说清。"),
-                ("执行推进", "选人、写 brief、排期、复盘，我们一起跟完。"),
+                ("项目背景", "品牌希望通过 Instagram 和小红书建立与目标受众的连接。"),
+                ("核心挑战", "结合受众契合度、内容风格与交付能力评估创作者。"),
+                ("策略思路", "明确目标受众与核心信息，据此筛选创作者并约定内容标准。"),
+                ("执行推进", "统筹创作者筛选、内容简报、合作排期与效果复盘。"),
             ],
         },
     },
@@ -117,12 +158,12 @@ BRANDS = [
         "zh": {
             "scope": "整合营销与本地执行",
             "tags": ["顾客转化路径", "线上线下安排", "活动跟进衡量"],
-            "summary": "快闪、零售、社媒和广告，同一套计划。",
+            "summary": "将快闪、零售与社交媒体纳入统一的营销计划。",
             "quad": [
-                ("项目背景", "想线上线下一起接触顾客的品牌。"),
-                ("核心挑战", "别让线上、社媒和线下各做各的，每次曝光都要能接上下一步。"),
-                ("策略思路", "顾客从哪来，到哪买，想清楚了再定渠道和预算。"),
-                ("执行推进", "排期、执行、活动后跟进，一起安排好。"),
+                ("项目背景", "品牌希望在线上渠道与本地线下场景中建立连贯的顾客体验。"),
+                ("核心挑战", "协调社交媒体、数字推广与线下活动，使各触点围绕同一目标推进。"),
+                ("策略思路", "梳理顾客发现、了解及购买品牌的路径，再确定渠道组合与资源安排。"),
+                ("执行推进", "统筹活动排期、执行协调与后续跟进。"),
             ],
         },
     },
@@ -145,12 +186,12 @@ BRANDS = [
         "zh": {
             "scope": "零售活动与本地快闪",
             "tags": ["现场动线体验", "销售与顾客目标", "活动后留存跟进"],
-            "summary": "活动不只看当天。",
+            "summary": "围绕现场体验，规划零售活动与后续顾客跟进。",
             "quad": [
-                ("项目背景", "在墨尔本做线下零售和快闪的项目。"),
-                ("核心挑战", "不只让人停下来看，还要把到访变成销售和后续关系。"),
-                ("策略思路", "按真实动线设计现场，开门前定好目标，跟进提前安排。"),
-                ("执行推进", "现场体验、中英文团队和活动后跟进，我们安排。"),
+                ("项目背景", "项目聚焦墨尔本的线下零售与快闪活动。"),
+                ("核心挑战", "将现场到访转化为产品体验、销售沟通与持续的顾客关系。"),
+                ("策略思路", "结合客流动线设计现场体验，提前明确活动目标与跟进安排。"),
+                ("执行推进", "协调现场体验、中英文团队协作与活动后的顾客跟进。"),
             ],
         },
     },
@@ -191,7 +232,7 @@ CONTENT = {
         "home_expertise_kicker": "Our Expertise",
         "home_about_link": "About us",
         "home_work_kicker": "Selected Work",
-        "home_work_intro": "Explore how our areas of expertise come together in project contexts.",
+        "home_work_intro": "Explore selected collaborations and the commercial thinking behind them.",
         "home_expertise_intro": "Four areas of expertise to help consumer and lifestyle brands enter markets, build their brands and reach customers.",
         "home_vision_kicker": "Our Vision",
         "home_intro_h2": "From the first market decision to the next stage of growth",
@@ -275,6 +316,7 @@ CONTENT = {
         ],
         "home_closer_h2": "Tell us what you’re working on.",
         # ABOUT
+        "about_quote": "We believe a small, focused consultancy with a clear point of view can support brands across strategy, development and local execution.",
         "about_intro": "Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands. We work with emerging and growing businesses across Australia and Asia, bringing brand development, market strategy and integrated marketing into one growth plan. Working in English and Chinese, we connect brand teams with local partners from planning through to delivery.",
         "about_kicker": "About",
         "about_h1": "Commercial thinking. Local execution.",
@@ -294,7 +336,7 @@ CONTENT = {
             ("03", "What will it cost to reach them?", "about-question-03.jpg"),
         ],
         "how_kicker": "How we work",
-        "how_h2": "How we work",
+        "how_h2": "How We Shape a Partnership",
         "how_lead": "Define the decision, test the assumptions, and build a plan with clear owners and review points.",
         "how_hint": "Hover or select each stage to read how a project moves.",
         "how_steps": [
@@ -305,8 +347,8 @@ CONTENT = {
         ],
         # SERVICES
         "svc_kicker": "Services",
-        "svc_h1": "Choose the support that fits your next decision.",
-        "svc_intro": "Start with a defined project or a wider programme of work. Before we begin, we agree on the scope, deliverables and who will handle execution.",
+        "svc_h1": "Our Services",
+        "svc_intro": "Four areas of expertise, available individually or together to suit the scope of a project.",
         "services": [
             {
                 "num": "01",
@@ -339,11 +381,11 @@ CONTENT = {
         ],
         "svc_cta": "Discuss the right scope",
         # SELECTED WORK
-        "work_kicker": "Selected Work",
+        "work_kicker": "Portfolio",
         "work_h1": "Selected Work",
-        "work_intro": "Explore Lumière Australia’s brand collaborations and the work we support.",
+        "work_intro": "Lumière Australia combines commercial insight, brand strategy and local execution to shape growth plans for consumer and lifestyle brands. By understanding each brand’s positioning, audience and market context, we bring together the right expertise to build a distinctive presence and meaningful customer connections across markets.",
         "work_grid_kicker": "Collaborations & Practice",
-        "work_open_case": "View project approach",
+        "work_open_case": "View project",
         "work_back": "Back to Selected Work",
         "work_case_how_kicker": "Project Framework",
         "work_case_how_h2": "From commercial context to local delivery.",
@@ -371,13 +413,13 @@ CONTENT = {
                 "Select a clear audience and message, match creators to the brief, and agree on deliverables and measurement.",
             ),
         ],
-        "work_cta": "Talk through a similar brief",
+        "work_cta": "Discuss a collaboration",
         # CONTACT
-        "contact_kicker": "Contact · Lumière Australia",
+        "contact_kicker": "Project Enquiries",
         "contact_stage_eyebrow": "Melbourne · Australia & Asia",
-        "contact_h1": "Tell us what you’re working on.",
+        "contact_h1": "Tell us about your project.",
         "contact_btn": "Contact",
-        "contact_body": "If you’re exploring a new market, planning a launch or working through a growth question, tell us about your brand, your current stage and what you want to do next.",
+        "contact_body": "Send us a short note about your goals and requirements. We’ll suggest an approach and delivery plan suited to your project.",
         "contact_loc": "Melbourne, Australia. Enquiries in English or Chinese.",
         "form_fields": {
             "name": "Name",
@@ -421,7 +463,7 @@ CONTENT = {
             "home": "Lumière Australia — 品牌孵化、市场策略与整合营销",
             "about": "关于我们 — Lumière Australia",
             "services": "服务 — Lumière Australia",
-            "work": "精选项目 — Lumière Australia",
+            "work": "合作案例 — Lumière Australia",
             "contact": "联系我们 — Lumière Australia",
         },
         "descriptions": {
@@ -432,7 +474,7 @@ CONTENT = {
             "contact": "聊聊你想推进的项目。澳大利亚墨尔本，欢迎中英文咨询。",
         },
         # HOME
-        "hero_tag": "从品牌发展到市场增长，让策略真正落地。",
+        "hero_tag": "让品牌策略转化为市场增长。",
         "hero_services": ("品牌发展", "市场进入", "整合营销"),
         "hero_sub": "墨尔本 · 澳洲与亚洲市场",
         "hero_scroll": "向下滚动",
@@ -440,15 +482,15 @@ CONTENT = {
         "hero_play": "播放",
         "home_intro_kicker": "关于我们",
         "home_expertise_kicker": "我们的专业能力",
-        "home_about_link": "了解我们",
-        "home_work_kicker": "精选项目",
-        "home_work_intro": "通过项目了解我们如何将不同的专业能力应用于具体商业需求。",
+        "home_about_link": "更多关于我们",
+        "home_work_kicker": "合作案例",
+        "home_work_intro": "通过精选合作，了解品牌策略如何回应具体的市场需求。",
         "home_expertise_intro": "围绕消费与生活方式品牌的增长需求，我们提供四个领域的服务，支持品牌进入市场、建立定位并触达顾客。",
         "home_vision_kicker": "我们的愿景",
-        "home_intro_h2": "从判断市场机会，到推动下一阶段增长",
+        "home_intro_h2": "识别市场机会，推动品牌增长",
         "home_lede": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，把品牌孵化、市场策略和整合营销放在同一套增长计划里。",
         "home_p2": "无论是进入新市场、从零搭建品牌，还是寻找更有效的获客方式，我们先帮你决定哪一步最值得做，再把它变成团队能执行的计划。",
-        "cta_services": "了解服务",
+        "cta_services": "探索服务",
         "cta_services_view": "查看服务",
         "cta_work": "查看合作案例",
         "cta_contact": "聊聊你的项目",
@@ -526,17 +568,18 @@ CONTENT = {
         ],
         "home_closer_h2": "聊聊你想推进的项目。",
         # ABOUT
-        "about_intro": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，将品牌发展、市场策略与整合营销纳入同一套增长计划。团队以中英文连接品牌团队与本地伙伴，从前期规划到实际执行，持续对齐目标与重点。",
+        "about_quote": "我们希望以小而精的团队，秉持鲜明的审美判断，为品牌提供贯穿策略、发展与本地执行的管理支持。",
+        "about_intro": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，将品牌发展、市场策略与整合营销纳入同一套增长计划。团队以中英文连接品牌团队与本地伙伴，在规划与执行阶段持续对齐目标和重点。",
         "about_kicker": "关于我们",
-        "about_h1": "从商业判断出发，把事情落地。",
+        "about_h1": "以商业判断引导本地执行。",
         "about_cards": [
-            ("01", "团队定位与协作范围", "团队立足墨尔本，以中英文与澳洲及亚洲的品牌团队和本地伙伴协作。从市场判断到品牌规划与执行，帮助各方对齐目标、同步信息，让计划落地。", "about-question-01.jpg"),
+            ("01", "团队定位与协作范围", "团队立足墨尔本，以中英文与澳洲及亚洲的品牌团队和本地伙伴协作。我们结合市场判断、品牌规划与本地执行，帮助各方对齐目标、同步信息。", "about-question-01.jpg"),
             ("02", "商业判断方法", "我们先弄清产品面向谁、顾客会在哪里购买，以及触达他们需要多少投入。再结合市场、竞品与顾客反馈，判断机会是否成立、优先解决什么，避免方向未明时就急着投放。", "about-question-02.jpg"),
-            ("03", "项目合作流程", "合作从明确目标和范围开始。我们一起确认关键假设，制定分阶段计划与责任分工；推进过程中根据市场反馈调整，并在每个阶段复盘结果、确定下一步。", "about-question-03.jpg"),
+            ("03", "项目合作流程", "合作初期，双方共同明确目标与范围。我们一起确认关键假设，制定分阶段计划与责任分工；推进过程中根据市场反馈调整，并在每个阶段复盘结果、确定下一步。", "about-question-03.jpg"),
         ],
         "about_main": "在推荐一次投放或一个渠道之前，我们先把这些问题想清楚。",
-        "about_context": "团队立足墨尔本，以中英文在澳洲和亚洲协作，让品牌团队与本地伙伴从制定方案到执行都对齐重点。",
-        "about_sub": "从商业判断出发，把事情落地。",
+        "about_context": "团队立足墨尔本，以中英文在澳洲和亚洲协作，协助品牌团队与本地伙伴协调方案及执行重点。",
+        "about_sub": "以商业判断引导本地执行。",
         "about_qs_kicker": "判断前提",
         "about_qs_h2": "投放之前，有三个问题要回答。",
         "about_qs": [
@@ -545,7 +588,7 @@ CONTENT = {
             ("03", "获客需要投入多少？", "about-question-03.jpg"),
         ],
         "how_kicker": "我们如何开展项目",
-        "how_h2": "我们如何开展项目",
+        "how_h2": "我们如何推进合作",
         "how_lead": "明确要做的决定，用市场和顾客反馈验证假设，再排出优先级、责任人与复盘节点。",
         "how_hint": "点每一步看细节。",
         "how_steps": [
@@ -556,8 +599,8 @@ CONTENT = {
         ],
         # SERVICES
         "svc_kicker": "服务",
-        "svc_h1": "四项服务，可以单项合作，也可以组合。",
-        "svc_intro": "可以从一个项目开始。开始前先定好范围和分工。",
+        "svc_h1": "我们的服务",
+        "svc_intro": "四项服务可独立开展，也可根据项目目标组合协作。",
         "services": [
             {
                 "num": "01",
@@ -577,7 +620,7 @@ CONTENT = {
                 "num": "03",
                 "id": "integrated-marketing",
                 "title": "整合营销与本地执行",
-                "body": "围绕共同目标统筹快闪、展会、零售活动与线上推广。从现场顾客体验到活动后的线索跟进，提前规划执行与复盘。",
+                "body": "围绕共同目标统筹快闪、展会、零售活动与线上推广，提前规划现场体验、线索跟进与活动复盘。",
                 "tags": ["快闪与展会", "零售活动", "线上推广安排", "活动跟进与衡量"],
             },
             {
@@ -588,16 +631,16 @@ CONTENT = {
                 "tags": ["达人筛选匹配", "内容 brief", "Instagram & 小红书", "交付与评估标准"],
             },
         ],
-        "svc_cta": "聊聊适合你的合作范围",
+        "svc_cta": "咨询合作范围",
         # SELECTED WORK
-        "work_kicker": "精选项目",
-        "work_h1": "精选项目",
-        "work_intro": "浏览 Lumière Australia 的品牌合作与项目方向，了解我们参与的工作。",
+        "work_kicker": "品牌合作",
+        "work_h1": "合作案例",
+        "work_intro": "Lumière Australia 结合商业洞察、品牌策略与本地执行能力，为消费与生活方式品牌制定贴合自身需求的增长方案。我们深入理解品牌定位、目标客群与市场环境，整合合适的专业资源，让品牌在不同市场建立清晰的价值表达与持续的商业连接。",
         "work_grid_kicker": "合作品牌",
-        "work_open_case": "查看项目方法",
-        "work_back": "返回精选项目",
+        "work_open_case": "查看项目详情",
+        "work_back": "返回合作案例",
         "work_case_how_kicker": "推进结构",
-        "work_case_how_h2": "从想法到做成。",
+        "work_case_how_h2": "项目规划与执行",
         "work_case_note": "案例数据与图片经授权后发布。",
         "work_next_case": "下一个项目",
         "briefs_kicker": "三类项目方向",
@@ -622,13 +665,13 @@ CONTENT = {
                 "受众定下来，选人，标准提前说清。",
             ),
         ],
-        "work_cta": "聊聊类似的项目",
+        "work_cta": "合作咨询",
         # CONTACT
-        "contact_kicker": "联系我们 · Lumière Australia",
+        "contact_kicker": "项目咨询",
         "contact_stage_eyebrow": "墨尔本 · 澳洲与亚洲市场",
-        "contact_h1": "聊聊你想推进的项目。",
+        "contact_h1": "介绍一下你的项目。",
         "contact_btn": "联系我们",
-        "contact_body": "在看新市场、准备上市，或卡在增长问题上，都可以聊聊。",
+        "contact_body": "给我们留一段简短的项目介绍，告诉我们你的目标与需求。我们会据此建议合适的合作方式与执行计划。",
         "contact_loc": "澳大利亚墨尔本，欢迎中英文咨询。",
         "form_fields": {
             "name": "姓名",
@@ -654,7 +697,7 @@ CONTENT = {
         "footer_tagline": "立足墨尔本的商业与品牌顾问，专注消费与生活方式品牌。",
         "footer_nav_heading": "页面导航",
         "footer_svc_heading": "核心服务",
-        "footer_wwu": "与我们合作",
+        "footer_wwu": "洽谈合作",
         "footer_wwu_hover_fallback": "聊聊项目 →",
         "footer_loc": "澳大利亚墨尔本 · English & 中文",
         "footer_top": "回到顶部",

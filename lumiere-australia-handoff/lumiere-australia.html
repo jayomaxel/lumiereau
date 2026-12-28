@@ -4721,6 +4721,1392 @@ body.lang-en footer.site-footer .footer-tagline {
 @media (prefers-reduced-motion: reduce) {
   .profile-card > img, .profile-card-copy { transition: none; }
 }
+
+/* Positioning first, with the growth message as a secondary line. */
+.hero-message { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+body.lang-en .hero-message .hero-title,
+body.lang-zh .hero-message .hero-title {
+  font-family: var(--sans); font-weight: 400; letter-spacing: .015em;
+  font-size: clamp(18px, 1.6vw, 26px);
+}
+body.lang-zh .hero-message .hero-title { font-family: var(--zh-sans); }
+.hero-message .hero-positioning-detail {
+  margin: 0; color: rgba(255,253,249,.78); font-family: var(--serif);
+  font-size: clamp(14px, 1.1vw, 18px); line-height: 1.5;
+}
+body.lang-zh .hero-message .hero-positioning-detail { font-family: var(--zh-serif); }
+
+/* A quieter positioning line beneath the hero message. */
+body.lang-en .hero-message .hero-title {
+  font-family: var(--serif); font-size: clamp(20px, 1.75vw, 28px);
+  font-weight: 400; letter-spacing: .01em;
+}
+body.lang-zh .hero-message .hero-title {
+  font-family: var(--zh-serif); font-size: clamp(18px, 1.55vw, 25px);
+  font-weight: 400; letter-spacing: .035em;
+}
+.hero-message .hero-positioning-detail,
+body.lang-zh .hero-message .hero-positioning-detail {
+  font-family: var(--sans); font-size: clamp(11px, .85vw, 14px);
+  font-weight: 400; letter-spacing: .09em; color: rgba(255,253,249,.76);
+}
+body.lang-zh .hero-message .hero-positioning-detail { font-family: var(--zh-sans); letter-spacing: .12em; }
+.hero-message { gap: 12px; }
+
+/* Give the hero positioning line more breathing room. */
+.hero-message { gap: clamp(18px, 1.6vw, 30px); }
+.hero-message .hero-positioning-detail { color: rgba(255,253,249,.68); }
+@media (max-width: 600px) {
+  .hero-message { gap: 16px; }
+}
+
+/* Responsive hero typesetting */
+.hero .hero-logo { --logo-w: clamp(150px, 24vw, 300px); }
+.hero .hero-message {
+  width: min(100%, 900px);
+  position: relative;
+  top: clamp(14px, 2.1vh, 30px);
+  gap: clamp(18px, 1.7vw, 30px);
+}
+body.lang-en .hero .hero-message .hero-title,
+body.lang-zh .hero .hero-message .hero-title {
+  max-width: none; padding: 0;
+  font-size: clamp(17px, 1.5vw, 24px);
+  line-height: 1.45; text-wrap: initial;
+}
+.hero-clause { display: inline; }
+@media (max-width: 1200px) {
+  .hero .hero-message { width: min(100%, 640px); }
+  .hero-clause { display: block; }
+  .hero .hero-logo { --logo-w: clamp(155px, 27vw, 280px); }
+}
+@media (max-width: 600px) {
+  .hero .hero-logo { --logo-w: clamp(150px, 44vw, 210px); }
+  body.lang-en .hero .hero-message .hero-title,
+  body.lang-zh .hero .hero-message .hero-title { font-size: clamp(15px, 4.1vw, 20px); }
+  .hero .hero-message { top: 14px; gap: 16px; }
+}
+
+/* Service topics: a compact selector with one explanation at a time. */
+.services-index .service-full-lead { margin-bottom: 0; }
+.services-index .scope-interactive { margin: 22px 0 18px; }
+.services-index .scope-tabs { gap: 0; border-top: 1px solid var(--line); }
+.services-index .scope-tabs button {
+  flex: 1 1 25%; border: 0; border-bottom: 2px solid var(--line);
+  border-radius: 0; padding: 10px 8px; background: transparent;
+  text-align: left; font-size: clamp(13px, 1vw, 16px);
+}
+.services-index .scope-tabs button.is-active {
+  color: var(--ink); background: var(--warm); border-bottom-color: var(--clay);
+}
+.services-index .scope-panels { border: 0; margin-top: 0; padding: 14px 0 0; min-height: 3.6em; }
+.services-index .detail-output { padding: 12px 16px; }
+.services-index .detail-output h3 { font-size: 14px; }
+.services-index .detail-output p { margin-top: 4px; font-size: 14px; }
+
+/* Selectable project gallery */
+.portfolio-gallery { margin-top: 22px; }
+.portfolio-track {
+  display: flex; align-items: flex-end; gap: clamp(8px, 1.2vw, 20px);
+}
+.portfolio-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  flex: 1 1 0; min-width: 0; height: clamp(150px, 19vw, 290px);
+  background: #4d453b; opacity: .55;
+  transition: flex .45s ease, height .45s ease, opacity .3s ease;
+}
+.portfolio-card.is-active { flex: 2.25 1 0; height: clamp(245px, 33vw, 500px); opacity: 1; }
+.portfolio-card:hover, .portfolio-card:focus-visible { opacity: 1; }
+.portfolio-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portfolio-card span {
+  position: absolute; top: 14px; left: 14px; right: 10px;
+  text-align: left; color: white; font-size: clamp(11px, 1.1vw, 17px);
+  text-shadow: 0 1px 8px #0009; overflow-wrap: anywhere;
+}
+.portfolio-caption {
+  display: flex; justify-content: space-between; align-items: end;
+  gap: 20px; margin-top: 26px;
+}
+.portfolio-scope { color: var(--mute); font-size: 13px; }
+.portfolio-name { font: 400 clamp(26px, 3vw, 44px)/1.2 var(--serif); margin: 5px 0; }
+.portfolio-summary { font-size: clamp(15px, 1.2vw, 18px); color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .portfolio-track { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 8px; }
+  .portfolio-card { flex: 0 0 27%; height: 150px; scroll-snap-align: start; }
+  .portfolio-card.is-active { flex: 0 0 62%; height: 245px; }
+  .portfolio-caption { flex-direction: column; align-items: flex-start; }
+  .services-index .scope-tabs button { flex-basis: 50%; }
+}
+
+/* Contact footer */
+footer.site-footer .footer-main { display: block; }
+footer.site-footer .footer-brand { display: block; }
+.footer-details {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px; margin-top: clamp(28px, 4vw, 60px); align-items: start;
+}
+.footer-details .footer-address, .footer-contact a { color: #d2cbc0; font-size: 15px; margin: 0; }
+.footer-contact { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.footer-socials { display: flex; align-items: center; gap: 20px; }
+.footer-socials a { display: inline-flex; color: #d2cbc0; }
+.footer-socials a:hover, .footer-contact a:hover { color: white; }
+.footer-socials svg { width: 22px; height: 22px; }
+@media (max-width: 800px) {
+  .footer-details { grid-template-columns: 1fr; gap: 22px; justify-items: start; text-align: left; }
+}
+
+/* Mouse-driven portfolio rail. Fixed slots keep hover targets stable. */
+.portfolio-track {
+  display: flex; align-items: flex-end; overflow-x: auto;
+  gap: clamp(12px, 1.7vw, 28px); padding: 12px 2px;
+  scrollbar-width: none; scroll-snap-type: none;
+}
+.portfolio-track::-webkit-scrollbar { display: none; }
+.portfolio-track .portfolio-card,
+.portfolio-track .portfolio-card.is-active {
+  flex: 0 0 clamp(190px, 25vw, 380px);
+  height: clamp(260px, 35vw, 520px);
+  background: transparent; opacity: 1; overflow: hidden;
+}
+.portfolio-track .portfolio-card img {
+  position: absolute; bottom: 0; left: 10%;
+  width: 80%; height: 72%; opacity: .48;
+  transition: width .45s ease, height .45s ease, left .45s ease, opacity .35s ease;
+}
+.portfolio-track .portfolio-card.is-active img,
+.portfolio-track .portfolio-card:focus-visible img {
+  left: 0; width: 100%; height: 100%; opacity: 1;
+}
+.portfolio-track .portfolio-card span {
+  top: auto; bottom: 14px; left: 12%; opacity: .7;
+}
+.portfolio-track .portfolio-card.is-active span { top: 16px; bottom: auto; left: 16px; opacity: 1; }
+.portfolio-track .portfolio-card:focus-visible { outline: 2px solid var(--clay); outline-offset: -2px; }
+@media (max-width: 760px) {
+  .portfolio-track .portfolio-card, .portfolio-track .portfolio-card.is-active {
+    flex-basis: 68%; height: clamp(230px, 83vw, 390px);
+  }
+  .portfolio-track { scroll-snap-type: x proximity; }
+  .portfolio-track .portfolio-card { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-track .portfolio-card img { transition: none; }
+}
+
+/* Editorial project covers and chapter-style narratives */
+.case-header.editorial-case-header {
+  background: #faf8f4; padding: clamp(110px, 16vh, 180px) 0 0; border: 0;
+}
+.editorial-case-header .case-back { margin-bottom: clamp(24px, 4vw, 60px); }
+.case-cover-heading {
+  display: flex; align-items: end; justify-content: space-between;
+  gap: 24px 48px; margin-bottom: clamp(28px, 4vw, 64px);
+}
+.editorial-case-header .case-title {
+  font-size: clamp(46px, 8vw, 120px); line-height: .98;
+  letter-spacing: -.045em; margin: 12px 0 0;
+}
+.editorial-case-header .case-summary {
+  margin: 0 0 4px; max-width: 32ch;
+  font-size: clamp(18px, 1.8vw, 28px); line-height: 1.45;
+}
+.editorial-case-header .case-hero-media {
+  aspect-ratio: 2.1 / 1; margin: 0; border: 0;
+}
+.editorial-case-header .case-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-cover-credit {
+  display: flex; justify-content: space-between; padding: 12px 0 0;
+  color: var(--mute); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+}
+.editorial-case-story { padding: clamp(56px, 8vw, 120px) 0; }
+.editorial-case-story .case-story-rows { border-top: 1px solid var(--ink); }
+.editorial-case-story .case-quad {
+  display: grid; grid-template-columns: 64px minmax(130px, .7fr) minmax(0, 1.4fr);
+  gap: clamp(16px, 3vw, 48px); align-items: start;
+  border: 0; border-bottom: 1px solid var(--line); background: transparent;
+  padding: clamp(24px, 3.5vw, 54px) 0;
+}
+.editorial-case-story .case-quad > div { display: contents; }
+.editorial-case-story .case-quad h3 { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 36px); font-weight: 400; }
+.lang-zh .editorial-case-story .case-quad h3 { font-family: var(--zh-serif); }
+.editorial-case-story .case-quad p { margin: 0; max-width: 65ch; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.7; }
+.editorial-case-story .case-standard-note { margin-top: 22px; }
+@media (max-width: 760px) {
+  .case-cover-heading { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .editorial-case-header .case-hero-media { aspect-ratio: 1.35; }
+  .editorial-case-story .case-quad { grid-template-columns: 30px minmax(0, 1fr); gap: 8px 12px; }
+  .editorial-case-story .case-quad p { grid-column: 2; }
+}
+
+/* A continuous, directly linked project gallery */
+.portfolio-track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+.portfolio-track .portfolio-card,
+.portfolio-track .portfolio-card.is-active {
+  position: relative;
+  display: block;
+  flex: 0 0 clamp(190px, 25vw, 380px);
+  height: clamp(260px, 35vw, 520px);
+  overflow: hidden;
+  opacity: 1;
+  text-decoration: none;
+  scroll-snap-align: none;
+}
+.portfolio-track .portfolio-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .75;
+  transform: scale(1);
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .35s ease;
+}
+.portfolio-track .portfolio-card:hover img,
+.portfolio-track .portfolio-card:focus-visible img {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  opacity: 1;
+  transform: scale(1.07);
+}
+.portfolio-track .portfolio-card span {
+  top: auto;
+  bottom: 18px;
+  left: 16px;
+  opacity: 1;
+  color: white;
+}
+@media (max-width: 760px) {
+  .portfolio-track .portfolio-card,
+  .portfolio-track .portfolio-card.is-active {
+    flex-basis: 72%;
+    height: clamp(230px, 83vw, 390px);
+  }
+}
+
+/* Project pages */
+.case-editorial-body {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.case-chapter { margin-bottom: clamp(32px, 5vw, 72px); }
+.case-chapter h2 {
+  margin: 0 0 16px;
+  font: 400 clamp(24px, 2.6vw, 40px)/1.25 var(--serif);
+}
+.lang-zh .case-chapter h2 { font-family: var(--zh-serif); }
+.case-chapter p {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.case-inline-media {
+  width: min(1100px, calc(100vw - 2 * var(--pad)));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: clamp(36px, 6vw, 90px) 0;
+}
+.case-inline-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+}
+.case-inline-media figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* The directory shares the homepage's changing atmosphere */
+.home-directory { background: #28231e; isolation: isolate; color: #fffaf2; }
+.directory-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.directory-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 20, 16, .48);
+}
+.directory-slide {
+  position: absolute;
+  inset: -24px;
+  opacity: 0;
+  filter: blur(18px);
+  transform: scale(1.03);
+  transition: opacity .9s ease;
+}
+.directory-slide.is-active { opacity: 1; }
+.directory-slide img, .directory-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-directory .directory-link,
+.home-directory .directory-language a.is-active { color: #fffaf2; }
+.home-directory .directory-language,
+.home-directory .directory-language a,
+.home-directory .directory-services { color: #e0d7cb; }
+.home-directory .directory-links:has(.directory-link:hover) .directory-link:not(:hover) { color: #d0c7bb; }
+.home-directory .directory-link:hover,
+.home-directory .directory-link:focus-visible { color: white; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-track .portfolio-card img, .directory-slide { transition: none; }
+}
+
+.portfolio-track { padding-top: 18px; padding-bottom: 18px; }
+.portfolio-track .portfolio-card {
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+  transform-origin: center;
+}
+@media (hover: hover) {
+  .portfolio-track .portfolio-card:hover {
+    transform: scale(1.035);
+    z-index: 2;
+  }
+}
+.portfolio-track .portfolio-card:focus-visible { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-track .portfolio-card { transition: none; }
+}
+
+/* Bottom-aligned editorial gallery with a generously expanded project */
+.portfolio-track {
+  --card-width: clamp(130px, 15vw, 250px);
+  align-items: flex-end;
+  gap: clamp(12px, 1.7vw, 28px);
+  padding: 12px 2px;
+}
+.portfolio-track .portfolio-card,
+.portfolio-track .portfolio-card.is-active {
+  flex: 0 0 var(--card-width);
+  height: calc(var(--card-width) * 1.32);
+  transform: none;
+  transition: flex-basis .5s cubic-bezier(.22,.7,.2,1),
+              height .5s cubic-bezier(.22,.7,.2,1);
+}
+.portfolio-track .portfolio-card.is-active {
+  flex-basis: calc(var(--card-width) * 2);
+  height: calc(var(--card-width) * 2.64);
+}
+.portfolio-track .portfolio-card img,
+.portfolio-track .portfolio-card:hover img,
+.portfolio-track .portfolio-card:focus-visible img,
+.portfolio-track .portfolio-card.is-active img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  opacity: .48;
+  transition: opacity .35s ease;
+}
+.portfolio-track .portfolio-card.is-active img { opacity: 1; }
+.portfolio-track .portfolio-card span { top: 14px; bottom: auto; left: 14px; opacity: 0; }
+.portfolio-track .portfolio-card.is-active span { opacity: 1; }
+@media (hover: hover) {
+  .portfolio-track .portfolio-card:hover { transform: none; }
+}
+@media (max-width: 760px) {
+  .portfolio-track { --card-width: clamp(105px, 28vw, 190px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-track .portfolio-card,
+  .portfolio-track .portfolio-card.is-active { transition: none; }
+}
+
+/* Reserve the expanded card height at every viewport width. */
+.portfolio-track {
+  height: calc(var(--card-width) * 2.64 + 24px);
+  box-sizing: border-box;
+  align-items: flex-end;
+}
+
+/* Chantmily editorial study */
+.chantmily-editorial { background: #faf8f4; }
+.chantmily-cover {
+  padding-top: clamp(105px, 14vh, 170px);
+  padding-bottom: clamp(40px, 6vw, 90px);
+}
+.chantmily-cover .case-back { margin-bottom: clamp(28px, 4vw, 64px); }
+.chantmily-cover-grid {
+  display: grid;
+  grid-template-columns: 1fr  .85fr;
+  align-items: end;
+  gap: clamp(32px, 7vw, 110px);
+}
+.chantmily-heading { padding-bottom: clamp(12px, 2vw, 36px); }
+.chantmily-heading h1 {
+  font: 400 clamp(54px, 8.5vw, 132px)/.98 var(--serif);
+  letter-spacing: -.05em;
+  margin: 18px 0 28px;
+}
+.chantmily-heading p {
+  max-width: 34ch;
+  font-size: clamp(18px, 1.8vw, 28px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.chantmily-cover-image, .chantmily-figure { margin: 0; }
+.chantmily-cover-image img, .chantmily-figure img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.chantmily-cover-image img { aspect-ratio: 1.08; }
+.chantmily-cover-image figcaption, .chantmily-figure figcaption {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.chantmily-chapters { padding-bottom: clamp(52px, 8vw, 120px); }
+.chantmily-chapter {
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  gap: clamp(32px, 7vw, 110px);
+  align-items: center;
+  padding: clamp(36px, 6vw, 90px) 0;
+  border-top: 1px solid var(--line);
+}
+.chantmily-chapter:nth-child(2) { grid-template-columns: .85fr 1fr; }
+.chantmily-chapter:nth-child(2) .chantmily-figure { grid-column: 1; grid-row: 1; }
+.chantmily-chapter:nth-child(2) .chantmily-copy { grid-column: 2; }
+.chantmily-figure img { aspect-ratio: 1.2; }
+.chantmily-chapter:nth-child(2) .chantmily-figure img { aspect-ratio: .9; }
+.chantmily-copy { max-width: 660px; }
+.chantmily-copy h2 {
+  margin: 0 0 clamp(20px, 2.5vw, 38px);
+  font: 400 clamp(28px, 3.4vw, 52px)/1.2 var(--serif);
+  letter-spacing: -.025em;
+}
+.lang-zh .chantmily-copy h2 { font-family: var(--zh-serif); }
+.chantmily-copy p {
+  margin: 0 0 1.2em;
+  font-size: clamp(16px, 1.3vw, 21px);
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.chantmily-copy p:last-child { margin-bottom: 0; }
+.chantmily-draft { color: var(--mute); font-size: 12px; margin: 12px 0 0; }
+@media (max-width: 760px) {
+  .chantmily-cover-grid, .chantmily-chapter, .chantmily-chapter:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .chantmily-chapter:nth-child(2) .chantmily-figure,
+  .chantmily-chapter:nth-child(2) .chantmily-copy { grid-column: auto; grid-row: auto; }
+  .chantmily-cover-image img, .chantmily-chapter:nth-child(2) .chantmily-figure img {
+    aspect-ratio: 1.45;
+  }
+}
+
+/* Full-bleed image cover for the Chantmily feature */
+.chantmily-cover.wrap {
+  width: 100%;
+  max-width: none;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: min(760px, 90vh);
+  padding: clamp(100px, 14vh, 170px) max(var(--pad), calc((100% - 1240px) / 2)) clamp(48px, 7vw, 105px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.chantmily-cover .case-back { position: relative; z-index: 1; align-self: flex-start; }
+.chantmily-cover-grid {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+}
+.chantmily-cover-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: 0;
+  pointer-events: none;
+}
+.chantmily-cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+.chantmily-cover-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(248,246,238,.9) 0%, rgba(248,246,238,.72) 38%, rgba(248,246,238,.16) 76%),
+              linear-gradient(0deg, rgba(248,246,238,.28), transparent 50%);
+}
+.chantmily-cover .chantmily-cover-image { position: absolute; }
+.chantmily-cover-image figcaption { position: absolute; z-index: 1; right: 20px; bottom: 12px; }
+.chantmily-heading { position: relative; z-index: 1; max-width: 760px; }
+@media (max-width: 760px) {
+  .chantmily-cover.wrap { min-height: 560px; padding-top: 105px; padding-bottom: 32px; }
+  .chantmily-cover-image::after {
+    background: linear-gradient(90deg, rgba(248,246,238,.82), rgba(248,246,238,.38));
+  }
+}
+
+/* Compact navigation control. The button text remains available to assistive technology. */
+.nav-bar .menu-toggle {
+  position: relative;
+  font-size: 0 !important;
+  letter-spacing: 0;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  align-items: center;
+  justify-content: center;
+}
+.nav-bar .menu-toggle::before {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+  transition: transform .25s ease;
+}
+.menu-open .nav-bar .menu-toggle::before { transform: rotate(90deg); }
+.nav-bar .menu-toggle:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+/* Gentle disclosure on the About cards */
+.profile-card > img {
+  transition: transform .85s cubic-bezier(.22,.65,.25,1), filter .7s ease;
+  transform: scale(1);
+}
+.profile-card::before {
+  background: linear-gradient(180deg, rgba(20,16,12,.16), rgba(20,16,12,.7));
+  transition: opacity .65s ease;
+}
+.profile-card-copy,
+.profile-card.is-open .profile-card-copy,
+.profile-card.is-preview .profile-card-copy {
+  max-height: none;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows .65s cubic-bezier(.22,.65,.25,1),
+              opacity .4s ease, visibility 0s .65s;
+}
+.profile-card-copy p {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  line-height: 1.7;
+}
+.profile-card.is-open .profile-card-copy,
+.profile-card.is-preview .profile-card-copy {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows .65s cubic-bezier(.22,.65,.25,1),
+              opacity .5s .12s ease, visibility 0s;
+}
+.profile-card.is-open .profile-card-copy p,
+.profile-card.is-preview .profile-card-copy p { padding-top: 14px; }
+.profile-card.is-preview > img, .profile-card.is-open > img {
+  transform: scale(1.025);
+}
+.profile-card-title { transition: opacity .45s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .profile-card > img, .profile-card-copy, .profile-card::before,
+  .profile-card-title { transition: none !important; }
+}
+
+/* Compact portfolio introduction */
+.work-hero.page-hero {
+  padding: clamp(100px, 13vh, 155px) 0 clamp(22px, 3vw, 44px);
+}
+.work-hero-grid {
+  display: block;
+}
+.work-hero .eyebrow { margin-bottom: 12px; }
+.work-hero h1 { margin: 0 0 clamp(12px, 1.6vw, 24px); }
+.work-hero .page-standfirst {
+  margin: 0;
+  max-width: 76ch;
+  font-size: clamp(17px, 1.55vw, 25px);
+  line-height: 1.55;
+}
+.portfolio-section.work-section { padding-top: 0; }
+.portfolio-section .eyebrow {
+  border: 0;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.portfolio-section .portfolio-gallery { margin-top: 0; }
+.portfolio-section .portfolio-track { --card-width: clamp(140px, 15vw, 250px); }
+.portfolio-section .portfolio-card span {
+  top: auto;
+  bottom: 14px;
+  left: 14px;
+  opacity: 1;
+  color: white;
+  text-shadow: 0 1px 8px #000b;
+}
+.portfolio-section .portfolio-card.is-active span { top: 16px; bottom: auto; }
+.portfolio-section .portfolio-card:not(.is-active) img { opacity: .72; }
+@media (max-width: 760px) {
+  .work-hero.page-hero { padding-top: 96px; padding-bottom: 20px; }
+  .portfolio-section .portfolio-track { --card-width: clamp(105px, 28vw, 190px); }
+}
+
+.work-hero h1 {
+  font-size: clamp(48px, 7.5vw, 120px);
+  line-height: 1.05;
+  margin-bottom: clamp(22px, 3vw, 48px);
+}
+.lang-zh .work-hero .page-standfirst { max-width: 46em; }
+@media (max-width: 760px) {
+  .work-hero h1 { font-size: clamp(38px, 10vw, 68px); }
+  .work-hero .page-standfirst { font-size: 16px; }
+}
+
+/* Portfolio introduction, aligned to the editorial gallery */
+.work-hero.page-hero {
+  padding: clamp(100px, 14vh, 170px) 0 clamp(24px, 3.2vw, 56px);
+}
+.work-hero .work-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 90px);
+  align-items: start;
+}
+.work-hero h1 {
+  font-size: clamp(38px, 4.2vw, 74px);
+  line-height: 1.12;
+  margin: 0;
+}
+.work-hero .page-standfirst {
+  max-width: 54ch;
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 23px);
+  line-height: 1.55;
+}
+.work-hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(18px, 2vw, 32px);
+  padding: 12px 22px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(13px, 1vw, 16px);
+  transition: background .25s ease, color .25s ease;
+}
+.work-hero-action:hover, .work-hero-action:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 760px) {
+  .work-hero .work-hero-grid { grid-template-columns: 1fr; gap: 16px; }
+  .work-hero h1 { font-size: clamp(36px, 9vw, 54px); }
+  .work-hero.page-hero { padding-top: 96px; }
+}
+
+/* Fit the desktop portfolio overview and gallery into one viewport. */
+@media (min-width: 761px) and (min-height: 560px) {
+  .work-overview {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .work-overview .work-hero.page-hero {
+    padding: clamp(76px, 10vh, 120px) 0 clamp(18px, 3vh, 36px);
+    flex: 0 0 auto;
+  }
+  body.lang-zh .work-overview .work-hero h1,
+  .work-overview .work-hero h1 {
+    font-size: clamp(34px, min(4vw, 7vh), 72px);
+    line-height: 1.15;
+    margin: 0;
+    max-width: none;
+  }
+  .work-overview .work-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    align-items: start;
+  }
+  .work-overview .work-hero .page-standfirst {
+    max-width: 58ch;
+    font-size: clamp(15px, min(1.3vw, 2.45vh), 22px);
+    line-height: 1.48;
+  }
+  .work-overview .work-hero-action {
+    margin-top: clamp(12px, 2.2vh, 26px);
+    padding: 8px 18px;
+  }
+  .work-overview .portfolio-section {
+    flex: 1 0 auto;
+    padding: 0 0 clamp(16px, 3vh, 36px);
+  }
+  .work-overview .portfolio-gallery { margin: 0; }
+  .work-overview .portfolio-track {
+    --gallery-gap: clamp(8px, 1.1vw, 20px);
+    --slot: calc((100% - 4 * var(--gallery-gap)) / 6);
+    gap: var(--gallery-gap);
+    height: min(51vh, 580px);
+    padding: 0;
+    align-items: flex-end;
+  }
+  .work-overview .portfolio-track .portfolio-card,
+  .work-overview .portfolio-track .portfolio-card.is-active {
+    flex: 0 0 var(--slot);
+    height: 50%;
+    min-width: 0;
+    scroll-snap-align: none;
+  }
+  .work-overview .portfolio-track .portfolio-card.is-active {
+    flex-basis: calc(2 * var(--slot));
+    height: 100%;
+  }
+}
+@media (min-width: 761px) and (min-height: 560px) {
+  .work-overview .work-hero .wrap,
+  .work-overview .portfolio-section > .wrap {
+    max-width: none;
+    width: 100%;
+    padding-inline: clamp(24px, 2.6vw, 58px);
+  }
+}
+
+@media (min-width: 761px) and (min-height: 560px) {
+  .work-overview .portfolio-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: clamp(12px, 1.8vh, 24px);
+  }
+  .work-overview .portfolio-track {
+    height: min(60vh, 680px);
+  }
+}
+
+/* Breathing room between the portfolio gallery and footer */
+.work-overview .portfolio-section {
+  padding-bottom: clamp(44px, 6vh, 88px);
+}
+@media (max-width: 760px) {
+  .work-overview .portfolio-section { padding-bottom: 40px; }
+}
+
+/* Footer: equal side columns keep contact details on the centre axis. */
+@media (min-width: 801px) {
+  footer.site-footer > .wrap {
+    max-width: none;
+    width: 100%;
+    padding-inline: clamp(32px, 5vw, 100px);
+  }
+  footer.site-footer .footer-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+  footer.site-footer .footer-address { justify-self: start; text-align: left; }
+  footer.site-footer .footer-contact { justify-self: center; align-items: flex-start; }
+  footer.site-footer .footer-socials { justify-self: end; justify-content: flex-end; }
+  footer.site-footer .footer-bottom { justify-content: space-between; }
+}
+@media (max-width: 800px) {
+  footer.site-footer .footer-details {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+  }
+  footer.site-footer .footer-socials { justify-content: flex-start; }
+}
+@media (min-width: 801px) {
+  footer.site-footer .footer-contact { align-items: center; text-align: center; }
+}
+@media (min-width: 761px) and (min-height: 560px) {
+  .work-overview .portfolio-track { height: min(65vh, 740px); }
+  .work-overview .portfolio-track .portfolio-card:not(.is-active) { height: 52%; }
+}
+
+/* A quiet divider between the portfolio and the dark footer */
+.work-overview .portfolio-section {
+  position: relative;
+  padding-bottom: clamp(88px, 12vh, 160px);
+}
+.work-overview .portfolio-section::after {
+  content: "";
+  position: absolute;
+  bottom: clamp(44px, 6vh, 80px);
+  left: clamp(24px, 2.6vw, 58px);
+  right: clamp(24px, 2.6vw, 58px);
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .work-overview .portfolio-section { padding-bottom: 72px; }
+  .work-overview .portfolio-section::after {
+    bottom: 36px;
+    left: var(--pad);
+    right: var(--pad);
+  }
+}
+
+/* Services — editorial index */
+.services-editorial { padding: clamp(100px, 12vh, 132px) 0 clamp(72px, 10vh, 140px); }
+.services-editorial > .wrap { max-width: 1600px; }
+.services-editorial-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 100px);
+  align-items: start;
+  padding-bottom: clamp(28px, 3vw, 44px);
+}
+.services-editorial-intro h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(32px, 3.3vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+body.lang-zh .services-editorial-intro h1 { font-family: var(--zh-serif); letter-spacing: .02em; }
+.services-editorial-intro p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.services-editorial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  gap: clamp(36px, 7vw, 110px);
+  align-items: stretch;
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+.services-editorial .service-item,
+.services-editorial .service-item:first-child { border-top: 1px solid var(--line); }
+.services-editorial .service-item:last-child { border-bottom: 1px solid var(--line); }
+.services-editorial .service-heading { margin: 0; }
+.services-editorial .service-trigger {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: clamp(10px, 1.25vw, 18px);
+  padding: clamp(18px, 1.9vw, 28px) 0;
+}
+.services-editorial .service-name {
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.75vw, 27px);
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color .3s ease;
+}
+body.lang-zh .services-editorial .service-name { font-family: var(--zh-serif); letter-spacing: .015em; }
+.services-editorial .service-trigger .num { font-size: clamp(11px, .95vw, 13px); font-weight: 400; }
+.services-editorial .service-trigger .icon { font-size: 17px; }
+.services-editorial .service-item.is-open .service-name,
+.services-editorial .service-trigger:hover .service-name { color: var(--clay); }
+.services-editorial .service-trigger:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+.services-editorial .service-panel-inner { padding-left: calc(24px + clamp(10px, 1.25vw, 18px)); }
+.services-editorial .service-summary {
+  margin: 0 0 20px;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.services-editorial .service-scope,
+.services-editorial .service-deliverable { margin: 0 0 18px; }
+.services-editorial .service-scope h3,
+.services-editorial .service-deliverable h3 {
+  margin: 0 0 7px;
+  font-family: var(--sans);
+  font-size: clamp(11px, .85vw, 13px);
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--mute);
+}
+.services-editorial .service-scope ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.services-editorial .service-scope li,
+.services-editorial .service-deliverable p {
+  margin: 0;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.services-editorial .service-scope li:not(:last-child)::after {
+  content: " · ";
+  white-space: pre;
+  padding: 0 7px;
+  color: var(--mute);
+}
+.editorial-service-visuals {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+  background: #d8d3c9;
+}
+.editorial-service-image {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity .55s ease;
+  pointer-events: none;
+}
+.editorial-service-image.is-active { opacity: 1; }
+.editorial-service-image img, .service-mobile-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.service-mobile-visual { display: none; }
+.services-editorial-end { margin-top: clamp(40px, 6vw, 92px); }
+@media (max-width: 760px) {
+  .services-editorial-intro, .services-editorial-layout { grid-template-columns: 1fr; gap: 20px; }
+  .services-editorial-intro { padding-bottom: 28px; }
+  .services-editorial-layout { margin-top: 24px; }
+  .editorial-service-visuals { display: none; }
+  .service-mobile-visual {
+    display: block;
+    margin: 0 0 22px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  .services-editorial .service-name { font-size: clamp(18px, 4.5vw, 23px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-service-image, .services-editorial .service-panel,
+  .services-editorial .service-panel-inner { transition: none; }
+}
+
+
+/* About collaboration cards */
+.services-editorial .service-panel .service-summary,
+.services-editorial .service-panel .service-scope li,
+.services-editorial .service-panel .service-deliverable p {
+  font-family: var(--sans);
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+body.lang-zh .services-editorial .service-panel .service-summary,
+body.lang-zh .services-editorial .service-panel .service-scope li,
+body.lang-zh .services-editorial .service-panel .service-deliverable p {
+  font-family: var(--zh-sans);
+}
+.profile-page .profile-sections {
+  min-height: 0;
+  position: static;
+  padding-bottom: clamp(24px, 3vw, 44px);
+}
+.profile-page .profile-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  position: static;
+  overflow: visible;
+}
+.profile-page .profile-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  position: static;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+  transform: none;
+  visibility: visible;
+  opacity: 1;
+}
+.profile-page .profile-card::before { display: none; }
+.profile-page .profile-card-media {
+  position: relative;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.profile-page .profile-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: .42;
+  transition: opacity .3s ease, filter .3s ease;
+}
+.profile-page .profile-card-trigger {
+  position: static;
+  display: block;
+  grid-row: 2;
+  width: 100%;
+  padding: 16px 16px 0 0;
+  margin: 0;
+  text-align: left;
+  color: inherit;
+}
+.profile-page .profile-card-trigger::after { display: none; }
+.profile-page .profile-card-number { display: none; }
+.profile-page .profile-card-title {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.35;
+  font-weight: 400;
+  text-align: left;
+}
+.profile-page .profile-card-copy,
+.profile-page .profile-card.is-open .profile-card-copy,
+.profile-page .profile-card.is-preview .profile-card-copy {
+  grid-row: 3;
+  display: block;
+  position: static;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 0 16px 0 0;
+  margin: 0;
+  text-align: left;
+  visibility: visible;
+  opacity: 0;
+  transform: none;
+  transition: opacity .3s ease;
+}
+.profile-page .profile-card-copy p {
+  margin: 10px 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.65;
+  text-align: left;
+}
+.profile-page .profile-cta {
+  position: static;
+  margin-top: 0;
+  padding-top: 12px;
+}
+.profile-page .profile-swipe-nav { display: none; }
+@media (min-width: 761px) {
+  .profile-page .profile-card:hover .profile-card-copy,
+  .profile-page .profile-card:focus-within .profile-card-copy { opacity: 1; }
+  .profile-page .profile-card:hover img,
+  .profile-page .profile-card:focus-within img { filter: none; opacity: 1; }
+}
+@media (max-width: 760px) {
+  .profile-page .profile-sections { margin-top: 42px; padding-block: 38px 20px; }
+  .profile-page .profile-cards {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    user-select: none;
+  }
+  .profile-page .profile-cards::-webkit-scrollbar { display: none; }
+  .profile-page .profile-card,
+  .profile-page .profile-card.is-scroll-active {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .profile-page .profile-card-media { aspect-ratio: 16 / 9; }
+  .profile-page .profile-card-media img {
+    filter: none;
+    opacity: 1;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .profile-page .profile-card-trigger { padding: 12px 0 0; }
+  .profile-page .profile-card-copy,
+  .profile-page .profile-card.is-open .profile-card-copy,
+  .profile-page .profile-card.is-preview .profile-card-copy { padding: 0; opacity: 1; visibility: visible; }
+  .profile-page .profile-swipe-nav {
+    display: flex;
+    width: 96px;
+    gap: 6px;
+    margin: 16px auto 0;
+  }
+  .profile-page .profile-swipe-nav button {
+    flex: 1;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: grid;
+    align-items: center;
+  }
+  .profile-page .profile-swipe-nav button::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--line);
+  }
+  .profile-page .profile-swipe-nav button[aria-current="true"]::after { background: var(--ink); }
+  .profile-page .profile-cta { padding-bottom: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-page .profile-card-copy, .profile-page .profile-card-media img { transition: none; }
+}
+
+/* Portfolio: keep the introduction clear of the floating navigation. */
+.work-overview .work-hero.page-hero {
+  padding-top: clamp(112px, 15vh, 170px);
+}
+@media (min-width: 761px) and (min-height: 560px) {
+  .work-overview .portfolio-track { height: min(52vh, 600px); }
+}
+
+/* An editorial quotation separates the heading from the introduction. */
+.profile-page .profile-overview-copy .profile-title {
+  margin-bottom: clamp(20px, 2.2vw, 36px);
+}
+.profile-page .profile-quote {
+  margin: 0 0 clamp(22px, 2.5vw, 40px);
+  padding: 0 0 0 18px;
+  border-left: 1px solid var(--clay);
+  max-width: 43ch;
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.8vw, 30px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.lang-zh .profile-page .profile-quote {
+  font-family: var(--zh-serif);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .025em;
+}
+.profile-page .profile-quote p { margin: 0; font: inherit; }
+@media (max-width: 760px) {
+  .profile-page .profile-cards .profile-card { scroll-snap-stop: always; }
+}
+
+/* Open the first service panel on entry, using the accordion's own motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .services-editorial.is-entering .service-item.is-open .service-panel {
+    animation: service-panel-enter .46s cubic-bezier(.65,0,.2,1) both;
+  }
+  .services-editorial.is-entering .service-item.is-open .service-panel-inner {
+    animation: service-content-enter .42s .06s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes service-panel-enter {
+    from { grid-template-rows: 0fr; }
+    to { grid-template-rows: 1fr; }
+  }
+  @keyframes service-content-enter {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Keep each slide aligned to the same responsive content edge after resizing. */
+@media (max-width: 760px) {
+  .profile-page .profile-cards {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0;
+    scroll-padding: 0;
+  }
+  .profile-page .profile-cards .profile-card {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    scroll-margin: 0;
+  }
+  .profile-page .profile-card-media,
+  .profile-page .profile-card-trigger,
+  .profile-page .profile-card-copy {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-page .profile-cards {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    gap: 0;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+  }
+  .profile-page .profile-cards .profile-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+/* Narrow layout: all slides occupy the exact same content cell. */
+@media (max-width: 760px) {
+  .profile-page .profile-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    scroll-snap-type: none;
+    touch-action: pan-y;
+    justify-content: normal;
+  }
+  .profile-page .profile-cards .profile-card,
+  .profile-page .profile-cards .profile-card.is-scroll-active {
+    grid-area: 1 / 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    scroll-snap-align: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .profile-page .profile-cards .profile-card.is-scroll-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .profile-page .profile-cards .profile-card .profile-card-media,
+  .profile-page .profile-cards .profile-card .profile-card-trigger,
+  .profile-page .profile-cards .profile-card .profile-card-copy {
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* Each card has one responsive column for its image, title and copy. */
+.profile-page .profile-cards .profile-card {
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  justify-items: stretch;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.profile-page .profile-cards .profile-card .profile-card-media,
+.profile-page .profile-cards .profile-card .profile-card-trigger,
+.profile-page .profile-cards .profile-card .profile-card-copy {
+  grid-column: 1;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  margin-inline: 0;
+}
+
+/* Native horizontal scrolling moves each complete card as a unit. */
+.profile-page .profile-cards { user-select: auto; cursor: auto; touch-action: auto; }
+@media (max-width: 760px) {
+  .profile-page .profile-cards {
+    display: flex;
+    position: relative;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+  .profile-page .profile-cards::-webkit-scrollbar { display: none; }
+  .profile-page .profile-cards .profile-card,
+  .profile-page .profile-cards .profile-card.is-scroll-active {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .profile-page .profile-card-media,
+  .profile-page .profile-card-trigger,
+  .profile-page .profile-card-copy {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
 </style>
 </head>
 <body class="lang-en" data-page="home">
@@ -4753,7 +6139,8 @@ body.lang-en footer.site-footer .footer-tagline {
   <div class="hero-center">
     <span class="brand-logo is-white hero-logo"><img class="logo-black" src="__ASSET__:logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="__ASSET__:logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
     <div class="hero-message">
-      <h1 class="hero-title">From brand development to market growth, we put strategy into action.</h1>
+      <h1 class="hero-title"><span class="hero-clause">From brand development to market growth,</span> <span class="hero-clause">we put strategy into action.</span></h1>
+      <p class="hero-positioning-detail">Brand &amp; Market Consultancy · Melbourne</p>
     </div>
   </div>
   <div class="hero-foot">
@@ -4769,6 +6156,7 @@ body.lang-en footer.site-footer .footer-tagline {
 
 
 <section class="home-directory" aria-label="Navigation" aria-hidden="true" inert>
+  <div class="directory-backdrop" aria-hidden="true"><div class="directory-slide is-active"><video muted loop playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="directory-slide"><video muted loop playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Soft white botanical form behind sheer fabric in warm light" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Translucent pale silk folds moving through quiet light" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Editorial portrait silhouette softened through translucent veil" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Warm out-of-focus studio light reflections" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Motion-blurred figures walking across a minimal architectural room" loading="eager"></div></div>
   <div class="directory-inner">
     <div class="directory-language" role="group" aria-label="Language switcher">
       <a data-directory-lang href="#/" lang="en" class="is-active" aria-current="true">EN</a>
@@ -4786,16 +6174,17 @@ body.lang-en footer.site-footer .footer-tagline {
     <div class="profile-overview">
       <div class="profile-overview-copy">
         <h1 class="profile-title">About Us</h1>
+        <blockquote class="profile-quote"><p>We believe a small, focused consultancy with a clear point of view can support brands across strategy, development and local execution.</p></blockquote>
         <div class="profile-intro"><p>Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands. We work with emerging and growing businesses across Australia and Asia, bringing brand development, market strategy and integrated marketing into one growth plan. Working in English and Chinese, we connect brand teams with local partners from planning through to delivery.</p></div>
       </div>
       <figure class="profile-image">
         <img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="eager">
       </figure>
     </div>
-    <section class="profile-sections" aria-label="How we work">
+    <section class="profile-sections" aria-label="How We Shape a Partnership">
       <div class="profile-chapter-label">Our Approach</div>
-      <h2 class="profile-sections-title">How we work</h2>
-      <div class="profile-cards"><article class="profile-card" id="profile-en-01"><img src="__ASSET__:images/about-question-01.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-en-01"><span class="profile-card-number">01</span><span class="profile-card-title">Our Role &amp; Collaboration Scope</span></button><div class="profile-card-copy" id="profile-copy-en-01"><p>Based in Melbourne, we work in English and Chinese with brand teams and local partners across Australia and Asia, aligning strategy and delivery.</p></div></article><article class="profile-card" id="profile-en-02"><img src="__ASSET__:images/about-question-02.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-en-02"><span class="profile-card-number">02</span><span class="profile-card-title">Commercial Decision-Making Approach</span></button><div class="profile-card-copy" id="profile-copy-en-02"><p>We clarify the customer, buying context and cost to reach them, then use market and customer insight to set priorities before recommending activity.</p></div></article><article class="profile-card" id="profile-en-03"><img src="__ASSET__:images/about-question-03.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-en-03"><span class="profile-card-number">03</span><span class="profile-card-title">Project Collaboration Process</span></button><div class="profile-card-copy" id="profile-copy-en-03"><p>We agree on scope, test key assumptions and set clear responsibilities. As the work progresses, we adapt to feedback and review each stage together.</p></div></article></div>
+      <h2 class="profile-sections-title">How We Shape a Partnership</h2>
+      <div class="profile-cards"><article class="profile-card" tabindex="0" id="profile-en-01"><div class="profile-card-media"><img draggable="false" src="__ASSET__:images/about-question-01.jpg" alt="" loading="lazy"></div><h3 class="profile-card-trigger"><span class="profile-card-number">01</span><span class="profile-card-title">Our Role &amp; Collaboration Scope</span></h3><div class="profile-card-copy" id="profile-copy-en-01"><p>Based in Melbourne, we work in English and Chinese with brand teams and local partners across Australia and Asia, aligning strategy and delivery.</p></div></article><article class="profile-card" tabindex="0" id="profile-en-02"><div class="profile-card-media"><img draggable="false" src="__ASSET__:images/about-question-02.jpg" alt="" loading="lazy"></div><h3 class="profile-card-trigger"><span class="profile-card-number">02</span><span class="profile-card-title">Commercial Decision-Making Approach</span></h3><div class="profile-card-copy" id="profile-copy-en-02"><p>We clarify the customer, buying context and cost to reach them, then use market and customer insight to set priorities before recommending activity.</p></div></article><article class="profile-card" tabindex="0" id="profile-en-03"><div class="profile-card-media"><img draggable="false" src="__ASSET__:images/about-question-03.jpg" alt="" loading="lazy"></div><h3 class="profile-card-trigger"><span class="profile-card-number">03</span><span class="profile-card-title">Project Collaboration Process</span></h3><div class="profile-card-copy" id="profile-copy-en-03"><p>We agree on scope, test key assumptions and set clear responsibilities. As the work progresses, we adapt to feedback and review each stage together.</p></div></article></div>
     </section>
     <div class="cta-row profile-cta">
       <a class="tlink" href="#/services/">Explore our services <span aria-hidden="true">→</span></a>
@@ -4803,35 +6192,39 @@ body.lang-en footer.site-footer .footer-tagline {
   </div>
 </article>
 </div><div class="spa-view" data-route="/services/" data-lang="en" data-page="services" style="display:none">
-<div class="services-section services-index"><div class="wrap">
-  <h1 class="services-sr-only">Choose the support that fits your next decision.</h1>
-  <div class="services-list"><section class="service-item" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-market-entry"><span class="service-name">Australia Market Entry Feasibility</span><span class="num">01</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-market-entry" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">For teams considering Australia, we assess demand, competitors, pricing and channels, then shape a focused pilot to test the opportunity.</p><div class="scope-interactive"><h3 class="scope-label" id="scope-en-market-entry-label">Scope of work</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-en-market-entry-label"><button type="button" role="tab" id="scope-en-market-entry-tab-0" class="is-active" aria-controls="scope-en-market-entry-panel-0" aria-selected="true" tabindex="0">Category &amp; demand</button><button type="button" role="tab" id="scope-en-market-entry-tab-1" class="" aria-controls="scope-en-market-entry-panel-1" aria-selected="false" tabindex="-1">Competitors &amp; pricing</button><button type="button" role="tab" id="scope-en-market-entry-tab-2" class="" aria-controls="scope-en-market-entry-panel-2" aria-selected="false" tabindex="-1">Channel options</button><button type="button" role="tab" id="scope-en-market-entry-tab-3" class="" aria-controls="scope-en-market-entry-panel-3" aria-selected="false" tabindex="-1">First pilot</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-en-market-entry-panel-0" aria-labelledby="scope-en-market-entry-tab-0" tabindex="0"><p>Review category demand, customer segments and the signals that support an initial market opportunity.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-market-entry-panel-1" aria-labelledby="scope-en-market-entry-tab-1" tabindex="0" hidden><p>Compare relevant brands, price points, positioning and routes to market.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-market-entry-panel-2" aria-labelledby="scope-en-market-entry-tab-2" tabindex="0" hidden><p>Shortlist retail, distribution and online channels against the brand&#x27;s resources and objectives.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-market-entry-panel-3" aria-labelledby="scope-en-market-entry-tab-3" tabindex="0" hidden><p>Define a focused test, the assumptions to validate and the feedback needed for the next decision.</p></div></div></div><div class="detail-output"><h3>Indicative deliverables</h3><p>A market assessment, channel shortlist and proposed first-pilot plan.</p></div></div></div></div></div></section><section class="service-item" id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-brand-incubation"><span class="service-name">Brand Incubation &amp; Growth</span><span class="num">02</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-brand-incubation" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">For emerging and growing brands, we connect positioning, product offers and sales channels in a practical launch or growth roadmap.</p><div class="scope-interactive"><h3 class="scope-label" id="scope-en-brand-incubation-label">Scope of work</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-en-brand-incubation-label"><button type="button" role="tab" id="scope-en-brand-incubation-tab-0" class="is-active" aria-controls="scope-en-brand-incubation-panel-0" aria-selected="true" tabindex="0">Positioning</button><button type="button" role="tab" id="scope-en-brand-incubation-tab-1" class="" aria-controls="scope-en-brand-incubation-panel-1" aria-selected="false" tabindex="-1">Product &amp; offer</button><button type="button" role="tab" id="scope-en-brand-incubation-tab-2" class="" aria-controls="scope-en-brand-incubation-panel-2" aria-selected="false" tabindex="-1">Channel roadmap</button><button type="button" role="tab" id="scope-en-brand-incubation-tab-3" class="" aria-controls="scope-en-brand-incubation-panel-3" aria-selected="false" tabindex="-1">Milestones</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-en-brand-incubation-panel-0" aria-labelledby="scope-en-brand-incubation-tab-0" tabindex="0"><p>Clarify the audience, brand proposition and competitive context.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-brand-incubation-panel-1" aria-labelledby="scope-en-brand-incubation-tab-1" tabindex="0" hidden><p>Review the product offer, pricing considerations and the reasons customers might choose it.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-brand-incubation-panel-2" aria-labelledby="scope-en-brand-incubation-tab-2" tabindex="0" hidden><p>Prioritise routes to customers and outline the sequence for launch or growth.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-brand-incubation-panel-3" aria-labelledby="scope-en-brand-incubation-tab-3" tabindex="0" hidden><p>Set practical priorities, responsibilities and review points for the roadmap.</p></div></div></div><div class="detail-output"><h3>Indicative deliverables</h3><p>A positioning and offer framework with a phased growth roadmap.</p></div></div></div></div></div></section><section class="service-item" id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-integrated-marketing"><span class="service-name">Integrated Marketing &amp; Local Activation</span><span class="num">03</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-integrated-marketing" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">We bring pop-ups, trade shows, retail activations and digital campaigns together around a shared objective, from the customer experience to follow-up.</p><div class="scope-interactive"><h3 class="scope-label" id="scope-en-integrated-marketing-label">Scope of work</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-en-integrated-marketing-label"><button type="button" role="tab" id="scope-en-integrated-marketing-tab-0" class="is-active" aria-controls="scope-en-integrated-marketing-panel-0" aria-selected="true" tabindex="0">Campaign direction</button><button type="button" role="tab" id="scope-en-integrated-marketing-tab-1" class="" aria-controls="scope-en-integrated-marketing-panel-1" aria-selected="false" tabindex="-1">Pop-ups &amp; retail</button><button type="button" role="tab" id="scope-en-integrated-marketing-tab-2" class="" aria-controls="scope-en-integrated-marketing-panel-2" aria-selected="false" tabindex="-1">Digital coordination</button><button type="button" role="tab" id="scope-en-integrated-marketing-tab-3" class="" aria-controls="scope-en-integrated-marketing-panel-3" aria-selected="false" tabindex="-1">Follow-up &amp; review</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-en-integrated-marketing-panel-0" aria-labelledby="scope-en-integrated-marketing-tab-0" tabindex="0"><p>Define the commercial objective, audience and message across relevant touchpoints.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-integrated-marketing-panel-1" aria-labelledby="scope-en-integrated-marketing-tab-1" tabindex="0" hidden><p>Plan the customer experience for pop-ups, trade shows or retail activations.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-integrated-marketing-panel-2" aria-labelledby="scope-en-integrated-marketing-tab-2" tabindex="0" hidden><p>Align digital promotion with the on-site experience and campaign schedule.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-integrated-marketing-panel-3" aria-labelledby="scope-en-integrated-marketing-tab-3" tabindex="0" hidden><p>Agree on measures and plan how enquiries and campaign feedback will be followed up.</p></div></div></div><div class="detail-output"><h3>Indicative deliverables</h3><p>An integrated campaign plan covering channels, delivery timing and review measures.</p></div></div></div></div></div></section><section class="service-item" id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-creator-campaigns"><span class="service-name">KOL/KOC, Influencer PR &amp; Campaigns</span><span class="num">04</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-creator-campaigns" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">We match creators to your audience and campaign goals on Instagram and Xiaohongshu, with clear briefs, delivery schedules and evaluation criteria.</p><div class="scope-interactive"><h3 class="scope-label" id="scope-en-creator-campaigns-label">Scope of work</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-en-creator-campaigns-label"><button type="button" role="tab" id="scope-en-creator-campaigns-tab-0" class="is-active" aria-controls="scope-en-creator-campaigns-panel-0" aria-selected="true" tabindex="0">Audience &amp; message</button><button type="button" role="tab" id="scope-en-creator-campaigns-tab-1" class="" aria-controls="scope-en-creator-campaigns-panel-1" aria-selected="false" tabindex="-1">Creator selection</button><button type="button" role="tab" id="scope-en-creator-campaigns-tab-2" class="" aria-controls="scope-en-creator-campaigns-panel-2" aria-selected="false" tabindex="-1">Brief &amp; delivery</button><button type="button" role="tab" id="scope-en-creator-campaigns-tab-3" class="" aria-controls="scope-en-creator-campaigns-panel-3" aria-selected="false" tabindex="-1">Measurement</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-en-creator-campaigns-panel-0" aria-labelledby="scope-en-creator-campaigns-tab-0" tabindex="0"><p>Define who the campaign needs to reach and what creators should communicate.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-creator-campaigns-panel-1" aria-labelledby="scope-en-creator-campaigns-tab-1" tabindex="0" hidden><p>Assess audience fit, content style and relevant platform experience.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-creator-campaigns-panel-2" aria-labelledby="scope-en-creator-campaigns-tab-2" tabindex="0" hidden><p>Agree on content requirements, timelines and review points with selected creators.</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-en-creator-campaigns-panel-3" aria-labelledby="scope-en-creator-campaigns-tab-3" tabindex="0" hidden><p>Set deliverables and evaluation criteria before launch, then review available campaign data.</p></div></div></div><div class="detail-output"><h3>Indicative deliverables</h3><p>A creator shortlist, content brief, delivery schedule and evaluation framework.</p></div></div></div></div></div></section></div>
-  <div class="services-cta"><a class="tlink" href="#/contact/">Discuss the right scope <span aria-hidden="true">→</span></a></div>
+<div class="services-editorial"><div class="wrap">
+  <header class="services-editorial-intro"><h1>Our Services</h1><p>We bring commercial perspective and local experience to the needs of brands in Australia. Our services can be commissioned individually or combined around a shared goal.</p></header>
+  <div class="services-editorial-layout">
+    <div class="services-list"><section class="service-item is-open" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="true" aria-controls="service-panel-en-market-entry"><span class="num">01</span><span class="service-name">Australia Market Entry Feasibility</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-market-entry" ><div class="service-panel-inner"><p class="service-summary">For teams considering Australia, we assess demand, competitors, pricing and channels, then shape a focused pilot to test the opportunity.</p><div class="service-scope"><h3>Scope</h3><ul><li>Demand &amp; category</li><li>Competitors &amp; pricing</li><li>Channel shortlist</li><li>First pilot design</li></ul></div><div class="service-deliverable"><h3>What you receive</h3><p>A market assessment, channel shortlist and proposed first-pilot plan.</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-brand-incubation"><span class="num">02</span><span class="service-name">Brand Incubation &amp; Growth</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-brand-incubation" inert><div class="service-panel-inner"><p class="service-summary">For emerging and growing brands, we connect positioning, product offers and sales channels in a practical launch or growth roadmap.</p><div class="service-scope"><h3>Scope</h3><ul><li>Positioning</li><li>Product &amp; offer design</li><li>Sales channels</li><li>Growth milestones</li></ul></div><div class="service-deliverable"><h3>What you receive</h3><p>A positioning and offer framework with a phased growth roadmap.</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-integrated-marketing"><span class="num">03</span><span class="service-name">Integrated Marketing &amp; Local Activation</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-integrated-marketing" inert><div class="service-panel-inner"><p class="service-summary">We bring pop-ups, trade shows, retail activations and digital campaigns together around a shared objective, from the customer experience to follow-up.</p><div class="service-scope"><h3>Scope</h3><ul><li>Pop-ups &amp; trade shows</li><li>Retail activations</li><li>Digital campaigns</li><li>Follow-up &amp; review</li></ul></div><div class="service-deliverable"><h3>What you receive</h3><p>An integrated campaign plan covering channels, delivery timing and review measures.</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-en-creator-campaigns"><span class="num">04</span><span class="service-name">KOL/KOC, Influencer PR &amp; Campaigns</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-en-creator-campaigns" inert><div class="service-panel-inner"><p class="service-summary">We match creators to your audience and campaign goals on Instagram and Xiaohongshu, with clear briefs, delivery schedules and evaluation criteria.</p><div class="service-scope"><h3>Scope</h3><ul><li>Creator matching</li><li>Content briefs</li><li>Instagram &amp; Xiaohongshu</li><li>Deliverables &amp; measures</li></ul></div><div class="service-deliverable"><h3>What you receive</h3><p>A creator shortlist, content brief, delivery schedule and evaluation framework.</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div></div></section></div>
+    <div class="editorial-service-visuals"><figure class="editorial-service-image is-active" data-service-visual="market-entry" aria-hidden="true"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="eager"></figure><figure class="editorial-service-image " data-service-visual="brand-incubation" aria-hidden="true"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure><figure class="editorial-service-image " data-service-visual="integrated-marketing" aria-hidden="true"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure><figure class="editorial-service-image " data-service-visual="creator-campaigns" aria-hidden="true"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div>
+  </div>
+  <div class="services-editorial-end"><a class="tlink" href="#/contact/">Discuss the right scope <span aria-hidden="true">→</span></a></div>
 </div></div>
 </div><div class="spa-view" data-route="/selected-work/" data-lang="en" data-page="work" style="display:none">
-<section class="page-hero">
-  <div class="wrap">
-    <div class="eyebrow">Selected Work</div>
+<div class="work-overview">
+<section class="page-hero work-hero">
+  <div class="wrap work-hero-grid">
     <h1>Selected Work</h1>
-    <p class="page-standfirst">Explore Lumière Australia’s brand collaborations and the work we support.</p>
-  </div>
-</section>
-
-<section class="work-section">
-  <div class="wrap">
-    <div class="eyebrow">Collaborations &amp; Practice</div><div class="work-grid"><a class="work-card" href="#/selected-work/chantmily/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Chantmily — Brand incubation &amp; growth" loading="lazy"><span class="work-card-badge">01</span></div><div class="work-card-body"><div><div class="work-card-scope">Brand incubation &amp; growth</div><h2 class="work-card-title">Chantmily</h2><p class="work-card-summary">Positioning, product and channels in one growth plan.</p></div><div class="work-card-foot"><span class="work-card-tags">Positioning · Product &amp; offer · Channel roadmap</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/selected-work/busana-studios/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Busana Studios — Australia market entry" loading="lazy"><span class="work-card-badge">02</span></div><div class="work-card-body"><div><div class="work-card-scope">Australia market entry</div><h2 class="work-card-title">Busana Studios</h2><p class="work-card-summary">Research to a focused pilot, before you commit.</p></div><div class="work-card-foot"><span class="work-card-tags">Category demand · Price benchmark · Pilot design</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/selected-work/bowwloo/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Bowwloo — Creator campaigns &amp; PR" loading="lazy"><span class="work-card-badge">03</span></div><div class="work-card-body"><div><div class="work-card-scope">Creator campaigns &amp; PR</div><h2 class="work-card-title">Bowwloo</h2><p class="work-card-summary">The right creators, briefs that deliver.</p></div><div class="work-card-foot"><span class="work-card-tags">Creator fit · Content briefs · Instagram &amp; RedNote</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/selected-work/amo-lumie/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Amo Lumie — Integrated marketing" loading="lazy"><span class="work-card-badge">04</span></div><div class="work-card-body"><div><div class="work-card-scope">Integrated marketing</div><h2 class="work-card-title">Amo Lumie</h2><p class="work-card-summary">Online and on-site, around one goal.</p></div><div class="work-card-foot"><span class="work-card-tags">Customer journey · Channel sync · Local touchpoints</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/selected-work/chadstone/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Chadstone — Retail &amp; local activation" loading="lazy"><span class="work-card-badge">05</span></div><div class="work-card-body"><div><div class="work-card-scope">Retail &amp; local activation</div><h2 class="work-card-title">Chadstone</h2><p class="work-card-summary">An activation that works beyond the day.</p></div><div class="work-card-foot"><span class="work-card-tags">Spatial flow · Sales &amp; audience goals · Post-event retention</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a></div>
-    <div class="work-cta">
-      <a class="tlink" href="#/contact/">Talk through a similar brief <span aria-hidden="true">→</span></a>
+    <div class="work-hero-copy">
+      <p class="page-standfirst">Lumière Australia combines commercial insight, brand strategy and local execution to shape growth plans for consumer and lifestyle brands. By understanding each brand’s positioning, audience and market context, we bring together the right expertise to build a distinctive presence and meaningful customer connections across markets.</p>
+      <a class="work-hero-action" href="#/contact/">Discuss a collaboration <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
+
+<section class="work-section portfolio-section">
+  <div class="wrap">
+    <div class="portfolio-gallery"><div class="portfolio-track" aria-label="Collaborations &amp; Practice"><a class="portfolio-card" href="#/selected-work/chantmily/" aria-label="Chantmily"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy" draggable="false"><span>Chantmily</span></a><a class="portfolio-card" href="#/selected-work/busana-studios/" aria-label="Busana Studios"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy" draggable="false"><span>Busana Studios</span></a><a class="portfolio-card" href="#/selected-work/bowwloo/" aria-label="Bowwloo"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy" draggable="false"><span>Bowwloo</span></a><a class="portfolio-card" href="#/selected-work/amo-lumie/" aria-label="Amo Lumie"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy" draggable="false"><span>Amo Lumie</span></a><a class="portfolio-card" href="#/selected-work/chadstone/" aria-label="Chadstone"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy" draggable="false"><span>Chadstone</span></a></div></div>
+  </div>
+</section>
+</div>
 </div><div class="spa-view" data-route="/contact/" data-lang="en" data-page="contact" style="display:none">
 <section class="contact-hero">
   <div class="wrap contact-hero-grid">
     <div>
-      <div class="eyebrow">Contact · Lumière Australia</div>
-      <h1>Tell us what you’re working on.</h1>
-      <p class="contact-hero-lead">If you’re exploring a new market, planning a launch or working through a growth question, tell us about your brand, your current stage and what you want to do next.</p>
+      <div class="eyebrow">Project Enquiries</div>
+      <h1>Tell us about your project.</h1>
+      <p class="contact-hero-lead">Send us a short note about your goals and requirements. We’ll suggest an approach and delivery plan suited to your project.</p>
       <p class="contact-hero-loc">Melbourne, Australia. Enquiries in English or Chinese.</p>
     </div>
     <div class="contact-hero-media">
@@ -4848,12 +6241,12 @@ body.lang-en footer.site-footer .footer-tagline {
       data-msg-error="Please enter your name, a valid work email, your brand or company, and what you’d like help with."
       data-msg-success="Thanks for getting in touch. We’ve received your enquiry."
       data-msg-preview-ready="Enquiry brief validated (not transmitted in preview). Use “Download enquiry brief (.txt)” below to save a copy.">
-      
+
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      
+
       <div class="form-row-two">
         <div class="form-field">
           <label for="f-name-en">Name *</label>
@@ -4890,174 +6283,129 @@ body.lang-en footer.site-footer .footer-tagline {
   </div>
 </section>
 </div><div class="spa-view" data-route="/selected-work/chantmily/" data-lang="en" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
-      <div class="eyebrow">01 · Brand incubation &amp; growth</div>
-      <h1 class="case-title">Chantmily</h1>
-      <p class="case-summary">Positioning, product and channels in one growth plan.</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="eager">
+      <figcaption>Visual study</figcaption>
+    </figure>
+    <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">Brand incubation &amp; growth</div>
+        <h1>Chantmily</h1>
+        <p>From brand positioning to channel growth, shaping the next commercial direction for a consumer brand.</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Chantmily — Brand incubation &amp; growth">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Brand &amp; Market Context</h2><p>The Chantmily project takes the commercial planning needs of a growing consumer brand as its starting point. As the brand considers its next stage, the work centres on how the product is understood, whom it serves and where to build customer relationships first.</p><p>The project explores the relationship between brand value and market demand, with the aim of bringing product planning, pricing communication and channel choices into a shared framework.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Strategy &amp; Scope of Work</h2><p>For brand positioning, the focus is on audiences, usage occasions and the competitive landscape. This helps identify which aspects of the brand’s value can be expressed consistently across product and communications.</p><p>Product and sales planning considers assortment, price bands and reasons to buy. Channel presentation and operating investment help shape the role of each touchpoint in building awareness or supporting purchase.</p><p>The growth plan organises priorities into phases, setting out channel choices, questions to validate and review points for the team’s subsequent work.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Deliverables &amp; Outcomes</h2><p>Expected deliverables include a positioning and product framework, channel-priority recommendations and a phased growth roadmap. The roadmap sets out the next priorities and assumptions to test.</p><p>Final deliverables, implementation progress and any sales or communications results remain subject to confirmation by the project team.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section>
+    <p class="chantmily-draft">Editorial draft · Pending project-team review</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">Project Framework</div>
-    <h2>From commercial context to local delivery.</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>Context</h3><p>An emerging consumer brand shaping its commercial foundation and next stage of growth across Australia and Asia.</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>Challenge</h3><p>Clarifying who the product is for, how the offer should be priced and structured, and which channels deserve focus first.</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>Strategy</h3><p>Align positioning, product and offer design with channel economics before committing wider marketing spend.</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>Execution</h3><p>A single growth roadmap with clear milestones, channel priorities, owners and review points.</p></div></article></div>
-    <p class="case-standard-note">Client metrics, imagery and quotes are published only after item-by-item verification and written sign-off.</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/contact/">Talk through a similar brief <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/selected-work/busana-studios/">
-  <div class="wrap">
-    <div class="eyebrow">Next project</div>
-    <div class="case-next-name f-serif">Busana Studios</div>
-    <span class="case-next-go">View project approach →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">Next project</div>
+  <div class="case-next-name">Busana Studios</div>
+  <span class="case-next-go">View project →</span></div>
 </a>
 </div><div class="spa-view" data-route="/selected-work/busana-studios/" data-lang="en" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
-      <div class="eyebrow">02 · Australia market entry</div>
-      <h1 class="case-title">Busana Studios</h1>
-      <p class="case-summary">Research to a focused pilot, before you commit.</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="eager">
+      <figcaption>Visual study</figcaption>
+    </figure>
+    <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">Australia market entry</div>
+        <h1>Busana Studios</h1>
+        <p>Research to a focused pilot, before you commit.</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Busana Studios — Australia market entry">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Brand &amp; Market Context</h2><p>A lifestyle label evaluating whether and how to enter the Australian market.</p><p>Testing local category demand, competitor positioning and channel fit without over-committing inventory upfront.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Strategy &amp; Scope of Work</h2><p>Assess demand, compare shelf price and positioning, and shortlist the channels worth testing first.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Deliverables &amp; Outcomes</h2><p>A market entry recommendation paired with a practical first pilot designed to test key commercial assumptions.</p><p>Final deliverables and results are subject to project-team confirmation.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section>
+    <p class="chantmily-draft">Editorial draft · Pending project-team review</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">Project Framework</div>
-    <h2>From commercial context to local delivery.</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>Context</h3><p>A lifestyle label evaluating whether and how to enter the Australian market.</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>Challenge</h3><p>Testing local category demand, competitor positioning and channel fit without over-committing inventory upfront.</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>Strategy</h3><p>Assess demand, compare shelf price and positioning, and shortlist the channels worth testing first.</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>Execution</h3><p>A market entry recommendation paired with a practical first pilot designed to test key commercial assumptions.</p></div></article></div>
-    <p class="case-standard-note">Client metrics, imagery and quotes are published only after item-by-item verification and written sign-off.</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/contact/">Talk through a similar brief <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/selected-work/bowwloo/">
-  <div class="wrap">
-    <div class="eyebrow">Next project</div>
-    <div class="case-next-name f-serif">Bowwloo</div>
-    <span class="case-next-go">View project approach →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">Next project</div>
+  <div class="case-next-name">Bowwloo</div>
+  <span class="case-next-go">View project →</span></div>
 </a>
 </div><div class="spa-view" data-route="/selected-work/bowwloo/" data-lang="en" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
-      <div class="eyebrow">03 · Creator campaigns &amp; PR</div>
-      <h1 class="case-title">Bowwloo</h1>
-      <p class="case-summary">The right creators, briefs that deliver.</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="eager">
+      <figcaption>Visual study</figcaption>
+    </figure>
+    <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">Creator campaigns &amp; PR</div>
+        <h1>Bowwloo</h1>
+        <p>The right creators, briefs that deliver.</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Bowwloo — Creator campaigns &amp; PR">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Brand &amp; Market Context</h2><p>A growing lifestyle brand building credible creator collaborations across Instagram and Xiaohongshu.</p><p>Moving beyond vanity reach to find creators who genuinely fit the audience and can deliver usable content.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Strategy &amp; Scope of Work</h2><p>Settle the target audience and core message first, then match creators to the brief rather than follower count alone.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Deliverables &amp; Outcomes</h2><p>Structured content briefs, creator shortlisting, collaboration scheduling and agreed deliverables and measures.</p><p>Final deliverables and results are subject to project-team confirmation.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section>
+    <p class="chantmily-draft">Editorial draft · Pending project-team review</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">Project Framework</div>
-    <h2>From commercial context to local delivery.</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>Context</h3><p>A growing lifestyle brand building credible creator collaborations across Instagram and Xiaohongshu.</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>Challenge</h3><p>Moving beyond vanity reach to find creators who genuinely fit the audience and can deliver usable content.</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>Strategy</h3><p>Settle the target audience and core message first, then match creators to the brief rather than follower count alone.</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>Execution</h3><p>Structured content briefs, creator shortlisting, collaboration scheduling and agreed deliverables and measures.</p></div></article></div>
-    <p class="case-standard-note">Client metrics, imagery and quotes are published only after item-by-item verification and written sign-off.</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/contact/">Talk through a similar brief <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/selected-work/amo-lumie/">
-  <div class="wrap">
-    <div class="eyebrow">Next project</div>
-    <div class="case-next-name f-serif">Amo Lumie</div>
-    <span class="case-next-go">View project approach →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">Next project</div>
+  <div class="case-next-name">Amo Lumie</div>
+  <span class="case-next-go">View project →</span></div>
 </a>
 </div><div class="spa-view" data-route="/selected-work/amo-lumie/" data-lang="en" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
-      <div class="eyebrow">04 · Integrated marketing</div>
-      <h1 class="case-title">Amo Lumie</h1>
-      <p class="case-summary">Online and on-site, around one goal.</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="eager">
+      <figcaption>Visual study</figcaption>
+    </figure>
+    <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">Integrated marketing</div>
+        <h1>Amo Lumie</h1>
+        <p>Online and on-site, around one goal.</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Amo Lumie — Integrated marketing">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Brand &amp; Market Context</h2><p>A consumer brand ready to reach customers across both online channels and local in-person touchpoints.</p><p>Keeping digital campaigns, content and local activations pulling in the same direction instead of running in silos.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Strategy &amp; Scope of Work</h2><p>Map the customer journey around a single shared goal before booking channels or production.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Deliverables &amp; Outcomes</h2><p>Integrated touchpoint planning, channel sequencing, delivery coordination and post-campaign follow-up.</p><p>Final deliverables and results are subject to project-team confirmation.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section>
+    <p class="chantmily-draft">Editorial draft · Pending project-team review</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">Project Framework</div>
-    <h2>From commercial context to local delivery.</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>Context</h3><p>A consumer brand ready to reach customers across both online channels and local in-person touchpoints.</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>Challenge</h3><p>Keeping digital campaigns, content and local activations pulling in the same direction instead of running in silos.</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>Strategy</h3><p>Map the customer journey around a single shared goal before booking channels or production.</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>Execution</h3><p>Integrated touchpoint planning, channel sequencing, delivery coordination and post-campaign follow-up.</p></div></article></div>
-    <p class="case-standard-note">Client metrics, imagery and quotes are published only after item-by-item verification and written sign-off.</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/contact/">Talk through a similar brief <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/selected-work/chadstone/">
-  <div class="wrap">
-    <div class="eyebrow">Next project</div>
-    <div class="case-next-name f-serif">Chadstone</div>
-    <span class="case-next-go">View project approach →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">Next project</div>
+  <div class="case-next-name">Chadstone</div>
+  <span class="case-next-go">View project →</span></div>
 </a>
 </div><div class="spa-view" data-route="/selected-work/chadstone/" data-lang="en" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
-      <div class="eyebrow">05 · Retail &amp; local activation</div>
-      <h1 class="case-title">Chadstone</h1>
-      <p class="case-summary">An activation that works beyond the day.</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="eager">
+      <figcaption>Visual study</figcaption>
+    </figure>
+    <a class="case-back" href="#/selected-work/"><span aria-hidden="true">←</span> Back to Selected Work</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">Retail &amp; local activation</div>
+        <h1>Chadstone</h1>
+        <p>An activation that works beyond the day.</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Chadstone — Retail &amp; local activation">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Brand &amp; Market Context</h2><p>A local retail activation situated within Melbourne&#x27;s premier shopping destination.</p><p>Turning foot traffic into meaningful brand trial, sales conversations and post-visit retention.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Strategy &amp; Scope of Work</h2><p>Design the spatial experience around visitor flow, set explicit sales and audience goals, and build follow-up in early.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>Deliverables &amp; Outcomes</h2><p>On-site journey planning, target setting, local partner alignment and post-activation customer follow-up.</p><p>Final deliverables and results are subject to project-team confirmation.</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>Visual study</figcaption></figure></section>
+    <p class="chantmily-draft">Editorial draft · Pending project-team review</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">Project Framework</div>
-    <h2>From commercial context to local delivery.</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>Context</h3><p>A local retail activation situated within Melbourne&#x27;s premier shopping destination.</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>Challenge</h3><p>Turning foot traffic into meaningful brand trial, sales conversations and post-visit retention.</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>Strategy</h3><p>Design the spatial experience around visitor flow, set explicit sales and audience goals, and build follow-up in early.</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>Execution</h3><p>On-site journey planning, target setting, local partner alignment and post-activation customer follow-up.</p></div></article></div>
-    <p class="case-standard-note">Client metrics, imagery and quotes are published only after item-by-item verification and written sign-off.</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/contact/">Talk through a similar brief <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/selected-work/chantmily/">
-  <div class="wrap">
-    <div class="eyebrow">Next project</div>
-    <div class="case-next-name f-serif">Chantmily</div>
-    <span class="case-next-go">View project approach →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">Next project</div>
+  <div class="case-next-name">Chantmily</div>
+  <span class="case-next-go">View project →</span></div>
 </a>
 </div><div class="spa-view" data-route="/zh/" data-lang="zh" data-page="home" style="display:none">
 <section class="hero" aria-label="Lumière Australia">
@@ -5065,7 +6413,8 @@ body.lang-en footer.site-footer .footer-tagline {
   <div class="hero-center">
     <span class="brand-logo is-white hero-logo"><img class="logo-black" src="__ASSET__:logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="__ASSET__:logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
     <div class="hero-message">
-      <h1 class="hero-title">从品牌发展到市场增长，让策略真正落地。</h1>
+      <h1 class="hero-title">让品牌策略转化为市场增长。</h1>
+      <p class="hero-positioning-detail">墨尔本 · 品牌与市场顾问</p>
     </div>
   </div>
   <div class="hero-foot">
@@ -5081,6 +6430,7 @@ body.lang-en footer.site-footer .footer-tagline {
 
 
 <section class="home-directory" aria-label="导航" aria-hidden="true" inert>
+  <div class="directory-backdrop" aria-hidden="true"><div class="directory-slide is-active"><video muted loop playsinline autoplay preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="__ASSET__:images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="directory-slide"><video muted loop playsinline preload="auto" poster="__ASSET__:images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="__ASSET__:images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="暖色柔光与薄纱后的白色花朵氛围意象" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="轻柔光影中流动的浅色丝绸褶皱" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="半透明薄纱后的柔和光影轮廓" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="温暖散焦光斑与柔和质感氛围" loading="eager"></div><div class="directory-slide"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="极简留白空间中行进的动态模糊人物意象" loading="eager"></div></div>
   <div class="directory-inner">
     <div class="directory-language" role="group" aria-label="语言切换">
       <a data-directory-lang href="#/" lang="en" class="">EN</a>
@@ -5088,7 +6438,7 @@ body.lang-en footer.site-footer .footer-tagline {
       <a data-directory-lang href="#/zh/" lang="zh-Hans" class="is-active" aria-current="true">中文</a>
     </div>
     <nav class="directory-links" aria-label="导航">
-      <a class="directory-link" href="#/zh/about/">关于我们</a><a class="directory-link" href="#/zh/services/">服务</a><a class="directory-link" href="#/zh/selected-work/">精选项目</a><a class="directory-link" href="#/zh/contact/">联系我们</a>
+      <a class="directory-link" href="#/zh/about/">关于我们</a><a class="directory-link" href="#/zh/services/">服务</a><a class="directory-link" href="#/zh/selected-work/">合作案例</a><a class="directory-link" href="#/zh/contact/">联系我们</a>
     </nav>
     <p class="directory-services">品牌发展 · 市场进入 · 整合营销</p>
   </div>
@@ -5098,52 +6448,57 @@ body.lang-en footer.site-footer .footer-tagline {
     <div class="profile-overview">
       <div class="profile-overview-copy">
         <h1 class="profile-title">关于我们</h1>
-        <div class="profile-intro"><p>Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，将品牌发展、市场策略与整合营销纳入同一套增长计划。团队以中英文连接品牌团队与本地伙伴，从前期规划到实际执行，持续对齐目标与重点。</p></div>
+        <blockquote class="profile-quote"><p>我们希望以小而精的团队，秉持鲜明的审美判断，为品牌提供贯穿策略、发展与本地执行的管理支持。</p></blockquote>
+        <div class="profile-intro"><p>Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，将品牌发展、市场策略与整合营销纳入同一套增长计划。团队以中英文连接品牌团队与本地伙伴，在规划与执行阶段持续对齐目标和重点。</p></div>
       </div>
       <figure class="profile-image">
         <img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="eager">
       </figure>
     </div>
-    <section class="profile-sections" aria-label="我们如何开展项目">
-      <div class="profile-chapter-label">工作方法</div>
-      <h2 class="profile-sections-title">我们如何开展项目</h2>
-      <div class="profile-cards"><article class="profile-card" id="profile-zh-01"><img src="__ASSET__:images/about-question-01.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-zh-01"><span class="profile-card-number">01</span><span class="profile-card-title">团队定位与协作范围</span></button><div class="profile-card-copy" id="profile-copy-zh-01"><p>团队立足墨尔本，以中英文与澳洲及亚洲的品牌团队和本地伙伴协作。从市场判断到品牌规划与执行，帮助各方对齐目标、同步信息，让计划落地。</p></div></article><article class="profile-card" id="profile-zh-02"><img src="__ASSET__:images/about-question-02.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-zh-02"><span class="profile-card-number">02</span><span class="profile-card-title">商业判断方法</span></button><div class="profile-card-copy" id="profile-copy-zh-02"><p>我们先弄清产品面向谁、顾客会在哪里购买，以及触达他们需要多少投入。再结合市场、竞品与顾客反馈，判断机会是否成立、优先解决什么，避免方向未明时就急着投放。</p></div></article><article class="profile-card" id="profile-zh-03"><img src="__ASSET__:images/about-question-03.jpg" alt="" loading="lazy"><button type="button" class="profile-card-trigger" aria-expanded="false" aria-controls="profile-copy-zh-03"><span class="profile-card-number">03</span><span class="profile-card-title">项目合作流程</span></button><div class="profile-card-copy" id="profile-copy-zh-03"><p>合作从明确目标和范围开始。我们一起确认关键假设，制定分阶段计划与责任分工；推进过程中根据市场反馈调整，并在每个阶段复盘结果、确定下一步。</p></div></article></div>
+    <section class="profile-sections" aria-label="我们如何推进合作">
+      <div class="profile-chapter-label">协作理念</div>
+      <h2 class="profile-sections-title">我们如何推进合作</h2>
+      <div class="profile-cards"><article class="profile-card" tabindex="0" id="profile-zh-01"><div class="profile-card-media"><img draggable="false" src="__ASSET__:images/about-question-01.jpg" alt="" loading="lazy"></div><h3 class="profile-card-trigger"><span class="profile-card-number">01</span><span class="profile-card-title">团队定位与协作范围</span></h3><div class="profile-card-copy" id="profile-copy-zh-01"><p>团队立足墨尔本，以中英文与澳洲及亚洲的品牌团队和本地伙伴协作。我们结合市场判断、品牌规划与本地执行，帮助各方对齐目标、同步信息。</p></div></article><article class="profile-card" tabindex="0" id="profile-zh-02"><div class="profile-card-media"><img draggable="false" src="__ASSET__:images/about-question-02.jpg" alt="" loading="lazy"></div><h3 class="profile-card-trigger"><span class="profile-card-number">02</span><span class="profile-card-title">商业判断方法</span></h3><div class="profile-card-copy" id="profile-copy-zh-02"><p>我们先弄清产品面向谁、顾客会在哪里购买，以及触达他们需要多少投入。再结合市场、竞品与顾客反馈，判断机会是否成立、优先解决什么，避免方向未明时就急着投放。</p></div></article><article class="profile-card" tabindex="0" id="profile-zh-03"><div class="profile-card-media"><img draggable="false" src="__ASSET__:images/about-question-03.jpg" alt="" loading="lazy"></div><h3 class="profile-card-trigger"><span class="profile-card-number">03</span><span class="profile-card-title">项目合作流程</span></h3><div class="profile-card-copy" id="profile-copy-zh-03"><p>合作初期，双方共同明确目标与范围。我们一起确认关键假设，制定分阶段计划与责任分工；推进过程中根据市场反馈调整，并在每个阶段复盘结果、确定下一步。</p></div></article></div>
     </section>
     <div class="cta-row profile-cta">
-      <a class="tlink" href="#/zh/services/">了解服务 <span aria-hidden="true">→</span></a>
+      <a class="tlink" href="#/zh/services/">探索服务 <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </article>
 </div><div class="spa-view" data-route="/zh/services/" data-lang="zh" data-page="services" style="display:none">
-<div class="services-section services-index"><div class="wrap">
-  <h1 class="services-sr-only">四项服务，可以单项合作，也可以组合。</h1>
-  <div class="services-list"><section class="service-item" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-market-entry"><span class="service-name">澳洲市场进入评估</span><span class="num">01</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-market-entry" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">面向正在评估澳洲市场的团队。我们梳理需求、竞品、定价与渠道，判断进入机会，并设计小范围试点来验证关键假设。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-market-entry-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-market-entry-label"><button type="button" role="tab" id="scope-zh-market-entry-tab-0" class="is-active" aria-controls="scope-zh-market-entry-panel-0" aria-selected="true" tabindex="0">品类与需求</button><button type="button" role="tab" id="scope-zh-market-entry-tab-1" class="" aria-controls="scope-zh-market-entry-panel-1" aria-selected="false" tabindex="-1">竞品与定价</button><button type="button" role="tab" id="scope-zh-market-entry-tab-2" class="" aria-controls="scope-zh-market-entry-panel-2" aria-selected="false" tabindex="-1">渠道选择</button><button type="button" role="tab" id="scope-zh-market-entry-tab-3" class="" aria-controls="scope-zh-market-entry-panel-3" aria-selected="false" tabindex="-1">首轮试点</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-0" aria-labelledby="scope-zh-market-entry-tab-0" tabindex="0"><p>梳理品类需求、目标客群及支持市场机会判断的初步信号。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-1" aria-labelledby="scope-zh-market-entry-tab-1" tabindex="0" hidden><p>比较相关品牌的定位、价格带和销售渠道。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-2" aria-labelledby="scope-zh-market-entry-tab-2" tabindex="0" hidden><p>结合品牌资源与目标，筛选零售、分销及线上渠道。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-market-entry-panel-3" aria-labelledby="scope-zh-market-entry-tab-3" tabindex="0" hidden><p>明确试点范围、需要验证的假设及下一步决策所需的反馈。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>市场评估、渠道候选清单及首轮试点建议。</p></div></div></div></div></div></section><section class="service-item" id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-brand-incubation"><span class="service-name">品牌孵化与增长</span><span class="num">02</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-brand-incubation" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">为初创及成长型品牌梳理定位、产品与销售渠道，把上市计划或下一阶段增长目标落实为分阶段路线图。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-brand-incubation-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-brand-incubation-label"><button type="button" role="tab" id="scope-zh-brand-incubation-tab-0" class="is-active" aria-controls="scope-zh-brand-incubation-panel-0" aria-selected="true" tabindex="0">品牌定位</button><button type="button" role="tab" id="scope-zh-brand-incubation-tab-1" class="" aria-controls="scope-zh-brand-incubation-panel-1" aria-selected="false" tabindex="-1">产品与销售方案</button><button type="button" role="tab" id="scope-zh-brand-incubation-tab-2" class="" aria-controls="scope-zh-brand-incubation-panel-2" aria-selected="false" tabindex="-1">渠道路线</button><button type="button" role="tab" id="scope-zh-brand-incubation-tab-3" class="" aria-controls="scope-zh-brand-incubation-panel-3" aria-selected="false" tabindex="-1">阶段目标</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-0" aria-labelledby="scope-zh-brand-incubation-tab-0" tabindex="0"><p>明确目标客群、品牌主张与竞争环境。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-1" aria-labelledby="scope-zh-brand-incubation-tab-1" tabindex="0" hidden><p>梳理产品组合、定价考虑及顾客选择品牌的理由。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-2" aria-labelledby="scope-zh-brand-incubation-tab-2" tabindex="0" hidden><p>确定优先渠道，规划上市或增长的推进顺序。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-brand-incubation-panel-3" aria-labelledby="scope-zh-brand-incubation-tab-3" tabindex="0" hidden><p>为路线图明确优先事项、责任分工与复盘节点。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>品牌定位与产品方案框架，以及分阶段增长路线图。</p></div></div></div></div></div></section><section class="service-item" id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-integrated-marketing"><span class="service-name">整合营销与本地执行</span><span class="num">03</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-integrated-marketing" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">围绕共同目标统筹快闪、展会、零售活动与线上推广。从现场顾客体验到活动后的线索跟进，提前规划执行与复盘。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-integrated-marketing-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-integrated-marketing-label"><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-0" class="is-active" aria-controls="scope-zh-integrated-marketing-panel-0" aria-selected="true" tabindex="0">营销方向</button><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-1" class="" aria-controls="scope-zh-integrated-marketing-panel-1" aria-selected="false" tabindex="-1">快闪与零售</button><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-2" class="" aria-controls="scope-zh-integrated-marketing-panel-2" aria-selected="false" tabindex="-1">线上协同</button><button type="button" role="tab" id="scope-zh-integrated-marketing-tab-3" class="" aria-controls="scope-zh-integrated-marketing-panel-3" aria-selected="false" tabindex="-1">跟进与复盘</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-0" aria-labelledby="scope-zh-integrated-marketing-tab-0" tabindex="0"><p>明确商业目标、目标受众及各触点传递的核心信息。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-1" aria-labelledby="scope-zh-integrated-marketing-tab-1" tabindex="0" hidden><p>规划快闪、展会或零售活动中的顾客体验。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-2" aria-labelledby="scope-zh-integrated-marketing-tab-2" tabindex="0" hidden><p>让线上推广与现场体验、活动排期相互配合。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-integrated-marketing-panel-3" aria-labelledby="scope-zh-integrated-marketing-tab-3" tabindex="0" hidden><p>约定衡量方式，安排咨询线索和活动反馈的后续跟进。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>涵盖渠道、执行时间与复盘指标的整合营销计划。</p></div></div></div></div></div></section><section class="service-item" id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-creator-campaigns"><span class="service-name">达人合作与品牌传播</span><span class="num">04</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-creator-campaigns" inert><div class="service-panel-inner"><div class="service-expanded"><figure class="service-visual"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure><div class="service-copy"><p class="service-full-lead">根据目标受众与传播目标筛选 Instagram、小红书达人，提前明确内容要求、交付排期与效果评估方式。</p><div class="scope-interactive"><h3 class="scope-label" id="scope-zh-creator-campaigns-label">服务范围</h3><div class="scope-tabs" role="tablist" aria-labelledby="scope-zh-creator-campaigns-label"><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-0" class="is-active" aria-controls="scope-zh-creator-campaigns-panel-0" aria-selected="true" tabindex="0">受众与信息</button><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-1" class="" aria-controls="scope-zh-creator-campaigns-panel-1" aria-selected="false" tabindex="-1">达人筛选</button><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-2" class="" aria-controls="scope-zh-creator-campaigns-panel-2" aria-selected="false" tabindex="-1">内容与交付</button><button type="button" role="tab" id="scope-zh-creator-campaigns-tab-3" class="" aria-controls="scope-zh-creator-campaigns-panel-3" aria-selected="false" tabindex="-1">效果评估</button></div><div class="scope-panels"><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-0" aria-labelledby="scope-zh-creator-campaigns-tab-0" tabindex="0"><p>明确需要触达的人群，以及内容应传递的核心信息。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-1" aria-labelledby="scope-zh-creator-campaigns-tab-1" tabindex="0" hidden><p>评估受众匹配度、内容风格及相关平台经验。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-2" aria-labelledby="scope-zh-creator-campaigns-tab-2" tabindex="0" hidden><p>与选定达人确认内容要求、排期与审核节点。</p></div><div class="scope-tab-panel" role="tabpanel" id="scope-zh-creator-campaigns-panel-3" aria-labelledby="scope-zh-creator-campaigns-tab-3" tabindex="0" hidden><p>上线前约定交付标准与评估方式，结束后复盘可用数据。</p></div></div></div><div class="detail-output"><h3>预期交付</h3><p>达人候选清单、内容 Brief、交付排期与评估框架。</p></div></div></div></div></div></section></div>
-  <div class="services-cta"><a class="tlink" href="#/zh/contact/">聊聊适合你的合作范围 <span aria-hidden="true">→</span></a></div>
+<div class="services-editorial"><div class="wrap">
+  <header class="services-editorial-intro"><h1>我们的服务</h1><p>围绕品牌在澳洲市场的实际需求，我们结合商业判断与本地执行经验，提供可独立开展或灵活组合的服务。</p></header>
+  <div class="services-editorial-layout">
+    <div class="services-list"><section class="service-item is-open" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="true" aria-controls="service-panel-zh-market-entry"><span class="num">01</span><span class="service-name">澳洲市场进入评估</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-market-entry" ><div class="service-panel-inner"><p class="service-summary">面向正在评估澳洲市场的团队。我们梳理需求、竞品、定价与渠道，判断进入机会，并设计小范围试点来验证关键假设。</p><div class="service-scope"><h3>服务范围</h3><ul><li>需求与品类梳理</li><li>竞品与定价对照</li><li>渠道选择</li><li>首轮验证方案</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>市场评估、渠道候选清单及首轮试点建议。</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-brand-incubation"><span class="num">02</span><span class="service-name">品牌孵化与增长</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-brand-incubation" inert><div class="service-panel-inner"><p class="service-summary">为初创及成长型品牌梳理定位、产品与销售渠道，把上市计划或下一阶段增长目标落实为分阶段路线图。</p><div class="service-scope"><h3>服务范围</h3><ul><li>品牌定位</li><li>产品与销售方案</li><li>渠道与上市节奏</li><li>增长路线图</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>品牌定位与产品方案框架，以及分阶段增长路线图。</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-integrated-marketing"><span class="num">03</span><span class="service-name">整合营销与本地执行</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-integrated-marketing" inert><div class="service-panel-inner"><p class="service-summary">围绕共同目标统筹快闪、展会、零售活动与线上推广，提前规划现场体验、线索跟进与活动复盘。</p><div class="service-scope"><h3>服务范围</h3><ul><li>快闪与展会</li><li>零售活动</li><li>线上推广安排</li><li>活动跟进与衡量</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>涵盖渠道、执行时间与复盘指标的整合营销计划。</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-creator-campaigns"><span class="num">04</span><span class="service-name">达人合作与品牌传播</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-creator-campaigns" inert><div class="service-panel-inner"><p class="service-summary">根据目标受众与传播目标筛选 Instagram、小红书达人，提前明确内容要求、交付排期与效果评估方式。</p><div class="service-scope"><h3>服务范围</h3><ul><li>达人筛选匹配</li><li>内容 brief</li><li>Instagram &amp; 小红书</li><li>交付与评估标准</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>达人候选清单、内容 Brief、交付排期与评估框架。</p></div><figure class="service-mobile-visual"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div></div></section></div>
+    <div class="editorial-service-visuals"><figure class="editorial-service-image is-active" data-service-visual="market-entry" aria-hidden="true"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="eager"></figure><figure class="editorial-service-image " data-service-visual="brand-incubation" aria-hidden="true"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure><figure class="editorial-service-image " data-service-visual="integrated-marketing" aria-hidden="true"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure><figure class="editorial-service-image " data-service-visual="creator-campaigns" aria-hidden="true"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div>
+  </div>
+  <div class="services-editorial-end"><a class="tlink" href="#/zh/contact/">咨询合作范围 <span aria-hidden="true">→</span></a></div>
 </div></div>
 </div><div class="spa-view" data-route="/zh/selected-work/" data-lang="zh" data-page="work" style="display:none">
-<section class="page-hero">
-  <div class="wrap">
-    <div class="eyebrow">精选项目</div>
-    <h1>精选项目</h1>
-    <p class="page-standfirst">浏览 Lumière Australia 的品牌合作与项目方向，了解我们参与的工作。</p>
-  </div>
-</section>
-
-<section class="work-section">
-  <div class="wrap">
-    <div class="eyebrow">合作品牌</div><div class="work-grid"><a class="work-card" href="#/zh/selected-work/chantmily/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Chantmily — 品牌孵化与增长" loading="lazy"><span class="work-card-badge">01</span></div><div class="work-card-body"><div><div class="work-card-scope">品牌孵化与增长</div><h2 class="work-card-title">Chantmily</h2><p class="work-card-summary">定位、产品、渠道，写进同一份计划。</p></div><div class="work-card-foot"><span class="work-card-tags">品牌定位 · 产品与销售方案 · 渠道增长路线</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/zh/selected-work/busana-studios/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Busana Studios — 澳洲市场进入评估" loading="lazy"><span class="work-card-badge">02</span></div><div class="work-card-body"><div><div class="work-card-scope">澳洲市场进入评估</div><h2 class="work-card-title">Busana Studios</h2><p class="work-card-summary">调研和试点结果，决定要不要投入。</p></div><div class="work-card-foot"><span class="work-card-tags">品类需求梳理 · 竞品定价对照 · 首轮试点方案</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/zh/selected-work/bowwloo/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Bowwloo — 达人合作与品牌传播" loading="lazy"><span class="work-card-badge">03</span></div><div class="work-card-body"><div><div class="work-card-scope">达人合作与品牌传播</div><h2 class="work-card-title">Bowwloo</h2><p class="work-card-summary">找对创作者，brief 清晰可交付。</p></div><div class="work-card-foot"><span class="work-card-tags">受众达人匹配 · 内容 Brief · Instagram &amp; 小红书</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/zh/selected-work/amo-lumie/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Amo Lumie — 整合营销与本地执行" loading="lazy"><span class="work-card-badge">04</span></div><div class="work-card-body"><div><div class="work-card-scope">整合营销与本地执行</div><h2 class="work-card-title">Amo Lumie</h2><p class="work-card-summary">快闪、零售、社媒和广告，同一套计划。</p></div><div class="work-card-foot"><span class="work-card-tags">顾客转化路径 · 线上线下安排 · 活动跟进衡量</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a><a class="work-card" href="#/zh/selected-work/chadstone/"><div class="work-card-media"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Chadstone — 零售活动与本地快闪" loading="lazy"><span class="work-card-badge">05</span></div><div class="work-card-body"><div><div class="work-card-scope">零售活动与本地快闪</div><h2 class="work-card-title">Chadstone</h2><p class="work-card-summary">活动不只看当天。</p></div><div class="work-card-foot"><span class="work-card-tags">现场动线体验 · 销售与顾客目标 · 活动后留存跟进</span><span class="work-card-arrow" aria-hidden="true">→</span></div></div></a></div>
-    <div class="work-cta">
-      <a class="tlink" href="#/zh/contact/">聊聊类似的项目 <span aria-hidden="true">→</span></a>
+<div class="work-overview">
+<section class="page-hero work-hero">
+  <div class="wrap work-hero-grid">
+    <h1>合作案例</h1>
+    <div class="work-hero-copy">
+      <p class="page-standfirst">Lumière Australia 结合商业洞察、品牌策略与本地执行能力，为消费与生活方式品牌制定贴合自身需求的增长方案。我们深入理解品牌定位、目标客群与市场环境，整合合适的专业资源，让品牌在不同市场建立清晰的价值表达与持续的商业连接。</p>
+      <a class="work-hero-action" href="#/zh/contact/">合作咨询 <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
+
+<section class="work-section portfolio-section">
+  <div class="wrap">
+    <div class="portfolio-gallery"><div class="portfolio-track" aria-label="合作品牌"><a class="portfolio-card" href="#/zh/selected-work/chantmily/" aria-label="Chantmily"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy" draggable="false"><span>Chantmily</span></a><a class="portfolio-card" href="#/zh/selected-work/busana-studios/" aria-label="Busana Studios"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy" draggable="false"><span>Busana Studios</span></a><a class="portfolio-card" href="#/zh/selected-work/bowwloo/" aria-label="Bowwloo"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy" draggable="false"><span>Bowwloo</span></a><a class="portfolio-card" href="#/zh/selected-work/amo-lumie/" aria-label="Amo Lumie"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy" draggable="false"><span>Amo Lumie</span></a><a class="portfolio-card" href="#/zh/selected-work/chadstone/" aria-label="Chadstone"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy" draggable="false"><span>Chadstone</span></a></div></div>
+  </div>
+</section>
+</div>
 </div><div class="spa-view" data-route="/zh/contact/" data-lang="zh" data-page="contact" style="display:none">
 <section class="contact-hero">
   <div class="wrap contact-hero-grid">
     <div>
-      <div class="eyebrow">联系我们 · Lumière Australia</div>
-      <h1>聊聊你想推进的项目。</h1>
-      <p class="contact-hero-lead">在看新市场、准备上市，或卡在增长问题上，都可以聊聊。</p>
+      <div class="eyebrow">项目咨询</div>
+      <h1>介绍一下你的项目。</h1>
+      <p class="contact-hero-lead">给我们留一段简短的项目介绍，告诉我们你的目标与需求。我们会据此建议合适的合作方式与执行计划。</p>
       <p class="contact-hero-loc">澳大利亚墨尔本，欢迎中英文咨询。</p>
     </div>
     <div class="contact-hero-media">
@@ -5160,12 +6515,12 @@ body.lang-en footer.site-footer .footer-tagline {
       data-msg-error="请完整填写姓名、有效的工作邮箱、品牌或公司，以及希望我们协助的事项。"
       data-msg-success="谢谢你的联系，我们已收到你的项目咨询。"
       data-msg-preview-ready="咨询信息已核对通过（预览环境未发送至服务器）。可点击下方“下载项目咨询简报 (.txt)”保存留档。">
-      
+
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      
+
       <div class="form-row-two">
         <div class="form-field">
           <label for="f-name-zh">姓名 *</label>
@@ -5202,174 +6557,129 @@ body.lang-en footer.site-footer .footer-tagline {
   </div>
 </section>
 </div><div class="spa-view" data-route="/zh/selected-work/chantmily/" data-lang="zh" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回精选项目</a>
-      <div class="eyebrow">01 · 品牌孵化与增长</div>
-      <h1 class="case-title">Chantmily</h1>
-      <p class="case-summary">定位、产品、渠道，写进同一份计划。</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="eager">
+      <figcaption>氛围示意</figcaption>
+    </figure>
+    <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回合作案例</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">品牌孵化与增长</div>
+        <h1>Chantmily</h1>
+        <p>围绕品牌定位、产品规划与渠道增长，明确下一阶段的商业方向。</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="Chantmily — 品牌孵化与增长">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>品牌与市场背景</h2><p>Chantmily 的项目以成长型消费品牌的商业规划为出发点。随着品牌进入新的增长阶段，产品如何被理解、面向哪些顾客，以及优先在哪些渠道建立连接，成为需要共同梳理的方向。</p><p>项目围绕品牌价值与市场需求之间的关系展开，希望形成一套能够同时支持产品规划、价格沟通与渠道选择的思路。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>策略与执行范围</h2><p>品牌定位方面，我们围绕目标客群、使用场景与竞争环境梳理品牌的核心价值，明确哪些特点值得在产品和传播中持续表达。</p><p>产品与销售方案方面，工作重点包括产品组合、价格带与购买理由。结合不同渠道的展示方式和运营投入，梳理各个触点在认知建立与销售转化中的角色。</p><p>在增长规划中，我们将优先事项拆分为阶段目标，整理渠道选择、验证问题与复盘节点，为后续执行提供共同的工作框架。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目交付与成效</h2><p>项目的预期交付包括品牌定位与产品方案框架、渠道优先级建议，以及分阶段增长路线图。路线图用于明确下一步的工作重点和需要验证的假设。</p><p>具体交付范围、落地进展及销售或传播数据仍待项目团队确认。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
+    <p class="chantmily-draft">项目介绍草稿 · 待项目团队核实</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">推进结构</div>
-    <h2>从想法到做成。</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>项目背景</h3><p>在澳洲和亚洲做消费品牌，想把下一步想清楚的团队。</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>核心挑战</h3><p>卖给谁，卖多少钱，哪个渠道先做。</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>策略思路</h3><p>定位、产品、获客成本算明白了，推广的钱才花得值。</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>执行推进</h3><p>给你一张清楚的路线图：先做什么、谁负责、怎么验证。</p></div></article></div>
-    <p class="case-standard-note">案例数据与图片经授权后发布。</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/zh/contact/">聊聊类似的项目 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/zh/selected-work/busana-studios/">
-  <div class="wrap">
-    <div class="eyebrow">下一个项目</div>
-    <div class="case-next-name f-serif">Busana Studios</div>
-    <span class="case-next-go">查看项目方法 →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">下一个项目</div>
+  <div class="case-next-name">Busana Studios</div>
+  <span class="case-next-go">查看项目详情 →</span></div>
 </a>
 </div><div class="spa-view" data-route="/zh/selected-work/busana-studios/" data-lang="zh" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回精选项目</a>
-      <div class="eyebrow">02 · 澳洲市场进入评估</div>
-      <h1 class="case-title">Busana Studios</h1>
-      <p class="case-summary">调研和试点结果，决定要不要投入。</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="eager">
+      <figcaption>氛围示意</figcaption>
+    </figure>
+    <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回合作案例</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">澳洲市场进入评估</div>
+        <h1>Busana Studios</h1>
+        <p>以市场调研和小规模试点评估澳洲市场机会。</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="Busana Studios — 澳洲市场进入评估">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>品牌与市场背景</h2><p>品牌正在评估进入澳洲市场的可行性。</p><p>在投入库存与推广预算前，厘清本地需求、竞争格局及渠道适配度。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>策略与执行范围</h2><p>比较品类需求、竞品定位与价格带，筛选优先验证的渠道。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目交付与成效</h2><p>形成市场进入建议，并通过小规模试点收集反馈，支持后续决策。</p><p>实际交付与项目成效待项目团队确认。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
+    <p class="chantmily-draft">项目介绍草稿 · 待项目团队核实</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">推进结构</div>
-    <h2>从想法到做成。</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>项目背景</h3><p>在考虑要不要进澳洲的品牌。</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>核心挑战</h3><p>这里有没有人买，对手是谁，从哪进，看清了再压货投放。</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>策略思路</h3><p>看需求、比竞品和价位，挑最值得先试的渠道。</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>执行推进</h3><p>给出判断，小范围试一次，看真实反馈再决定。</p></div></article></div>
-    <p class="case-standard-note">案例数据与图片经授权后发布。</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/zh/contact/">聊聊类似的项目 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/zh/selected-work/bowwloo/">
-  <div class="wrap">
-    <div class="eyebrow">下一个项目</div>
-    <div class="case-next-name f-serif">Bowwloo</div>
-    <span class="case-next-go">查看项目方法 →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">下一个项目</div>
+  <div class="case-next-name">Bowwloo</div>
+  <span class="case-next-go">查看项目详情 →</span></div>
 </a>
 </div><div class="spa-view" data-route="/zh/selected-work/bowwloo/" data-lang="zh" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回精选项目</a>
-      <div class="eyebrow">03 · 达人合作与品牌传播</div>
-      <h1 class="case-title">Bowwloo</h1>
-      <p class="case-summary">找对创作者，brief 清晰可交付。</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="eager">
+      <figcaption>氛围示意</figcaption>
+    </figure>
+    <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回合作案例</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">达人合作与品牌传播</div>
+        <h1>Bowwloo</h1>
+        <p>围绕品牌受众匹配创作者，明确内容与交付标准。</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="Bowwloo — 达人合作与品牌传播">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>品牌与市场背景</h2><p>品牌希望通过 Instagram 和小红书建立与目标受众的连接。</p><p>结合受众契合度、内容风格与交付能力评估创作者。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>策略与执行范围</h2><p>明确目标受众与核心信息，据此筛选创作者并约定内容标准。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目交付与成效</h2><p>统筹创作者筛选、内容简报、合作排期与效果复盘。</p><p>实际交付与项目成效待项目团队确认。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
+    <p class="chantmily-draft">项目介绍草稿 · 待项目团队核实</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">推进结构</div>
-    <h2>从想法到做成。</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>项目背景</h3><p>想在 Instagram 和小红书找到真正受众的品牌。</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>核心挑战</h3><p>不只看粉丝量，找真正适合品牌、能稳定交内容的人。</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>策略思路</h3><p>受众和要说的话定下来，选人，交付标准提前说清。</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>执行推进</h3><p>选人、写 brief、排期、复盘，我们一起跟完。</p></div></article></div>
-    <p class="case-standard-note">案例数据与图片经授权后发布。</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/zh/contact/">聊聊类似的项目 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/zh/selected-work/amo-lumie/">
-  <div class="wrap">
-    <div class="eyebrow">下一个项目</div>
-    <div class="case-next-name f-serif">Amo Lumie</div>
-    <span class="case-next-go">查看项目方法 →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">下一个项目</div>
+  <div class="case-next-name">Amo Lumie</div>
+  <span class="case-next-go">查看项目详情 →</span></div>
 </a>
 </div><div class="spa-view" data-route="/zh/selected-work/amo-lumie/" data-lang="zh" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回精选项目</a>
-      <div class="eyebrow">04 · 整合营销与本地执行</div>
-      <h1 class="case-title">Amo Lumie</h1>
-      <p class="case-summary">快闪、零售、社媒和广告，同一套计划。</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="" loading="eager">
+      <figcaption>氛围示意</figcaption>
+    </figure>
+    <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回合作案例</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">整合营销与本地执行</div>
+        <h1>Amo Lumie</h1>
+        <p>将快闪、零售与社交媒体纳入统一的营销计划。</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-04-bokeh.jpg" alt="Amo Lumie — 整合营销与本地执行">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>品牌与市场背景</h2><p>品牌希望在线上渠道与本地线下场景中建立连贯的顾客体验。</p><p>协调社交媒体、数字推广与线下活动，使各触点围绕同一目标推进。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>策略与执行范围</h2><p>梳理顾客发现、了解及购买品牌的路径，再确定渠道组合与资源安排。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目交付与成效</h2><p>统筹活动排期、执行协调与后续跟进。</p><p>实际交付与项目成效待项目团队确认。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
+    <p class="chantmily-draft">项目介绍草稿 · 待项目团队核实</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">推进结构</div>
-    <h2>从想法到做成。</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>项目背景</h3><p>想线上线下一起接触顾客的品牌。</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>核心挑战</h3><p>别让线上、社媒和线下各做各的，每次曝光都要能接上下一步。</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>策略思路</h3><p>顾客从哪来，到哪买，想清楚了再定渠道和预算。</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>执行推进</h3><p>排期、执行、活动后跟进，一起安排好。</p></div></article></div>
-    <p class="case-standard-note">案例数据与图片经授权后发布。</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/zh/contact/">聊聊类似的项目 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/zh/selected-work/chadstone/">
-  <div class="wrap">
-    <div class="eyebrow">下一个项目</div>
-    <div class="case-next-name f-serif">Chadstone</div>
-    <span class="case-next-go">查看项目方法 →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">下一个项目</div>
+  <div class="case-next-name">Chadstone</div>
+  <span class="case-next-go">查看项目详情 →</span></div>
 </a>
 </div><div class="spa-view" data-route="/zh/selected-work/chadstone/" data-lang="zh" data-page="case" style="display:none">
-<section class="case-header">
-  <div class="wrap case-header-grid">
-    <div>
-      <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回精选项目</a>
-      <div class="eyebrow">05 · 零售活动与本地快闪</div>
-      <h1 class="case-title">Chadstone</h1>
-      <p class="case-summary">活动不只看当天。</p>
+<article class="chantmily-editorial">
+  <header class="chantmily-cover wrap">
+    <figure class="chantmily-cover-image">
+      <img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="" loading="eager">
+      <figcaption>氛围示意</figcaption>
+    </figure>
+    <a class="case-back" href="#/zh/selected-work/"><span aria-hidden="true">←</span> 返回合作案例</a>
+    <div class="chantmily-cover-grid">
+      <div class="chantmily-heading">
+        <div class="eyebrow">零售活动与本地快闪</div>
+        <h1>Chadstone</h1>
+        <p>围绕现场体验，规划零售活动与后续顾客跟进。</p>
+      </div>
     </div>
-    <div class="case-hero-media">
-      <img src="__ASSET__:images/atmosphere-05-figures.jpg" alt="Chadstone — 零售活动与本地快闪">
-    </div>
+  </header>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>品牌与市场背景</h2><p>项目聚焦墨尔本的线下零售与快闪活动。</p><p>将现场到访转化为产品体验、销售沟通与持续的顾客关系。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-01-flower.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>策略与执行范围</h2><p>结合客流动线设计现场体验，提前明确活动目标与跟进安排。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-02-silk.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目交付与成效</h2><p>协调现场体验、中英文团队协作与活动后的顾客跟进。</p><p>实际交付与项目成效待项目团队确认。</p></div><figure class="chantmily-figure"><img src="__ASSET__:images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
+    <p class="chantmily-draft">项目介绍草稿 · 待项目团队核实</p>
   </div>
-</section>
-
-<section class="case-framework">
-  <div class="wrap">
-    <div class="eyebrow">推进结构</div>
-    <h2>从想法到做成。</h2>
-    <div class="case-quadrants"><article class="case-quad"><span class="num">01</span><div><h3>项目背景</h3><p>在墨尔本做线下零售和快闪的项目。</p></div></article><article class="case-quad"><span class="num">02</span><div><h3>核心挑战</h3><p>不只让人停下来看，还要把到访变成销售和后续关系。</p></div></article><article class="case-quad"><span class="num">03</span><div><h3>策略思路</h3><p>按真实动线设计现场，开门前定好目标，跟进提前安排。</p></div></article><article class="case-quad"><span class="num">04</span><div><h3>执行推进</h3><p>现场体验、中英文团队和活动后跟进，我们安排。</p></div></article></div>
-    <p class="case-standard-note">案例数据与图片经授权后发布。</p>
-    <div class="work-cta">
-      <a class="tlink" href="#/zh/contact/">聊聊类似的项目 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
+</article>
 <a class="case-next-banner" href="#/zh/selected-work/chantmily/">
-  <div class="wrap">
-    <div class="eyebrow">下一个项目</div>
-    <div class="case-next-name f-serif">Chantmily</div>
-    <span class="case-next-go">查看项目方法 →</span>
-  </div>
+  <div class="wrap"><div class="eyebrow">下一个项目</div>
+  <div class="case-next-name">Chantmily</div>
+  <span class="case-next-go">查看项目详情 →</span></div>
 </a>
 </div>
   </main>
@@ -5378,21 +6688,22 @@ body.lang-en footer.site-footer .footer-tagline {
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand">
-          <a href="#/" id="footer-home-link" aria-label="Lumière Australia">
-            <span class="brand-logo is-white"><img class="logo-black" src="__ASSET__:logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="__ASSET__:logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
-          </a>
-          <p class="footer-tagline" id="footer-tagline">A Melbourne-based consultancy for consumer and lifestyle brands across Australia and Asia.</p>
-          <div class="footer-wwu-wrap">
-            <a class="wwu-pill" id="footer-wwu" href="#/contact/">
-              <span class="wwu-default" id="footer-wwu-default">Work with us</span>
-              <span class="wwu-reveal" id="footer-wwu-reveal">Start an enquiry →</span>
-            </a>
-          </div>
+          <a href="#/" id="footer-home-link" aria-label="Lumière Australia"><span class="brand-logo is-white"><img class="logo-black" src="__ASSET__:logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="__ASSET__:logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span></a>
         </div>
-        <nav class="footer-menu" aria-label="Navigation">
-          <span class="footer-col-heading" id="footer-nav-heading">Navigation</span>
-          <a href="#/" data-nav-key="home" aria-current="page">Home</a><a href="#/about/" data-nav-key="about">About</a><a href="#/services/" data-nav-key="services">Services</a><a href="#/selected-work/" data-nav-key="work">Selected Work</a><a href="#/contact/" data-nav-key="contact">Contact</a>
-        </nav>
+
+<div class="footer-details">
+  <p class="footer-address" id="footer-tagline">Melbourne, Australia</p>
+  <div class="footer-contact">
+    <a href="tel:+61000000000">+61 0000 0000</a>
+    <a href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+  <div class="footer-socials" aria-label="Social links">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3v12H4zM5.5 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM10 9h3v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.2 2 4.2 5.4V21h-3v-6.1c0-1.9-.4-3.2-2.3-3.2-2 0-2.7 1.5-2.7 3.4V21h-3z"/></svg></a>
+    <a href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3C5 3 1.5 6.2 1.5 10c0 2.3 1.3 4.3 3.5 5.6L4 19l3.6-2.1c.8.2 1.5.3 2.4.3h.7a6.8 6.8 0 0 1-.5-2.5c0-4.2 4-7.4 8.6-7.4C17.4 4.7 14 3 10 3z"/><path d="M17 8.5c-3.8 0-6.7 2.7-6.7 6s2.9 5.9 6.7 5.9l1.7-.2 2.8 1.5-.7-2.5c1.6-1.1 2.5-2.7 2.5-4.7 0-3.3-2.8-6-6.3-6z"/></svg></a>
+  </div>
+</div>
+
       </div>
       <div class="footer-bottom">
         <span id="footer-copy">© 2026 Lumière Australia</span>
@@ -5806,6 +7117,20 @@ body.lang-en footer.site-footer .footer-tagline {
         var on = k === idx;
         s.classList.toggle('is-active', on);
       });
+      var directorySlides = qsa('.directory-slide', hero.parentElement);
+      directorySlides.forEach(function (slide, k) {
+        slide.classList.toggle('is-active', k === idx);
+        var video = slide.querySelector('video');
+        if (video && k === idx) {
+          var original = slides[k].querySelector('video');
+          if (original && Math.abs(video.currentTime - original.currentTime) > 0.5) {
+            try { video.currentTime = original.currentTime; } catch (e) {}
+          }
+          video.muted = true;
+          var playback = video.play();
+          if (playback && playback.catch) playback.catch(function () {});
+        } else if (video) video.pause();
+      });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
         d.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
@@ -5940,6 +7265,96 @@ body.lang-en footer.site-footer .footer-tagline {
 
   /* About page cards: reveal each description on hover, focus, or tap. */
   function initAboutCards(root) {
+    qsa('.profile-page .profile-sections', root).forEach(function (section) {
+      if (section.dataset.swipeBound) return;
+      section.dataset.swipeBound = '1';
+      var cards = qsa('.profile-card', section);
+      var grid = qs('.profile-cards', section);
+      if (!grid || !cards.length) return;
+      var nav = document.createElement('div');
+      nav.className = 'profile-swipe-nav';
+      var index = 0;
+      var buttons = cards.map(function (card, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', (i + 1) + ' / ' + cards.length);
+        button.addEventListener('click', function () {
+          goTo(i);
+        });
+        nav.appendChild(button);
+        return button;
+      });
+      grid.insertAdjacentElement('afterend', nav);
+      var autoTimer = null, settleTimer = null, visible = false, touching = false;
+      function narrowCarousel() { return window.matchMedia('(max-width: 760px)').matches; }
+      function stopAuto() { clearTimeout(autoTimer); autoTimer = null; }
+      function scheduleAuto() {
+        stopAuto();
+        if (!visible || !narrowCarousel() || document.hidden || touching) return;
+        autoTimer = setTimeout(function () { goTo((index + 1) % cards.length); }, 5000);
+      }
+      function offsetFor(i) { return cards[i].offsetLeft - cards[0].offsetLeft; }
+      function show(next) {
+        index = Math.max(0, Math.min(cards.length - 1, next));
+        cards.forEach(function (card, i) { card.classList.toggle('is-scroll-active', i === index); });
+        buttons.forEach(function (button, i) { button.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+      }
+      function goTo(next) {
+        stopAuto();
+        if (!narrowCarousel() || !grid.clientWidth) return;
+        grid.scrollTo({ left: offsetFor(next), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      function settled() {
+        if (!grid.clientWidth || !narrowCarousel()) return;
+        var nearest = Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / grid.clientWidth)));
+        show(nearest);
+        scheduleAuto();
+      }
+      grid.addEventListener('scroll', function () {
+        if (!narrowCarousel() || !grid.clientWidth) return;
+        stopAuto();
+        show(Math.round(grid.scrollLeft / grid.clientWidth));
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settled, 180);
+      }, { passive: true });
+      grid.addEventListener('touchstart', function () { touching = true; stopAuto(); }, { passive: true });
+      function touchDone() { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settled, 180); }
+      grid.addEventListener('touchend', touchDone, { passive: true });
+      grid.addEventListener('touchcancel', touchDone, { passive: true });
+      var wheelLocked = false, wheelEnd = null, wheelDistance = 0;
+      grid.addEventListener('wheel', function (event) {
+        if (!narrowCarousel() || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        stopAuto();
+        clearTimeout(wheelEnd);
+        wheelEnd = setTimeout(function () {
+          wheelLocked = false;
+          wheelDistance = 0;
+          scheduleAuto();
+        }, 220);
+        if (wheelLocked) return;
+        wheelDistance += event.deltaX;
+        if (Math.abs(wheelDistance) < 18) return;
+        wheelLocked = true;
+        goTo(Math.max(0, Math.min(cards.length - 1, index + (wheelDistance > 0 ? 1 : -1))));
+      }, { passive: false });
+      if (window.IntersectionObserver) {
+        var carouselObserver = new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          scheduleAuto();
+        }, { threshold: 0.2 });
+        carouselObserver.observe(grid);
+      } else { visible = true; }
+      document.addEventListener('visibilitychange', scheduleAuto);
+      window.addEventListener('resize', function () {
+        if (narrowCarousel()) grid.scrollTo({ left: offsetFor(index), behavior: 'instant' });
+        scheduleAuto();
+      });
+      show(0);
+      scheduleAuto();
+
+
+    });
     qsa('[data-profile-jump]', root).forEach(function (button) {
       if (button.dataset.bound) return;
       button.dataset.bound = '1';
@@ -5948,36 +7363,6 @@ body.lang-en footer.site-footer .footer-tagline {
         var target = page && qsa('.profile-section', page).find(function (section) { return section.id === button.dataset.profileJump; });
         if (target && page.contains(target)) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       });
-    });
-    qsa('.profile-card', root).forEach(function (card) {
-      if (card.dataset.bound) return;
-      card.dataset.bound = '1';
-      var trigger = qs('.profile-card-trigger', card);
-      if (!trigger) return;
-      function sync() {
-        var expanded = card.classList.contains('is-open') || card.classList.contains('is-preview');
-        trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      }
-      card.syncExpanded = sync;
-      card.addEventListener('pointerenter', function (event) {
-        if (event.pointerType === 'mouse') { card.classList.add('is-preview'); sync(); }
-      });
-      card.addEventListener('pointerleave', function () { card.classList.remove('is-preview'); sync(); });
-      trigger.addEventListener('focus', function () {
-        if (trigger.matches(':focus-visible')) { card.classList.add('is-preview'); sync(); }
-      });
-      trigger.addEventListener('blur', function () { card.classList.remove('is-preview'); sync(); });
-      trigger.addEventListener('click', function () {
-        card.classList.toggle('is-open');
-        sync();
-      });
-      trigger.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          card.classList.remove('is-open', 'is-preview');
-          sync();
-        }
-      });
-      sync();
     });
     var cards = qsa('.about-card', root);
     cards.forEach(function (card) {
@@ -5999,8 +7384,23 @@ body.lang-en footer.site-footer .footer-tagline {
     var items = qsa('.service-item', root);
     if (!items.length) return;
     var list = qs('.services-list', root);
+    var editorial = qs('.services-editorial', root);
+    if (editorial) {
+      editorial.classList.remove('is-entering');
+      void editorial.offsetWidth;
+      editorial.classList.add('is-entering');
+      clearTimeout(editorial.entryTimer);
+      editorial.entryTimer = setTimeout(function () {
+        editorial.classList.remove('is-entering');
+      }, 600);
+    }
+
 
     function openOnly(targetItem) {
+      var visualId = targetItem ? targetItem.id : items[0].id;
+      qsa('[data-service-visual]', root).forEach(function (visual) {
+        visual.classList.toggle('is-active', visual.dataset.serviceVisual === visualId);
+      });
       items.forEach(function (item) {
         var on = item === targetItem;
         item.classList.toggle('is-open', on);
@@ -6033,6 +7433,61 @@ body.lang-en footer.site-footer .footer-tagline {
         }, 60);
       }
     }
+  }
+
+  function initPortfolio(root) {
+    qsa('.portfolio-gallery', root).forEach(function (gallery) {
+      if (gallery.dataset.bound) return;
+      gallery.dataset.bound = '1';
+      var track = qs('.portfolio-track', gallery);
+      var cards = qsa('.portfolio-card', track);
+      if (!cards.length) return;
+      var pointerX = null, target = 0, frame = 0, last = 0;
+      function select(card) {
+        cards.forEach(function (item) { item.classList.toggle('is-active', item === card); });
+      }
+      select(cards[0]);
+      function stop() {
+        pointerX = null;
+        target = track.scrollLeft;
+        last = 0;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      function tick(time) {
+        frame = 0;
+        var dt = last ? Math.min(time - last, 40) / 1000 : 1 / 60;
+        last = time;
+        var delta = target - track.scrollLeft;
+        if (Math.abs(delta) < 1) { last = 0; return; }
+        track.scrollLeft += Math.sign(delta) * Math.min(Math.abs(delta) * 0.16, 250 * dt);
+        frame = requestAnimationFrame(tick);
+      }
+      track.addEventListener('pointermove', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        var card = event.target.closest('.portfolio-card');
+        if (card) select(card);
+        if (reduceMotion) return;
+        if (pointerX === null) {
+          pointerX = event.clientX;
+          target = track.scrollLeft;
+          return;
+        }
+        var movement = Math.max(-40, Math.min(40, event.clientX - pointerX));
+        pointerX = event.clientX;
+        target = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, target + movement * 0.8));
+        if (movement && !frame) frame = requestAnimationFrame(tick);
+      });
+      track.addEventListener('focusin', function (event) {
+        stop();
+        var card = event.target.closest('.portfolio-card');
+        if (card) select(card);
+      });
+      track.addEventListener('pointerleave', stop);
+      track.addEventListener('pointerdown', stop);
+      track.addEventListener('wheel', stop, { passive: true });
+      track.addEventListener('touchstart', stop, { passive: true });
+    });
   }
 
   function initServiceScopes(root) {
@@ -6227,6 +7682,7 @@ body.lang-en footer.site-footer .footer-tagline {
     initProcessSteps(root);
     initServicesAccordion(root);
     initServiceScopes(root);
+    initPortfolio(root);
     initAboutCards(root);
     initContactForm(root);
     initBackToTop();
@@ -6237,7 +7693,7 @@ body.lang-en footer.site-footer .footer-tagline {
     ['.service-item', 'is-open'], ['.process-step', 'is-active'],
     ['.about-card', 'is-open'], ['.profile-card', 'is-open'], ['.hero-slide', 'is-active'],
     ['.kw-trigger', 'is-active'], ['.what-layer', 'is-active'],
-    ['.scope-tabs [role=tab]', 'is-active'],
+    ['.scope-tabs [role=tab]', 'is-active'], ['.portfolio-card', 'is-active'],
     ['.hero-dots button', 'is-active']
   ];
   function captureLanguageState(root) {
@@ -6359,8 +7815,8 @@ body.lang-en footer.site-footer .footer-tagline {
         if (playPromise && playPromise.catch) playPromise.catch(function() {});
       }
     });
-    var META = {"/": {"lang": "en", "htmlLang": "en", "page": "home", "navKey": "home", "title": "Lumière Australia — Brand Incubation, Market Strategy & Integrated Marketing", "enRoute": "#/", "zhRoute": "#/zh/"}, "/about/": {"lang": "en", "htmlLang": "en", "page": "about", "navKey": "about", "title": "About — Lumière Australia", "enRoute": "#/about/", "zhRoute": "#/zh/about/"}, "/services/": {"lang": "en", "htmlLang": "en", "page": "services", "navKey": "services", "title": "Services — Lumière Australia", "enRoute": "#/services/", "zhRoute": "#/zh/services/"}, "/selected-work/": {"lang": "en", "htmlLang": "en", "page": "work", "navKey": "work", "title": "Selected Work — Lumière Australia", "enRoute": "#/selected-work/", "zhRoute": "#/zh/selected-work/"}, "/contact/": {"lang": "en", "htmlLang": "en", "page": "contact", "navKey": "contact", "title": "Contact — Lumière Australia", "enRoute": "#/contact/", "zhRoute": "#/zh/contact/"}, "/selected-work/chantmily/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Chantmily — Selected Work — Lumière Australia", "enRoute": "#/selected-work/chantmily/", "zhRoute": "#/zh/selected-work/chantmily/"}, "/selected-work/busana-studios/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Busana Studios — Selected Work — Lumière Australia", "enRoute": "#/selected-work/busana-studios/", "zhRoute": "#/zh/selected-work/busana-studios/"}, "/selected-work/bowwloo/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Bowwloo — Selected Work — Lumière Australia", "enRoute": "#/selected-work/bowwloo/", "zhRoute": "#/zh/selected-work/bowwloo/"}, "/selected-work/amo-lumie/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Amo Lumie — Selected Work — Lumière Australia", "enRoute": "#/selected-work/amo-lumie/", "zhRoute": "#/zh/selected-work/amo-lumie/"}, "/selected-work/chadstone/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Chadstone — Selected Work — Lumière Australia", "enRoute": "#/selected-work/chadstone/", "zhRoute": "#/zh/selected-work/chadstone/"}, "/zh/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "home", "navKey": "home", "title": "Lumière Australia — 品牌孵化、市场策略与整合营销", "enRoute": "#/", "zhRoute": "#/zh/"}, "/zh/about/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "about", "navKey": "about", "title": "关于我们 — Lumière Australia", "enRoute": "#/about/", "zhRoute": "#/zh/about/"}, "/zh/services/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "services", "navKey": "services", "title": "服务 — Lumière Australia", "enRoute": "#/services/", "zhRoute": "#/zh/services/"}, "/zh/selected-work/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "work", "navKey": "work", "title": "精选项目 — Lumière Australia", "enRoute": "#/selected-work/", "zhRoute": "#/zh/selected-work/"}, "/zh/contact/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "contact", "navKey": "contact", "title": "联系我们 — Lumière Australia", "enRoute": "#/contact/", "zhRoute": "#/zh/contact/"}, "/zh/selected-work/chantmily/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Chantmily — 精选项目 — Lumière Australia", "enRoute": "#/selected-work/chantmily/", "zhRoute": "#/zh/selected-work/chantmily/"}, "/zh/selected-work/busana-studios/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Busana Studios — 精选项目 — Lumière Australia", "enRoute": "#/selected-work/busana-studios/", "zhRoute": "#/zh/selected-work/busana-studios/"}, "/zh/selected-work/bowwloo/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Bowwloo — 精选项目 — Lumière Australia", "enRoute": "#/selected-work/bowwloo/", "zhRoute": "#/zh/selected-work/bowwloo/"}, "/zh/selected-work/amo-lumie/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Amo Lumie — 精选项目 — Lumière Australia", "enRoute": "#/selected-work/amo-lumie/", "zhRoute": "#/zh/selected-work/amo-lumie/"}, "/zh/selected-work/chadstone/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Chadstone — 精选项目 — Lumière Australia", "enRoute": "#/selected-work/chadstone/", "zhRoute": "#/zh/selected-work/chadstone/"}};
-    var NAV = {"en": {"home": "Home", "about": "About", "services": "Services", "work": "Selected Work", "contact": "Contact"}, "zh": {"home": "首页", "about": "关于我们", "services": "服务", "work": "精选项目", "contact": "联系我们"}, "routes": {"en": {"home": "#/", "about": "#/about/", "services": "#/services/", "work": "#/selected-work/", "contact": "#/contact/"}, "zh": {"home": "#/zh/", "about": "#/zh/about/", "services": "#/zh/services/", "work": "#/zh/selected-work/", "contact": "#/zh/contact/"}}, "chrome": {"en": {"menu": "Menu", "close": "Close", "tagline": "A Melbourne-based consultancy for consumer and lifestyle brands across Australia and Asia.", "navHead": "Navigation", "wwu": "Work with us", "wwuReveal": "Start an enquiry →", "wwuHref": "#/contact/", "loc": "Melbourne, Australia · English & 中文", "top": "Back to top"}, "zh": {"menu": "菜单", "close": "关闭", "tagline": "立足墨尔本的商业与品牌顾问，专注消费与生活方式品牌。", "navHead": "页面导航", "wwu": "与我们合作", "wwuReveal": "聊聊项目 →", "wwuHref": "#/zh/contact/", "loc": "澳大利亚墨尔本 · English & 中文", "top": "回到顶部"}}};
+    var META = {"/": {"lang": "en", "htmlLang": "en", "page": "home", "navKey": "home", "title": "Lumière Australia — Brand Incubation, Market Strategy & Integrated Marketing", "enRoute": "#/", "zhRoute": "#/zh/"}, "/about/": {"lang": "en", "htmlLang": "en", "page": "about", "navKey": "about", "title": "About — Lumière Australia", "enRoute": "#/about/", "zhRoute": "#/zh/about/"}, "/services/": {"lang": "en", "htmlLang": "en", "page": "services", "navKey": "services", "title": "Services — Lumière Australia", "enRoute": "#/services/", "zhRoute": "#/zh/services/"}, "/selected-work/": {"lang": "en", "htmlLang": "en", "page": "work", "navKey": "work", "title": "Selected Work — Lumière Australia", "enRoute": "#/selected-work/", "zhRoute": "#/zh/selected-work/"}, "/contact/": {"lang": "en", "htmlLang": "en", "page": "contact", "navKey": "contact", "title": "Contact — Lumière Australia", "enRoute": "#/contact/", "zhRoute": "#/zh/contact/"}, "/selected-work/chantmily/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Chantmily — Selected Work — Lumière Australia", "enRoute": "#/selected-work/chantmily/", "zhRoute": "#/zh/selected-work/chantmily/"}, "/selected-work/busana-studios/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Busana Studios — Selected Work — Lumière Australia", "enRoute": "#/selected-work/busana-studios/", "zhRoute": "#/zh/selected-work/busana-studios/"}, "/selected-work/bowwloo/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Bowwloo — Selected Work — Lumière Australia", "enRoute": "#/selected-work/bowwloo/", "zhRoute": "#/zh/selected-work/bowwloo/"}, "/selected-work/amo-lumie/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Amo Lumie — Selected Work — Lumière Australia", "enRoute": "#/selected-work/amo-lumie/", "zhRoute": "#/zh/selected-work/amo-lumie/"}, "/selected-work/chadstone/": {"lang": "en", "htmlLang": "en", "page": "case", "navKey": "work", "title": "Chadstone — Selected Work — Lumière Australia", "enRoute": "#/selected-work/chadstone/", "zhRoute": "#/zh/selected-work/chadstone/"}, "/zh/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "home", "navKey": "home", "title": "Lumière Australia — 品牌孵化、市场策略与整合营销", "enRoute": "#/", "zhRoute": "#/zh/"}, "/zh/about/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "about", "navKey": "about", "title": "关于我们 — Lumière Australia", "enRoute": "#/about/", "zhRoute": "#/zh/about/"}, "/zh/services/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "services", "navKey": "services", "title": "服务 — Lumière Australia", "enRoute": "#/services/", "zhRoute": "#/zh/services/"}, "/zh/selected-work/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "work", "navKey": "work", "title": "合作案例 — Lumière Australia", "enRoute": "#/selected-work/", "zhRoute": "#/zh/selected-work/"}, "/zh/contact/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "contact", "navKey": "contact", "title": "联系我们 — Lumière Australia", "enRoute": "#/contact/", "zhRoute": "#/zh/contact/"}, "/zh/selected-work/chantmily/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Chantmily — 合作案例 — Lumière Australia", "enRoute": "#/selected-work/chantmily/", "zhRoute": "#/zh/selected-work/chantmily/"}, "/zh/selected-work/busana-studios/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Busana Studios — 合作案例 — Lumière Australia", "enRoute": "#/selected-work/busana-studios/", "zhRoute": "#/zh/selected-work/busana-studios/"}, "/zh/selected-work/bowwloo/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Bowwloo — 合作案例 — Lumière Australia", "enRoute": "#/selected-work/bowwloo/", "zhRoute": "#/zh/selected-work/bowwloo/"}, "/zh/selected-work/amo-lumie/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Amo Lumie — 合作案例 — Lumière Australia", "enRoute": "#/selected-work/amo-lumie/", "zhRoute": "#/zh/selected-work/amo-lumie/"}, "/zh/selected-work/chadstone/": {"lang": "zh", "htmlLang": "zh-Hans", "page": "case", "navKey": "work", "title": "Chadstone — 合作案例 — Lumière Australia", "enRoute": "#/selected-work/chadstone/", "zhRoute": "#/zh/selected-work/chadstone/"}};
+    var NAV = {"en": {"home": "Home", "about": "About", "services": "Services", "work": "Selected Work", "contact": "Contact"}, "zh": {"home": "首页", "about": "关于我们", "services": "服务", "work": "合作案例", "contact": "联系我们"}, "routes": {"en": {"home": "#/", "about": "#/about/", "services": "#/services/", "work": "#/selected-work/", "contact": "#/contact/"}, "zh": {"home": "#/zh/", "about": "#/zh/about/", "services": "#/zh/services/", "work": "#/zh/selected-work/", "contact": "#/zh/contact/"}}, "chrome": {"en": {"menu": "Menu", "close": "Close", "tagline": "A Melbourne-based consultancy for consumer and lifestyle brands across Australia and Asia.", "navHead": "Navigation", "wwu": "Work with us", "wwuReveal": "Start an enquiry →", "wwuHref": "#/contact/", "loc": "Melbourne, Australia · English & 中文", "top": "Back to top"}, "zh": {"menu": "菜单", "close": "关闭", "tagline": "立足墨尔本的商业与品牌顾问，专注消费与生活方式品牌。", "navHead": "页面导航", "wwu": "洽谈合作", "wwuReveal": "聊聊项目 →", "wwuHref": "#/zh/contact/", "loc": "澳大利亚墨尔本 · English & 中文", "top": "回到顶部"}}};
     var currentRoute = null;
     function normalizeHash() {
       var raw = (location.hash || '#/').replace(/^#/, '');
@@ -6427,12 +7883,7 @@ body.lang-en footer.site-footer .footer-tagline {
       toggle.dataset.closeLabel = ch.close;
       toggle.textContent = ch.menu;
 
-      document.getElementById('footer-tagline').textContent = ch.tagline;
-      document.getElementById('footer-nav-heading').textContent = ch.navHead;
-      document.querySelector('.footer-menu').setAttribute('aria-label', ch.navHead);
-      document.getElementById('footer-wwu').setAttribute('href', ch.wwuHref);
-      document.getElementById('footer-wwu-default').textContent = ch.wwu;
-      document.getElementById('footer-wwu-reveal').textContent = ch.wwuReveal;
+      document.getElementById('footer-tagline').textContent = lang === 'zh' ? '澳大利亚 · 墨尔本' : 'Melbourne, Australia';
       document.getElementById('footer-top-label').textContent = ch.top;
 
       if (!keepViewport) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

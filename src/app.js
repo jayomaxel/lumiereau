@@ -402,6 +402,20 @@
         var on = k === idx;
         s.classList.toggle('is-active', on);
       });
+      var directorySlides = qsa('.directory-slide', hero.parentElement);
+      directorySlides.forEach(function (slide, k) {
+        slide.classList.toggle('is-active', k === idx);
+        var video = slide.querySelector('video');
+        if (video && k === idx) {
+          var original = slides[k].querySelector('video');
+          if (original && Math.abs(video.currentTime - original.currentTime) > 0.5) {
+            try { video.currentTime = original.currentTime; } catch (e) {}
+          }
+          video.muted = true;
+          var playback = video.play();
+          if (playback && playback.catch) playback.catch(function () {});
+        } else if (video) video.pause();
+      });
       dots.forEach(function (d, k) {
         d.classList.toggle('is-active', k === idx);
         d.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
@@ -536,6 +550,96 @@
 
   /* About page cards: reveal each description on hover, focus, or tap. */
   function initAboutCards(root) {
+    qsa('.profile-page .profile-sections', root).forEach(function (section) {
+      if (section.dataset.swipeBound) return;
+      section.dataset.swipeBound = '1';
+      var cards = qsa('.profile-card', section);
+      var grid = qs('.profile-cards', section);
+      if (!grid || !cards.length) return;
+      var nav = document.createElement('div');
+      nav.className = 'profile-swipe-nav';
+      var index = 0;
+      var buttons = cards.map(function (card, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', (i + 1) + ' / ' + cards.length);
+        button.addEventListener('click', function () {
+          goTo(i);
+        });
+        nav.appendChild(button);
+        return button;
+      });
+      grid.insertAdjacentElement('afterend', nav);
+      var autoTimer = null, settleTimer = null, visible = false, touching = false;
+      function narrowCarousel() { return window.matchMedia('(max-width: 760px)').matches; }
+      function stopAuto() { clearTimeout(autoTimer); autoTimer = null; }
+      function scheduleAuto() {
+        stopAuto();
+        if (!visible || !narrowCarousel() || document.hidden || touching) return;
+        autoTimer = setTimeout(function () { goTo((index + 1) % cards.length); }, 5000);
+      }
+      function offsetFor(i) { return cards[i].offsetLeft - cards[0].offsetLeft; }
+      function show(next) {
+        index = Math.max(0, Math.min(cards.length - 1, next));
+        cards.forEach(function (card, i) { card.classList.toggle('is-scroll-active', i === index); });
+        buttons.forEach(function (button, i) { button.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+      }
+      function goTo(next) {
+        stopAuto();
+        if (!narrowCarousel() || !grid.clientWidth) return;
+        grid.scrollTo({ left: offsetFor(next), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      function settled() {
+        if (!grid.clientWidth || !narrowCarousel()) return;
+        var nearest = Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / grid.clientWidth)));
+        show(nearest);
+        scheduleAuto();
+      }
+      grid.addEventListener('scroll', function () {
+        if (!narrowCarousel() || !grid.clientWidth) return;
+        stopAuto();
+        show(Math.round(grid.scrollLeft / grid.clientWidth));
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settled, 180);
+      }, { passive: true });
+      grid.addEventListener('touchstart', function () { touching = true; stopAuto(); }, { passive: true });
+      function touchDone() { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settled, 180); }
+      grid.addEventListener('touchend', touchDone, { passive: true });
+      grid.addEventListener('touchcancel', touchDone, { passive: true });
+      var wheelLocked = false, wheelEnd = null, wheelDistance = 0;
+      grid.addEventListener('wheel', function (event) {
+        if (!narrowCarousel() || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        stopAuto();
+        clearTimeout(wheelEnd);
+        wheelEnd = setTimeout(function () {
+          wheelLocked = false;
+          wheelDistance = 0;
+          scheduleAuto();
+        }, 220);
+        if (wheelLocked) return;
+        wheelDistance += event.deltaX;
+        if (Math.abs(wheelDistance) < 18) return;
+        wheelLocked = true;
+        goTo(Math.max(0, Math.min(cards.length - 1, index + (wheelDistance > 0 ? 1 : -1))));
+      }, { passive: false });
+      if (window.IntersectionObserver) {
+        var carouselObserver = new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          scheduleAuto();
+        }, { threshold: 0.2 });
+        carouselObserver.observe(grid);
+      } else { visible = true; }
+      document.addEventListener('visibilitychange', scheduleAuto);
+      window.addEventListener('resize', function () {
+        if (narrowCarousel()) grid.scrollTo({ left: offsetFor(index), behavior: 'instant' });
+        scheduleAuto();
+      });
+      show(0);
+      scheduleAuto();
+
+
+    });
     qsa('[data-profile-jump]', root).forEach(function (button) {
       if (button.dataset.bound) return;
       button.dataset.bound = '1';
@@ -544,36 +648,6 @@
         var target = page && qsa('.profile-section', page).find(function (section) { return section.id === button.dataset.profileJump; });
         if (target && page.contains(target)) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       });
-    });
-    qsa('.profile-card', root).forEach(function (card) {
-      if (card.dataset.bound) return;
-      card.dataset.bound = '1';
-      var trigger = qs('.profile-card-trigger', card);
-      if (!trigger) return;
-      function sync() {
-        var expanded = card.classList.contains('is-open') || card.classList.contains('is-preview');
-        trigger.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      }
-      card.syncExpanded = sync;
-      card.addEventListener('pointerenter', function (event) {
-        if (event.pointerType === 'mouse') { card.classList.add('is-preview'); sync(); }
-      });
-      card.addEventListener('pointerleave', function () { card.classList.remove('is-preview'); sync(); });
-      trigger.addEventListener('focus', function () {
-        if (trigger.matches(':focus-visible')) { card.classList.add('is-preview'); sync(); }
-      });
-      trigger.addEventListener('blur', function () { card.classList.remove('is-preview'); sync(); });
-      trigger.addEventListener('click', function () {
-        card.classList.toggle('is-open');
-        sync();
-      });
-      trigger.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-          card.classList.remove('is-open', 'is-preview');
-          sync();
-        }
-      });
-      sync();
     });
     var cards = qsa('.about-card', root);
     cards.forEach(function (card) {
@@ -595,8 +669,23 @@
     var items = qsa('.service-item', root);
     if (!items.length) return;
     var list = qs('.services-list', root);
+    var editorial = qs('.services-editorial', root);
+    if (editorial) {
+      editorial.classList.remove('is-entering');
+      void editorial.offsetWidth;
+      editorial.classList.add('is-entering');
+      clearTimeout(editorial.entryTimer);
+      editorial.entryTimer = setTimeout(function () {
+        editorial.classList.remove('is-entering');
+      }, 600);
+    }
+
 
     function openOnly(targetItem) {
+      var visualId = targetItem ? targetItem.id : items[0].id;
+      qsa('[data-service-visual]', root).forEach(function (visual) {
+        visual.classList.toggle('is-active', visual.dataset.serviceVisual === visualId);
+      });
       items.forEach(function (item) {
         var on = item === targetItem;
         item.classList.toggle('is-open', on);
@@ -629,6 +718,61 @@
         }, 60);
       }
     }
+  }
+
+  function initPortfolio(root) {
+    qsa('.portfolio-gallery', root).forEach(function (gallery) {
+      if (gallery.dataset.bound) return;
+      gallery.dataset.bound = '1';
+      var track = qs('.portfolio-track', gallery);
+      var cards = qsa('.portfolio-card', track);
+      if (!cards.length) return;
+      var pointerX = null, target = 0, frame = 0, last = 0;
+      function select(card) {
+        cards.forEach(function (item) { item.classList.toggle('is-active', item === card); });
+      }
+      select(cards[0]);
+      function stop() {
+        pointerX = null;
+        target = track.scrollLeft;
+        last = 0;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      function tick(time) {
+        frame = 0;
+        var dt = last ? Math.min(time - last, 40) / 1000 : 1 / 60;
+        last = time;
+        var delta = target - track.scrollLeft;
+        if (Math.abs(delta) < 1) { last = 0; return; }
+        track.scrollLeft += Math.sign(delta) * Math.min(Math.abs(delta) * 0.16, 250 * dt);
+        frame = requestAnimationFrame(tick);
+      }
+      track.addEventListener('pointermove', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        var card = event.target.closest('.portfolio-card');
+        if (card) select(card);
+        if (reduceMotion) return;
+        if (pointerX === null) {
+          pointerX = event.clientX;
+          target = track.scrollLeft;
+          return;
+        }
+        var movement = Math.max(-40, Math.min(40, event.clientX - pointerX));
+        pointerX = event.clientX;
+        target = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, target + movement * 0.8));
+        if (movement && !frame) frame = requestAnimationFrame(tick);
+      });
+      track.addEventListener('focusin', function (event) {
+        stop();
+        var card = event.target.closest('.portfolio-card');
+        if (card) select(card);
+      });
+      track.addEventListener('pointerleave', stop);
+      track.addEventListener('pointerdown', stop);
+      track.addEventListener('wheel', stop, { passive: true });
+      track.addEventListener('touchstart', stop, { passive: true });
+    });
   }
 
   function initServiceScopes(root) {
@@ -823,6 +967,7 @@
     initProcessSteps(root);
     initServicesAccordion(root);
     initServiceScopes(root);
+    initPortfolio(root);
     initAboutCards(root);
     initContactForm(root);
     initBackToTop();
@@ -833,7 +978,7 @@
     ['.service-item', 'is-open'], ['.process-step', 'is-active'],
     ['.about-card', 'is-open'], ['.profile-card', 'is-open'], ['.hero-slide', 'is-active'],
     ['.kw-trigger', 'is-active'], ['.what-layer', 'is-active'],
-    ['.scope-tabs [role=tab]', 'is-active'],
+    ['.scope-tabs [role=tab]', 'is-active'], ['.portfolio-card', 'is-active'],
     ['.hero-dots button', 'is-active']
   ];
   function captureLanguageState(root) {
