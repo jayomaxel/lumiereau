@@ -89,15 +89,7 @@
 
       if (toggle) {
         toggle.addEventListener('click', function () {
-          if (document.body.dataset.page !== 'home') {
-            openPageMenu(header, toggle);
-            return;
-          }
-          var open = header.classList.toggle('menu-open');
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-          toggle.textContent = open ? (toggle.dataset.closeLabel || 'Close') : (toggle.dataset.menuLabel || 'Menu');
-          document.body.style.overflow = open ? 'hidden' : '';
-          updateNavOnScroll();
+          openPageMenu(header, toggle);
         });
       }
 
@@ -137,7 +129,7 @@
     backdrop.className = 'directory-backdrop';
     backdrop.setAttribute('aria-hidden', 'true');
     var template = qs('#menu-media-template');
-    var homeMedia = qs('.spa-view[data-page="home"] .hero-slides');
+    var homeMedia = qs('.spa-view[data-page="home"] .hero-slides') || qs('.hero .hero-slides') || qs('.home-directory .hero-slides');
     var media = template ? template.content.firstElementChild.cloneNode(true)
       : homeMedia ? homeMedia.cloneNode(true) : null;
     if (media) backdrop.appendChild(media);
@@ -191,7 +183,6 @@
     var nav = document.createElement('nav');
     nav.className = 'directory-links';
     qsa('.primary-nav a', header).forEach(function (link) {
-      if (['/', '/zh/', '#/', '#/zh/'].includes(link.getAttribute('href'))) return;
       var item = link.cloneNode(true);
       item.className = 'directory-link';
       nav.appendChild(item);
@@ -1325,9 +1316,7 @@
           var overlay = qs('.site-menu-overlay');
           if (overlay) {
             var menuLinks = qsa('.directory-links a', overlay);
-            var headerLinks = qsa('.primary-nav a', qs('#site-header')).filter(function (link) {
-              return !['/', '/zh/', '#/', '#/zh/'].includes(link.getAttribute('href'));
-            });
+            var headerLinks = qsa('.primary-nav a', qs('#site-header'));
             menuLinks.forEach(function (link, i) {
               if (headerLinks[i]) translateNode(link, headerLinks[i], url);
             });
