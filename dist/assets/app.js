@@ -208,7 +208,7 @@
     var services = document.createElement('p');
     services.className = 'directory-services';
     services.textContent = document.documentElement.lang.indexOf('zh') === 0
-      ? '品牌发展 · 市场进入 · 整合营销' : 'Brand development · Market entry · Integrated marketing';
+      ? '品牌增长 · 市场进入 · 整合营销' : 'Brand growth · Market entry · Integrated marketing';
     inner.appendChild(services);
     overlay.appendChild(inner);
     var close = document.createElement('button');
@@ -1384,7 +1384,7 @@
             var close = qs('.site-menu-directory-close', overlay);
             if (close) close.setAttribute('aria-label', qs('#menu-toggle').dataset.closeLabel);
             var services = qs('.directory-services', overlay);
-            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '品牌发展 · 市场进入 · 整合营销' : 'Brand development · Market entry · Integrated marketing';
+            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '品牌增长 · 市场进入 · 整合营销' : 'Brand growth · Market entry · Integrated marketing';
           }
           if (push) history.pushState({ lumiereLanguage: true }, '', url);
           function restorePosition() {

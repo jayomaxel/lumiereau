@@ -7,7 +7,7 @@
   ],
   "primary_domain_confirmed": false,
   "allow_indexing": false,
-  "public_enquiry_email": null,
+  "public_enquiry_email": "lyn@lumiereaustralia.com.au",
   "form_mode": "endpoint",
   "form_endpoint": "https://formsubmit.co/ajax/lyn@lumiereaustralia.com.au",
   "netlify_forms": false,

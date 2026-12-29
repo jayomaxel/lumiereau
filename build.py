@@ -184,7 +184,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
     {render_brand_logo(asset_fn, white=True, extra_cls="hero-logo")}
     <div class="hero-message">
       <h1 class="hero-title">{hero_title}</h1>
-      <p class="hero-positioning-detail">{'墨尔本 · 品牌与市场顾问' if lang == 'zh' else 'Brand &amp; Market Consultancy · Melbourne'}</p>
+      <p class="hero-positioning-detail">{'中澳 · 品牌与市场顾问' if lang == 'zh' else 'Brand &amp; Market Consultancy · China &amp; Australia'}</p>
     </div>
   </div>
   <div class="hero-foot">
@@ -567,8 +567,8 @@ def footer_details(lang: str) -> str:
 <div class="footer-details">
   <p class="footer-address" id="footer-tagline">{location}</p>
   <div class="footer-contact">
-    <a href="tel:+61000000000">+61 0000 0000</a>
-    <a href="mailto:hello@example.com">hello@example.com</a>
+    <a href="tel:+61492951333">+61 492 951 333</a>
+    <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
   </div>
   <div class="footer-socials" aria-label="Social links">
     <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>

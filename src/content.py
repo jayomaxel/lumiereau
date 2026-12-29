@@ -223,7 +223,7 @@ CONTENT = {
         },
         # HOME
         "hero_tag": "From brand development to market growth, we put strategy into action.",
-        "hero_services": ("Brand development", "Market entry", "Integrated marketing"),
+        "hero_services": ("Brand growth", "Market entry", "Integrated marketing"),
         "hero_sub": "Melbourne · Australia & Asia",
         "hero_scroll": "Scroll to explore",
         "hero_pause": "Pause",
@@ -475,7 +475,7 @@ CONTENT = {
         },
         # HOME
         "hero_tag": "让品牌策略转化为市场增长。",
-        "hero_services": ("品牌发展", "市场进入", "整合营销"),
+        "hero_services": ("品牌增长", "市场进入", "整合营销"),
         "hero_sub": "墨尔本 · 澳洲与亚洲市场",
         "hero_scroll": "向下滚动",
         "hero_pause": "暂停",
