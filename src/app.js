@@ -266,8 +266,10 @@
       open = next;
       // Keep one media surface for the hero and directory.
       if (deck && backdrop) {
-        if (open) backdrop.appendChild(deck);
-        else hero.insertBefore(deck, hero.firstChild);
+        // On small screens keep the video mounted in the sticky hero.
+        // Moving a playing video between compositing layers can flash on iOS.
+        if (open && !window.matchMedia('(max-width: 760px)').matches) backdrop.appendChild(deck);
+        else if (!open && deck.parentElement !== hero) hero.insertBefore(deck, hero.firstChild);
       }
       lockUntil = Date.now() + (reduceMotion ? 120 : 850);
       document.body.classList.toggle('directory-open', open);

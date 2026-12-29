@@ -6204,3 +6204,16 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 @media (prefers-reduced-motion: reduce) {
   .work-overview .portfolio-track .portfolio-card img { transition: none; }
 }
+
+/* Keep the mobile video layer mounted while the directory fades over it. */
+@media (max-width: 760px) {
+  body[data-page="home"]:has(.hero > .hero-slides) .home-directory:not(.site-menu-directory) {
+    background: transparent;
+    transform: none;
+    transition: opacity .62s cubic-bezier(.22,.7,.22,1), visibility 0s .62s;
+  }
+  body[data-page="home"]:has(.hero > .hero-slides) .home-directory.is-open:not(.site-menu-directory) {
+    transform: none;
+    transition: opacity .62s cubic-bezier(.22,.7,.22,1), visibility 0s;
+  }
+}

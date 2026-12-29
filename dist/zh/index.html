@@ -6232,6 +6232,19 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 @media (prefers-reduced-motion: reduce) {
   .work-overview .portfolio-track .portfolio-card img { transition: none; }
 }
+
+/* Keep the mobile video layer mounted while the directory fades over it. */
+@media (max-width: 760px) {
+  body[data-page="home"]:has(.hero > .hero-slides) .home-directory:not(.site-menu-directory) {
+    background: transparent;
+    transform: none;
+    transition: opacity .62s cubic-bezier(.22,.7,.22,1), visibility 0s .62s;
+  }
+  body[data-page="home"]:has(.hero > .hero-slides) .home-directory.is-open:not(.site-menu-directory) {
+    transform: none;
+    transition: opacity .62s cubic-bezier(.22,.7,.22,1), visibility 0s;
+  }
+}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Lumière Australia", "url": "https://lumiereaustralia.com.au/", "logo": "https://lumiereaustralia.com.au/assets/logo-black.svg", "description": "立足墨尔本，服务澳洲与亚洲的消费与生活方式品牌。", "address": {"@type": "PostalAddress", "addressLocality": "Melbourne", "addressRegion": "VIC", "addressCountry": "AU"}, "areaServed": ["Australia", "Asia"]}</script>
 </head>
@@ -6595,8 +6608,10 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
       open = next;
       // Keep one media surface for the hero and directory.
       if (deck && backdrop) {
-        if (open) backdrop.appendChild(deck);
-        else hero.insertBefore(deck, hero.firstChild);
+        // On small screens keep the video mounted in the sticky hero.
+        // Moving a playing video between compositing layers can flash on iOS.
+        if (open && !window.matchMedia('(max-width: 760px)').matches) backdrop.appendChild(deck);
+        else if (!open && deck.parentElement !== hero) hero.insertBefore(deck, hero.firstChild);
       }
       lockUntil = Date.now() + (reduceMotion ? 120 : 850);
       document.body.classList.toggle('directory-open', open);
