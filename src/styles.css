@@ -6187,6 +6187,8 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 }
 
 @media (max-width: 520px) {
+  .hero-foot .hero-dots { gap: 3px; }
+  .hero-foot .hero-dots button { width: 10px; padding: 0; }
   .hero-foot button.hero-scroll-hint {
     display: block;
     top: auto;
