@@ -6207,6 +6207,15 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 
 /* Keep the mobile video layer mounted while the directory fades over it. */
 @media (max-width: 760px) {
+  body[data-page="home"]:has(.hero > .hero-slides) .hero-center,
+  body[data-page="home"]:has(.hero > .hero-slides) .hero-foot {
+    transition: opacity .3s ease;
+  }
+  body[data-page="home"].directory-open:has(.hero > .hero-slides) .hero-center,
+  body[data-page="home"].directory-open:has(.hero > .hero-slides) .hero-foot {
+    opacity: 0;
+    pointer-events: none;
+  }
   body[data-page="home"]:has(.hero > .hero-slides) .home-directory:not(.site-menu-directory) {
     background: transparent;
     transform: none;
