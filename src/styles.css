@@ -6191,10 +6191,10 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
   .hero-foot .hero-dots button { width: 10px; padding: 0; }
   .hero-foot button.hero-scroll-hint {
     display: block;
-    top: auto;
-    bottom: 0;
+    top: 50%;
+    bottom: auto;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     padding: 8px 0;
     font-size: 10px;
     letter-spacing: .08em;
