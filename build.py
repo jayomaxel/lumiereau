@@ -103,7 +103,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
             active = " is-active" if video_index == 0 else ""
             slides_html.append(
                 f'<div class="hero-slide{active}">'
-                f'<video muted loop playsinline webkit-playsinline{" autoplay" if video_index == 0 else ""} preload="metadata" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
+                f'<video muted loop playsinline webkit-playsinline{" autoplay" if video_index == 0 else ""} preload="{"auto" if video_index == 0 else "none"}" poster="{asset_fn("images/atmosphere-01-flower.jpg")}" aria-label="{video_alt}">'
                 f'<source src="{asset_fn("images/" + video_name)}" type="video/mp4">'
                 "</video></div>"
             )
@@ -620,6 +620,18 @@ def render_shell(
     # asset request cannot leave the production page partially styled.
     page_css = (SRC_DIR / "styles.css").read_text(encoding="utf-8")
     page_js = (SRC_DIR / "app.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    menu_media = ""
+    if page_key != "home":
+        slides = []
+        for name in ("hero-light-landscape.mp4", "hero-light-portrait.mp4"):
+            slides.append(
+                f'<div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" '
+                f'poster="{asset_fn("images/atmosphere-01-flower.jpg")}">'
+                f'<source src="{asset_fn("images/" + name)}" type="video/mp4"></video></div>'
+            )
+        for name, _, _ in HERO_SLIDES:
+            slides.append(f'<div class="hero-slide"><img data-src="{asset_fn("images/" + name)}" alt=""></div>')
+        menu_media = '<template id="menu-media-template"><div class="hero-slides">' + "".join(slides) + '</div></template>'
 
     json_ld = ""
     if page_key == "home":
@@ -733,6 +745,7 @@ def render_shell(
     </div>
   </footer>
 
+  {menu_media}
   <script>{page_js}</script>
 </body>
 </html>

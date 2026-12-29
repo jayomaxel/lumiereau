@@ -6155,62 +6155,34 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 .hero-slide:not(.is-active) img,
 .hero-slide:not(.is-active) video { animation-play-state: paused; }
 
-/* Page navigation opens in place, keeping the current page and scroll intact. */
-.site-menu-overlay {
-  position: fixed;
-  inset: 0;
+/* Use the homepage directory composition on every page. */
+.home-directory.site-menu-directory {
   z-index: 10000;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
   display: grid;
   place-items: center;
-  overflow: auto;
-  isolation: isolate;
+}
+.site-menu-directory .directory-backdrop {
   background: #28231e;
-  color: #fffaf2;
 }
-.site-menu-overlay::before {
-  content: "";
+.site-menu-directory .hero-slide img,
+.site-menu-directory .hero-slide video { filter: blur(18px); }
+.site-menu-directory .directory-inner > * {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.site-menu-directory-close {
   position: absolute;
-  inset: -24px;
-  z-index: -1;
-  background: linear-gradient(rgba(25,20,16,.48), rgba(25,20,16,.48)),
-    url("/assets/images/atmosphere-01-flower.jpg") center / cover;
-  filter: blur(18px);
-}
-.site-menu-overlay-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(28px, 6.5vh, 48px);
-  padding: 24px;
-}
-.site-menu-overlay .lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-}
-.site-menu-overlay .lang-switch a { color: #e0d7cb; }
-.site-menu-overlay .lang-switch a.is-active { color: white; border-bottom: 1px solid; }
-.site-menu-overlay-links {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(12px, 2.5vh, 25px);
-}
-.site-menu-overlay-links a {
-  font-family: var(--serif);
-  font-size: clamp(18px, 1.65vw, 27px);
-  line-height: 1.4;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
   color: #fffaf2;
-}
-.lang-zh .site-menu-overlay-links a { font-family: var(--zh-serif); }
-.site-menu-overlay-links a:hover,
-.site-menu-overlay-links a:focus-visible { color: white; }
-.site-menu-overlay-close {
-  position: absolute;
-  top: max(24px, env(safe-area-inset-top));
-  right: max(24px, env(safe-area-inset-right));
-  color: #fffaf2;
+  font-size: 26px;
+  font-weight: 300;
   padding: 8px 12px;
 }
 </style>
@@ -6296,6 +6268,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     </div>
   </footer>
 
+  <template id="menu-media-template"><div class="hero-slides"><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" poster="/assets/images/atmosphere-01-flower.jpg"><source src="/assets/images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" poster="/assets/images/atmosphere-01-flower.jpg"><source src="/assets/images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img data-src="/assets/images/atmosphere-01-flower.jpg" alt=""></div><div class="hero-slide"><img data-src="/assets/images/atmosphere-02-silk.jpg" alt=""></div><div class="hero-slide"><img data-src="/assets/images/atmosphere-03-veil.jpg" alt=""></div><div class="hero-slide"><img data-src="/assets/images/atmosphere-04-bokeh.jpg" alt=""></div><div class="hero-slide"><img data-src="/assets/images/atmosphere-05-figures.jpg" alt=""></div></div></template>
   <script>/* ==========================================================================
    Lumière Australia — Interactive Behaviors
    Progressive enhancement for multi-page static build (dist/) and single-file
@@ -6430,25 +6403,91 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', document.documentElement.lang.indexOf('zh') === 0 ? '导航' : 'Navigation');
+    overlay.className = 'home-directory is-open site-menu-directory site-menu-overlay';
+    var backdrop = document.createElement('div');
+    backdrop.className = 'directory-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    var template = qs('#menu-media-template');
+    var homeMedia = qs('.spa-view[data-page="home"] .hero-slides');
+    var media = template ? template.content.firstElementChild.cloneNode(true)
+      : homeMedia ? homeMedia.cloneNode(true) : null;
+    if (media) backdrop.appendChild(media);
+    var mediaTimer;
+    var mediaIndex = 0;
+    var mediaSlides = media ? qsa('.hero-slide', media) : [];
+    function showMedia(index) {
+      mediaIndex = index % mediaSlides.length;
+      mediaSlides.forEach(function (slide, i) {
+        var active = i === mediaIndex;
+        slide.classList.toggle('is-active', active);
+        var image = qs('img[data-src]', slide);
+        if (active && image) {
+          image.src = image.dataset.src;
+          image.removeAttribute('data-src');
+        }
+        var video = qs('video', slide);
+        if (!video) return;
+        if (active) {
+          video.muted = true;
+          var attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(function () {});
+        } else video.pause();
+      });
+    }
+    function scheduleMedia() {
+      clearTimeout(mediaTimer);
+      if (!mediaSlides.length || document.hidden || !overlay.isConnected) return;
+      mediaTimer = setTimeout(function () {
+        showMedia(mediaIndex + 1);
+        scheduleMedia();
+      }, qs('video', mediaSlides[mediaIndex]) ? 8000 : 5000);
+    }
+    overlay.appendChild(backdrop);
     var inner = document.createElement('div');
-    inner.className = 'site-menu-overlay-inner';
-    var language = qs('.lang-switch', header);
-    if (language) inner.appendChild(language.cloneNode(true));
+    inner.className = 'directory-inner';
+    var language = document.createElement('div');
+    language.className = 'directory-language';
+    language.setAttribute('role', 'group');
+    language.setAttribute('aria-label', document.documentElement.lang.indexOf('zh') === 0 ? '语言切换' : 'Language');
+    qsa('.lang-switch a', header).forEach(function (link, i) {
+      if (i) {
+        var separator = document.createElement('span');
+        separator.textContent = '/';
+        separator.setAttribute('aria-hidden', 'true');
+        language.appendChild(separator);
+      }
+      language.appendChild(link.cloneNode(true));
+    });
+    inner.appendChild(language);
     var nav = document.createElement('nav');
-    nav.className = 'site-menu-overlay-links';
+    nav.className = 'directory-links';
     qsa('.primary-nav a', header).forEach(function (link) {
-      nav.appendChild(link.cloneNode(true));
+      if (['/', '/zh/', '#/', '#/zh/'].includes(link.getAttribute('href'))) return;
+      var item = link.cloneNode(true);
+      item.className = 'directory-link';
+      nav.appendChild(item);
     });
     inner.appendChild(nav);
+    var services = document.createElement('p');
+    services.className = 'directory-services';
+    services.textContent = document.documentElement.lang.indexOf('zh') === 0
+      ? '品牌发展 · 市场进入 · 整合营销' : 'Brand development · Market entry · Integrated marketing';
+    inner.appendChild(services);
     overlay.appendChild(inner);
     var close = document.createElement('button');
     close.type = 'button';
-    close.className = 'site-menu-overlay-close';
-    close.textContent = toggle.dataset.closeLabel || 'Close';
+    close.className = 'site-menu-directory-close';
+    close.setAttribute('aria-label', toggle.dataset.closeLabel || 'Close');
+    close.textContent = '×';
     overlay.appendChild(close);
     var previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.body.appendChild(overlay);
+    if (mediaSlides.length) {
+      showMedia(0);
+      scheduleMedia();
+      document.addEventListener('visibilitychange', scheduleMedia);
+    }
     toggle.setAttribute('aria-expanded', 'true');
     function onKey(event) {
       if (event.key === 'Escape') overlay.closeMenu();
@@ -6461,6 +6500,9 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
       }
     }
     overlay.closeMenu = function () {
+      clearTimeout(mediaTimer);
+      document.removeEventListener('visibilitychange', scheduleMedia);
+      if (media) qsa('video', media).forEach(function (video) { video.pause(); });
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previousOverflow;
       toggle.setAttribute('aria-expanded', 'false');
@@ -7456,7 +7498,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         }
         if (current.getAttribute(name) !== value) current.setAttribute(name, value);
       });
-      if (current.matches('.lang-switch a, .hero-lang-switch a, [data-directory-lang]')) {
+      if (current.matches('.lang-switch a, .hero-lang-switch a, .site-menu-directory .directory-language a, [data-directory-lang]')) {
         current.classList.toggle('is-active', incoming.classList.contains('is-active'));
       }
       function meaningful(nodes) {
@@ -7553,16 +7595,25 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
           document.title = next.title;
           var overlay = qs('.site-menu-overlay');
           if (overlay) {
-            var menuLinks = qsa('.site-menu-overlay-links a', overlay);
-            var headerLinks = qsa('.primary-nav a', qs('#site-header'));
+            var menuLinks = qsa('.directory-links a', overlay);
+            var headerLinks = qsa('.primary-nav a', qs('#site-header')).filter(function (link) {
+              return !['/', '/zh/', '#/', '#/zh/'].includes(link.getAttribute('href'));
+            });
             menuLinks.forEach(function (link, i) {
               if (headerLinks[i]) translateNode(link, headerLinks[i], url);
             });
-            var menuLanguage = qs('.lang-switch', overlay);
+            var menuLanguage = qs('.directory-language', overlay);
             var headerLanguage = qs('.lang-switch', qs('#site-header'));
-            if (menuLanguage && headerLanguage) translateNode(menuLanguage, headerLanguage, url);
-            var close = qs('.site-menu-overlay-close', overlay);
-            if (close) close.textContent = qs('#menu-toggle').dataset.closeLabel;
+            if (menuLanguage && headerLanguage) {
+              qsa('a', menuLanguage).forEach(function (link, i) {
+                var source = qsa('a', headerLanguage)[i];
+                if (source) translateNode(link, source, url);
+              });
+            }
+            var close = qs('.site-menu-directory-close', overlay);
+            if (close) close.setAttribute('aria-label', qs('#menu-toggle').dataset.closeLabel);
+            var services = qs('.directory-services', overlay);
+            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '品牌发展 · 市场进入 · 整合营销' : 'Brand development · Market entry · Integrated marketing';
           }
           if (push) history.pushState({ lumiereLanguage: true }, '', url);
           function restorePosition() {
@@ -7576,7 +7627,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         }).then(function () { if (request === languageRequest) languageBusy = false; });
     }
     document.addEventListener('click', function (event) {
-      var link = event.target.closest('.lang-switch a, .hero-lang-switch a, [data-directory-lang]');
+      var link = event.target.closest('.lang-switch a, .hero-lang-switch a, .site-menu-directory .directory-language a, [data-directory-lang]');
       if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       event.stopImmediatePropagation();

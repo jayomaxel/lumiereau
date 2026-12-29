@@ -132,25 +132,91 @@
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', document.documentElement.lang.indexOf('zh') === 0 ? '导航' : 'Navigation');
+    overlay.className = 'home-directory is-open site-menu-directory site-menu-overlay';
+    var backdrop = document.createElement('div');
+    backdrop.className = 'directory-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    var template = qs('#menu-media-template');
+    var homeMedia = qs('.spa-view[data-page="home"] .hero-slides');
+    var media = template ? template.content.firstElementChild.cloneNode(true)
+      : homeMedia ? homeMedia.cloneNode(true) : null;
+    if (media) backdrop.appendChild(media);
+    var mediaTimer;
+    var mediaIndex = 0;
+    var mediaSlides = media ? qsa('.hero-slide', media) : [];
+    function showMedia(index) {
+      mediaIndex = index % mediaSlides.length;
+      mediaSlides.forEach(function (slide, i) {
+        var active = i === mediaIndex;
+        slide.classList.toggle('is-active', active);
+        var image = qs('img[data-src]', slide);
+        if (active && image) {
+          image.src = image.dataset.src;
+          image.removeAttribute('data-src');
+        }
+        var video = qs('video', slide);
+        if (!video) return;
+        if (active) {
+          video.muted = true;
+          var attempt = video.play();
+          if (attempt && attempt.catch) attempt.catch(function () {});
+        } else video.pause();
+      });
+    }
+    function scheduleMedia() {
+      clearTimeout(mediaTimer);
+      if (!mediaSlides.length || document.hidden || !overlay.isConnected) return;
+      mediaTimer = setTimeout(function () {
+        showMedia(mediaIndex + 1);
+        scheduleMedia();
+      }, qs('video', mediaSlides[mediaIndex]) ? 8000 : 5000);
+    }
+    overlay.appendChild(backdrop);
     var inner = document.createElement('div');
-    inner.className = 'site-menu-overlay-inner';
-    var language = qs('.lang-switch', header);
-    if (language) inner.appendChild(language.cloneNode(true));
+    inner.className = 'directory-inner';
+    var language = document.createElement('div');
+    language.className = 'directory-language';
+    language.setAttribute('role', 'group');
+    language.setAttribute('aria-label', document.documentElement.lang.indexOf('zh') === 0 ? '语言切换' : 'Language');
+    qsa('.lang-switch a', header).forEach(function (link, i) {
+      if (i) {
+        var separator = document.createElement('span');
+        separator.textContent = '/';
+        separator.setAttribute('aria-hidden', 'true');
+        language.appendChild(separator);
+      }
+      language.appendChild(link.cloneNode(true));
+    });
+    inner.appendChild(language);
     var nav = document.createElement('nav');
-    nav.className = 'site-menu-overlay-links';
+    nav.className = 'directory-links';
     qsa('.primary-nav a', header).forEach(function (link) {
-      nav.appendChild(link.cloneNode(true));
+      if (['/', '/zh/', '#/', '#/zh/'].includes(link.getAttribute('href'))) return;
+      var item = link.cloneNode(true);
+      item.className = 'directory-link';
+      nav.appendChild(item);
     });
     inner.appendChild(nav);
+    var services = document.createElement('p');
+    services.className = 'directory-services';
+    services.textContent = document.documentElement.lang.indexOf('zh') === 0
+      ? '品牌发展 · 市场进入 · 整合营销' : 'Brand development · Market entry · Integrated marketing';
+    inner.appendChild(services);
     overlay.appendChild(inner);
     var close = document.createElement('button');
     close.type = 'button';
-    close.className = 'site-menu-overlay-close';
-    close.textContent = toggle.dataset.closeLabel || 'Close';
+    close.className = 'site-menu-directory-close';
+    close.setAttribute('aria-label', toggle.dataset.closeLabel || 'Close');
+    close.textContent = '×';
     overlay.appendChild(close);
     var previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.body.appendChild(overlay);
+    if (mediaSlides.length) {
+      showMedia(0);
+      scheduleMedia();
+      document.addEventListener('visibilitychange', scheduleMedia);
+    }
     toggle.setAttribute('aria-expanded', 'true');
     function onKey(event) {
       if (event.key === 'Escape') overlay.closeMenu();
@@ -163,6 +229,9 @@
       }
     }
     overlay.closeMenu = function () {
+      clearTimeout(mediaTimer);
+      document.removeEventListener('visibilitychange', scheduleMedia);
+      if (media) qsa('video', media).forEach(function (video) { video.pause(); });
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = previousOverflow;
       toggle.setAttribute('aria-expanded', 'false');
@@ -1158,7 +1227,7 @@
         }
         if (current.getAttribute(name) !== value) current.setAttribute(name, value);
       });
-      if (current.matches('.lang-switch a, .hero-lang-switch a, [data-directory-lang]')) {
+      if (current.matches('.lang-switch a, .hero-lang-switch a, .site-menu-directory .directory-language a, [data-directory-lang]')) {
         current.classList.toggle('is-active', incoming.classList.contains('is-active'));
       }
       function meaningful(nodes) {
@@ -1255,16 +1324,25 @@
           document.title = next.title;
           var overlay = qs('.site-menu-overlay');
           if (overlay) {
-            var menuLinks = qsa('.site-menu-overlay-links a', overlay);
-            var headerLinks = qsa('.primary-nav a', qs('#site-header'));
+            var menuLinks = qsa('.directory-links a', overlay);
+            var headerLinks = qsa('.primary-nav a', qs('#site-header')).filter(function (link) {
+              return !['/', '/zh/', '#/', '#/zh/'].includes(link.getAttribute('href'));
+            });
             menuLinks.forEach(function (link, i) {
               if (headerLinks[i]) translateNode(link, headerLinks[i], url);
             });
-            var menuLanguage = qs('.lang-switch', overlay);
+            var menuLanguage = qs('.directory-language', overlay);
             var headerLanguage = qs('.lang-switch', qs('#site-header'));
-            if (menuLanguage && headerLanguage) translateNode(menuLanguage, headerLanguage, url);
-            var close = qs('.site-menu-overlay-close', overlay);
-            if (close) close.textContent = qs('#menu-toggle').dataset.closeLabel;
+            if (menuLanguage && headerLanguage) {
+              qsa('a', menuLanguage).forEach(function (link, i) {
+                var source = qsa('a', headerLanguage)[i];
+                if (source) translateNode(link, source, url);
+              });
+            }
+            var close = qs('.site-menu-directory-close', overlay);
+            if (close) close.setAttribute('aria-label', qs('#menu-toggle').dataset.closeLabel);
+            var services = qs('.directory-services', overlay);
+            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '品牌发展 · 市场进入 · 整合营销' : 'Brand development · Market entry · Integrated marketing';
           }
           if (push) history.pushState({ lumiereLanguage: true }, '', url);
           function restorePosition() {
@@ -1278,7 +1356,7 @@
         }).then(function () { if (request === languageRequest) languageBusy = false; });
     }
     document.addEventListener('click', function (event) {
-      var link = event.target.closest('.lang-switch a, .hero-lang-switch a, [data-directory-lang]');
+      var link = event.target.closest('.lang-switch a, .hero-lang-switch a, .site-menu-directory .directory-language a, [data-directory-lang]');
       if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       event.stopImmediatePropagation();
