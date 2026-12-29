@@ -6482,7 +6482,24 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         var video = qs('video', slide);
         if (!video) return;
         if (active) {
+          video.defaultMuted = true;
           video.muted = true;
+          video.playsInline = true;
+          video.setAttribute('playsinline', '');
+          video.setAttribute('webkit-playsinline', '');
+          // WebKit can leave a video cloned from a template at readyState 0
+          // without selecting its <source>. Assign the URL to the video and
+          // explicitly start loading on first use.
+          if (!video.dataset.menuLoaded) {
+            var source = qs('source', video);
+            var url = video.getAttribute('src') || (source && source.getAttribute('src'));
+            if (url) {
+              video.preload = 'auto';
+              video.src = url;
+              video.dataset.menuLoaded = '1';
+              video.load();
+            }
+          }
           var attempt = video.play();
           if (attempt && attempt.catch) attempt.catch(function () {});
         } else video.pause();
