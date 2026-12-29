@@ -353,7 +353,7 @@ def render_services(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     <div class="services-list">{''.join(sections)}</div>
     <div class="editorial-service-visuals">{''.join(visuals)}</div>
   </div>
-  <div class="services-editorial-end"><a class="tlink" href="{escape(href_fn(route_path("contact", lang)))}">{escape(t["svc_cta"])} <span aria-hidden="true">→</span></a></div>
+  <div class="services-editorial-end"><a class="tlink" href="{escape(href_fn(route_path("work", lang)))}">{"我们的合作案例" if lang == "zh" else "Our selected work"} <span aria-hidden="true">→</span></a></div>
 </div></div>
 """
 
