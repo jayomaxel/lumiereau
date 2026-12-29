@@ -6185,6 +6185,51 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
   font-weight: 300;
   padding: 8px 12px;
 }
+
+/* Touch gallery: stable slots let the selected image expand during a swipe. */
+@media (max-width: 760px) {
+  .work-overview .portfolio-track {
+    --touch-card: min(72vw, 360px);
+    height: calc(var(--touch-card) * 1.32 + 24px);
+    padding: 12px 2px;
+    align-items: flex-end;
+  }
+  .work-overview .portfolio-track .portfolio-card,
+  .work-overview .portfolio-track .portfolio-card.is-active {
+    flex: 0 0 var(--touch-card);
+    height: calc(var(--touch-card) * 1.32);
+  }
+  .work-overview .portfolio-track .portfolio-card img {
+    inset: auto auto 0 10%;
+    width: 80%;
+    height: 78%;
+    opacity: .65;
+    transition: width .4s ease, height .4s ease, left .4s ease, opacity .3s ease;
+  }
+  .work-overview .portfolio-track .portfolio-card.is-active img {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-foot button.hero-scroll-hint {
+    display: block;
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 0;
+    font-size: 10px;
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-overview .portfolio-track .portfolio-card img { transition: none; }
+}
 </style>
 </head>
 <body class="lang-en" data-page="case">
@@ -7147,6 +7192,40 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         cards.forEach(function (item) { item.classList.toggle('is-active', item === card); });
       }
       select(cards[0]);
+      // Touch users have no hover. Select the card nearest the centre as the
+      // rail scrolls, and let the selected card open its case on tap.
+      var touchFrame = 0;
+      function touchRail() {
+        return window.matchMedia('(max-width: 760px)').matches;
+      }
+      function selectVisibleCard() {
+        touchFrame = 0;
+        if (!touchRail()) return;
+        var rail = track.getBoundingClientRect();
+        var centre = rail.left + rail.width / 2;
+        var nearest = cards[0], distance = Infinity;
+        cards.forEach(function (card) {
+          var rect = card.getBoundingClientRect();
+          var d = Math.abs(rect.left + rect.width / 2 - centre);
+          if (d < distance) { distance = d; nearest = card; }
+        });
+        select(nearest);
+      }
+      track.addEventListener('scroll', function () {
+        if (touchRail() && !touchFrame) touchFrame = requestAnimationFrame(selectVisibleCard);
+      }, { passive: true });
+      track.addEventListener('click', function (event) {
+        if (!touchRail()) return;
+        var card = event.target.closest('.portfolio-card');
+        if (!card || card.classList.contains('is-active')) return;
+        event.preventDefault();
+        select(card);
+        var rail = track.getBoundingClientRect(), rect = card.getBoundingClientRect();
+        track.scrollTo({
+          left: track.scrollLeft + rect.left - rail.left - (rail.width - rect.width) / 2,
+          behavior: reduceMotion ? 'instant' : 'smooth'
+        });
+      });
       function stop() {
         pointerX = null;
         target = track.scrollLeft;

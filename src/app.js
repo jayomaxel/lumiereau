@@ -876,6 +876,40 @@
         cards.forEach(function (item) { item.classList.toggle('is-active', item === card); });
       }
       select(cards[0]);
+      // Touch users have no hover. Select the card nearest the centre as the
+      // rail scrolls, and let the selected card open its case on tap.
+      var touchFrame = 0;
+      function touchRail() {
+        return window.matchMedia('(max-width: 760px)').matches;
+      }
+      function selectVisibleCard() {
+        touchFrame = 0;
+        if (!touchRail()) return;
+        var rail = track.getBoundingClientRect();
+        var centre = rail.left + rail.width / 2;
+        var nearest = cards[0], distance = Infinity;
+        cards.forEach(function (card) {
+          var rect = card.getBoundingClientRect();
+          var d = Math.abs(rect.left + rect.width / 2 - centre);
+          if (d < distance) { distance = d; nearest = card; }
+        });
+        select(nearest);
+      }
+      track.addEventListener('scroll', function () {
+        if (touchRail() && !touchFrame) touchFrame = requestAnimationFrame(selectVisibleCard);
+      }, { passive: true });
+      track.addEventListener('click', function (event) {
+        if (!touchRail()) return;
+        var card = event.target.closest('.portfolio-card');
+        if (!card || card.classList.contains('is-active')) return;
+        event.preventDefault();
+        select(card);
+        var rail = track.getBoundingClientRect(), rect = card.getBoundingClientRect();
+        track.scrollTo({
+          left: track.scrollLeft + rect.left - rail.left - (rail.width - rect.width) / 2,
+          behavior: reduceMotion ? 'instant' : 'smooth'
+        });
+      });
       function stop() {
         pointerX = null;
         target = track.scrollLeft;
