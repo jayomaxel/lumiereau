@@ -6593,7 +6593,7 @@ footer.site-footer .footer-navigation {
 
 /* Preserve faces and subjects as gallery cards change aspect ratio. */
 .work-overview .portfolio-track .portfolio-card[data-project="busana-studios"] img {
-  object-position: center top;
+  object-position: center 20%;
 }
 .work-overview .portfolio-track .portfolio-card[data-project="chantmily"] img {
   object-position: center 35%;
