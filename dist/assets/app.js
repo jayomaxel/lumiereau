@@ -1054,6 +1054,8 @@
       var email = (qs('[name="email"]', form).value || '').trim();
       var company = (qs('[name="company"]', form).value || '').trim();
       var website = (qs('[name="website"]', form).value || '').trim();
+      var phoneEl = qs('[name="phone"]', form);
+      var phone = phoneEl ? (phoneEl.value || '').trim() : '';
       var message = (qs('[name="message"]', form).value || '').trim();
       var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -1078,6 +1080,7 @@
           email: email,
           company: company,
           website: website,
+          phone: phone,
           message: message,
           _replyto: email,
           _subject: 'New Website Enquiry — Lumière Australia',

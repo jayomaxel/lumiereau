@@ -15,12 +15,12 @@
   <meta property="og:description" content="以品牌定位为起点，统筹产品规划与渠道增长。">
   <meta property="og:url" content="https://lumiereaustralia.com.au/zh/selected-work/chantmily/">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="https://lumiereaustralia.com.au/assets/images/atmosphere-01-flower.jpg">
+  <meta property="og:image" content="https://lumiereaustralia.com.au/assets/images/chantmily-cover.webp">
   <meta property="og:image:alt" content="Chantmily — Lumière Australia">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chantmily — 合作案例 — Lumière Australia">
   <meta name="twitter:description" content="以品牌定位为起点，统筹产品规划与渠道增长。">
-  <meta name="twitter:image" content="https://lumiereaustralia.com.au/assets/images/atmosphere-01-flower.jpg">
+  <meta name="twitter:image" content="https://lumiereaustralia.com.au/assets/images/chantmily-cover.webp">
   <meta name="theme-color" content="#faf8f4">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6312,8 +6312,6 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     font-size: clamp(10px, 2.5vw, 14px);
   }
 }
-/* Busana cover already contains its centred wordmark. */
-.work-overview .portfolio-card[data-project="busana-studios"] span { display: none; }
 
 /* Shared editorial layout for every project. */
 .work-overview .portfolio-panel .portfolio-panel-image {
@@ -6421,6 +6419,196 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 @media (min-width: 481px) {
   footer.site-footer .footer-main { min-height: clamp(280px, 38vh, 380px); }
 }
+
+/* Service category and editorial subheading */
+.service-category {
+  display: block;
+  font-family: var(--sans, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .09em;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.service-tagline {
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+/* Contact: full-width editorial image and direct enquiry layout */
+.contact-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  border: 0;
+  background: #39362e;
+}
+.contact-hero-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  z-index: -1;
+}
+.contact-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(24,22,18,.64), rgba(24,22,18,.25)), linear-gradient(0deg, rgba(24,22,18,.38), transparent 75%);
+}
+.contact-hero-grid {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(350px, 54vh, 650px);
+  padding-top: 140px;
+  padding-bottom: clamp(36px, 5vw, 78px);
+}
+.contact-hero h1, body.lang-zh .contact-hero h1 {
+  color: #faf7f0;
+  max-width: 24ch;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(32px, 4.3vw, 68px);
+  line-height: 1.16;
+}
+body.lang-zh .contact-hero h1 { font-size: clamp(28px, 3.3vw, 52px); line-height: 1.35; }
+.contact-form-section { padding: clamp(46px, 6vw, 100px) 0 clamp(64px, 8vw, 120px); }
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 140px); }
+.contact-direct { display: grid; grid-template-columns: minmax(70px, .35fr) minmax(0, 1fr); gap: 16px; }
+.contact-direct h2 {
+  font-family: var(--sans, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 5px 0 0;
+}
+.contact-direct-links { display: grid; gap: 5px; }
+.contact-direct-links a { font-size: clamp(16px, 1.65vw, 25px); line-height: 1.4; overflow-wrap: anywhere; }
+.contact-direct-links a:hover { color: var(--clay); }
+.contact-grid .enquiry-form { max-width: none; margin: 0; gap: 24px; }
+.contact-grid .form-row-two { grid-template-columns: 1fr; gap: 24px; }
+.footer-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px clamp(20px, 3vw, 48px);
+  padding: 20px 0;
+  border-top: 1px solid rgba(250,248,244,.16);
+}
+.footer-navigation a { font-size: 14px; color: #d2cbc0; text-decoration: none; }
+.footer-navigation a:hover, .footer-navigation a[aria-current="page"] { color: #fff; }
+footer.site-footer .footer-bottom { margin-top: 0; }
+@media (max-width: 760px) {
+  .contact-hero-grid { min-height: 340px; padding-top: 110px; padding-bottom: 32px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .contact-direct { grid-template-columns: 1fr; gap: 8px; }
+  .footer-navigation { justify-content: flex-start; }
+}
+body.lang-zh .contact-hero h1 { max-width: min(22em, 100%); }
+.contact-hero h1 { max-width: min(30ch, 100%); }
+
+/* Explicit placement prevents legacy brand spans from pushing social links onto another row. */
+@media (min-width: 761px) {
+  footer.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
+    grid-template-rows: auto;
+    align-content: center;
+    align-items: center;
+    gap: clamp(12px, 2vw, 36px);
+    min-height: clamp(170px, 26vh, 260px);
+  }
+  footer.site-footer .footer-main .footer-brand { grid-area: 1 / 1 / 2 / 2; justify-self: start; }
+  footer.site-footer .footer-main .footer-address { grid-area: 1 / 2 / 2 / 3; justify-self: center; }
+  footer.site-footer .footer-main .footer-contact {
+    grid-area: 1 / 3 / 2 / 4; justify-self: center; min-width: 0;
+  }
+  footer.site-footer .footer-main .footer-socials {
+    grid-area: 1 / 4 / 2 / 5; justify-self: end; gap: clamp(10px, 1.4vw, 20px);
+  }
+  footer.site-footer .footer-contact a { overflow-wrap: anywhere; }
+}
+
+@media (min-width: 481px) and (max-width: 760px) {
+  footer.site-footer .footer-main .footer-brand,
+  footer.site-footer .footer-main .footer-address,
+  footer.site-footer .footer-main .footer-contact,
+  footer.site-footer .footer-main .footer-socials { min-width: 0; }
+  footer.site-footer .footer-contact a { overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  footer.site-footer .footer-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 0;
+  }
+  footer.site-footer .footer-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+  }
+  footer.site-footer .footer-contact { align-items: flex-start; text-align: left; }
+  footer.site-footer .footer-contact a { overflow-wrap: anywhere; }
+}
+
+.contact-hero-copy { width: 100%; }
+.contact-hero-copy h1, body.lang-zh .contact-hero-copy h1 {
+  font-size: clamp(42px, 5.5vw, 84px);
+  line-height: 1.15;
+  max-width: none;
+}
+.contact-hero-subtitle {
+  margin: 18px 0 0;
+  color: #eee9df;
+  font-size: clamp(15px, 1.3vw, 20px);
+  line-height: 1.65;
+  max-width: 70ch;
+}
+body.lang-zh .contact-hero-subtitle { max-width: 48em; }
+
+/* Keep navigation centred at every width and compact the small-screen footer. */
+footer.site-footer .footer-navigation {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+@media (max-width: 950px) {
+  footer.site-footer { padding: 14px 0 16px; }
+  footer.site-footer .footer-main {
+    min-height: 0;
+    padding-block: clamp(22px, 4vw, 38px);
+  }
+  footer.site-footer .footer-navigation {
+    padding-block: 14px;
+    gap: 10px clamp(14px, 3vw, 28px);
+  }
+  footer.site-footer .footer-bottom {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+  .contact-form-section { padding-bottom: clamp(36px, 6vw, 60px); }
+}
+@media (max-width: 480px) {
+  footer.site-footer .footer-main { align-items: center; text-align: center; }
+  footer.site-footer .footer-details,
+  footer.site-footer .footer-contact { align-items: center; text-align: center; }
+  footer.site-footer .footer-navigation { column-gap: 16px; }
+}
+
+.contact-direct .contact-socials { grid-column: 2; margin-top: 14px; }
+.contact-socials .footer-socials { justify-content: flex-start; gap: 16px; }
+.contact-socials .footer-socials a { color: var(--ink-soft); }
+.contact-socials .footer-socials a:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .contact-direct .contact-socials { grid-column: 1; margin-top: 8px; }
+}
 </style>
 </head>
 <body class="lang-zh" data-page="case">
@@ -6451,7 +6639,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 <article class="chantmily-editorial">
   <header class="chantmily-cover wrap">
     <figure class="chantmily-cover-image">
-      <img src="/assets/images/atmosphere-01-flower.jpg" alt="" loading="eager">
+      <img src="/assets/images/chantmily-cover.webp" alt="" loading="eager">
       <figcaption>氛围示意</figcaption>
     </figure>
     <a class="case-back" href="/zh/selected-work/"><span aria-hidden="true">←</span> 返回合作案例</a>
@@ -6463,7 +6651,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
       </div>
     </div>
   </header>
-  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目背景</h2><p>围绕 Chantmily 的国际发展方向，我们将品牌定位与商业规划结合起来，梳理品牌在不同市场中的表达方式，并探索能够支持长期增长的零售合作与渠道机会。</p></div><figure class="chantmily-figure"><img src="/assets/images/atmosphere-03-veil.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>建立清晰的品牌基础</h2><p>明确目标客群、品牌主张与品类定位，为产品沟通及后续商业决策建立一致的依据。</p></div><figure class="chantmily-figure"><img src="/assets/images/atmosphere-04-bokeh.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>跨市场增长规划</h2><p>结合不同市场的渠道机会，规划零售合作与整合营销方向，支持品牌从孵化走向商业化。</p></div><figure class="chantmily-figure"><img src="/assets/images/atmosphere-05-figures.jpg" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
+  <div class="chantmily-chapters wrap"><section class="chantmily-chapter"><div class="chantmily-copy"><h2>项目背景</h2><p>围绕 Chantmily 的国际发展方向，我们将品牌定位与商业规划结合起来，梳理品牌在不同市场中的表达方式，并探索能够支持长期增长的零售合作与渠道机会。</p></div><figure class="chantmily-figure"><img src="/assets/images/chantmily-event.webp" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>建立清晰的品牌基础</h2><p>明确目标客群、品牌主张与品类定位，为产品沟通及后续商业决策建立一致的依据。</p></div><figure class="chantmily-figure"><img src="/assets/images/chantmily-event.webp" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section><section class="chantmily-chapter"><div class="chantmily-copy"><h2>跨市场增长规划</h2><p>结合不同市场的渠道机会，规划零售合作与整合营销方向，支持品牌从孵化走向商业化。</p></div><figure class="chantmily-figure"><img src="/assets/images/chantmily-event.webp" alt="" loading="lazy"><figcaption>氛围示意</figcaption></figure></section>
     <p class="chantmily-draft">项目介绍草稿 · 待项目团队核实</p>
   </div>
 </article>
@@ -6488,14 +6676,17 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     <a href="tel:+61492951333">+61 492 951 333</a>
     <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
   </div>
+
   <div class="footer-socials" aria-label="Social links">
     <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3v12H4zM5.5 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM10 9h3v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.2 2 4.2 5.4V21h-3v-6.1c0-1.9-.4-3.2-2.3-3.2-2 0-2.7 1.5-2.7 3.4V21h-3z"/></svg></a>
     <a href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3C5 3 1.5 6.2 1.5 10c0 2.3 1.3 4.3 3.5 5.6L4 19l3.6-2.1c.8.2 1.5.3 2.4.3h.7a6.8 6.8 0 0 1-.5-2.5c0-4.2 4-7.4 8.6-7.4C17.4 4.7 14 3 10 3z"/><path d="M17 8.5c-3.8 0-6.7 2.7-6.7 6s2.9 5.9 6.7 5.9l1.7-.2 2.8 1.5-.7-2.5c1.6-1.1 2.5-2.7 2.5-4.7 0-3.3-2.8-6-6.3-6z"/></svg></a>
   </div>
+
 </div>
 
       </div>
+      <nav class="footer-navigation" aria-label="页面导航"><a href="/zh/">首页</a><a href="/zh/about/">关于我们</a><a href="/zh/services/">服务</a><a href="/zh/selected-work/" aria-current="page">合作案例</a><a href="/zh/contact/">联系我们</a></nav>
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia</span>
 
@@ -7561,6 +7752,8 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
       var email = (qs('[name="email"]', form).value || '').trim();
       var company = (qs('[name="company"]', form).value || '').trim();
       var website = (qs('[name="website"]', form).value || '').trim();
+      var phoneEl = qs('[name="phone"]', form);
+      var phone = phoneEl ? (phoneEl.value || '').trim() : '';
       var message = (qs('[name="message"]', form).value || '').trim();
       var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -7585,6 +7778,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
           email: email,
           company: company,
           website: website,
+          phone: phone,
           message: message,
           _replyto: email,
           _subject: 'New Website Enquiry — Lumière Australia',

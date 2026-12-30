@@ -59,7 +59,7 @@ BRANDS = [
         "slug": "busana-studios",
         "name": "Busana Studios",
         "font_class": "f-serif",
-        "image": "busana-cover.jpg",
+        "image": "busana-cover-clean.webp",
         "detail_image": "busana-project.jpg",
         "en": {
             "scope": "Australia market entry",
@@ -88,7 +88,8 @@ BRANDS = [
         "slug": "chantmily",
         "name": "Chantmily",
         "font_class": "f-serif",
-        "image": "atmosphere-01-flower.jpg",
+        "image": "chantmily-cover.webp",
+        "detail_image": "chantmily-event.webp",
         "en": {
             "scope": "Brand incubation & growth",
             "tags": ["Positioning", "Product & offer", "Channel roadmap"],
@@ -116,7 +117,8 @@ BRANDS = [
         "slug": "bowwloo",
         "name": "Bowwloo",
         "font_class": "f-serif",
-        "image": "atmosphere-03-veil.jpg",
+        "image": "bowwloo-cover.jpg",
+        "detail_image": "bowwloo-editorial.webp",
         "en": {
             "scope": "Creator campaigns & PR",
             "tags": ["Creator fit", "Content briefs", "Instagram & RedNote"],
@@ -144,11 +146,12 @@ BRANDS = [
         "slug": "amo-lumie",
         "name": "Amo Lumie",
         "font_class": "f-serif",
-        "image": "atmosphere-04-bokeh.jpg",
+        "image": "amo-lumie-candle.jpg",
+        "detail_image": "amo-lumie-editorial.webp",
         "en": {
-            "scope": "Integrated marketing",
-            "tags": ["Customer journey", "Channel sync", "Local touchpoints"],
-            "summary": "Online and on-site, around one goal.",
+            "scope": "Brand Strategy & Commercial Development",
+            "tags": ["Brand positioning", "Market intelligence", "Commercial priorities"],
+            "summary": "Shaping a stronger commercial direction for a lifestyle fragrance brand.",
             "quad": [
                 ("Context", "A consumer brand ready to reach customers across both online channels and local in-person touchpoints."),
                 ("Challenge", "Keeping digital campaigns, content and local activations pulling in the same direction instead of running in silos."),
@@ -157,9 +160,9 @@ BRANDS = [
             ],
         },
         "zh": {
-            "scope": "整合营销与本地执行",
-            "tags": ["顾客转化路径", "线上线下安排", "活动跟进衡量"],
-            "summary": "将快闪、零售与社交媒体纳入统一的营销计划。",
+            "scope": "品牌战略与商业发展",
+            "tags": ["品牌定位", "市场洞察", "商业优先事项"],
+            "summary": "为生活方式香氛品牌建立更清晰的商业发展方向。",
             "quad": [
                 ("项目背景", "品牌希望在线上渠道与本地线下场景中建立连贯的顾客体验。"),
                 ("核心挑战", "协调社交媒体、数字推广与线下活动，使各触点围绕同一目标推进。"),
@@ -172,7 +175,8 @@ BRANDS = [
         "slug": "ilailai",
         "name": "ilailai",
         "font_class": "f-serif",
-        "image": "atmosphere-05-figures.jpg",
+        "image": "ilailai-cover.jpg",
+        "detail_image": "ilailai-event.webp",
         "en": {"scope": "International market exploration", "summary": "Exploring Australian market opportunities.", "tags": [], "quad": []},
         "zh": {"scope": "国际市场探索", "summary": "探索童装品牌在澳洲的发展机会。", "tags": [], "quad": []},
     },
@@ -331,34 +335,10 @@ CONTENT = {
         "svc_h1": "Our Services",
         "svc_intro": "Four areas of expertise, available individually or together to suit the scope of a project.",
         "services": [
-            {
-                "num": "01",
-                "id": "market-entry",
-                "title": "Australia Market Entry Feasibility",
-                "body": "For teams considering Australia, we assess demand, competitors, pricing and channels, then shape a focused pilot to test the opportunity.",
-                "tags": ["Demand & category", "Competitors & pricing", "Channel shortlist", "First pilot design"],
-            },
-            {
-                "num": "02",
-                "id": "brand-incubation",
-                "title": "Brand Incubation & Growth",
-                "body": "For emerging and growing brands, we connect positioning, product offers and sales channels in a practical launch or growth roadmap.",
-                "tags": ["Positioning", "Product & offer design", "Sales channels", "Growth milestones"],
-            },
-            {
-                "num": "03",
-                "id": "integrated-marketing",
-                "title": "Integrated Marketing & Local Activation",
-                "body": "We bring pop-ups, trade shows, retail activations and digital campaigns together around a shared objective, from the customer experience to follow-up.",
-                "tags": ["Pop-ups & trade shows", "Retail activations", "Digital campaigns", "Follow-up & review"],
-            },
-            {
-                "num": "04",
-                "id": "creator-campaigns",
-                "title": "KOL/KOC, Influencer PR & Campaigns",
-                "body": "We match creators to your audience and campaign goals on Instagram and Xiaohongshu, with clear briefs, delivery schedules and evaluation criteria.",
-                "tags": ["Creator matching", "Content briefs", "Instagram & Xiaohongshu", "Deliverables & measures"],
-            },
+            {'num': '01', 'id': 'market-entry', 'title': 'Business & Growth Advisory', 'kicker': 'COMMERCIAL STRATEGY', 'tagline': 'Build a stronger commercial foundation.', 'body': 'We help founders and business leaders clarify their commercial priorities, evaluate growth opportunities and develop practical strategies for sustainable business development.', 'tags': ['Business Model Development', 'Commercial Feasibility', 'Growth Strategy', 'Pricing & Margin Analysis', 'Annual Business Planning', 'Strategic Advisory']},
+            {'num': '02', 'id': 'brand-incubation', 'title': 'Market Entry & Development', 'kicker': 'MARKET EXPANSION', 'tagline': 'Enter new markets with greater clarity.', 'body': 'From market feasibility to local commercialisation, we help international brands identify viable opportunities and develop market entry strategies grounded in local consumer and retail realities.', 'tags': ['Market Feasibility', 'Go-to-Market Strategy', 'Consumer & Competitor Research', 'Retail & Distribution Strategy', 'Market Localisation', 'Market Representation']},
+            {'num': '03', 'id': 'integrated-marketing', 'title': 'Brand Development & Integrated Growth', 'kicker': 'BRAND & MARKETING', 'tagline': 'Connect brand building with commercial outcomes.', 'body': 'We translate strategic direction into coordinated marketing initiatives, connecting brand development, customer acquisition, retail experiences and retention.', 'tags': ['Brand Positioning', 'Integrated Marketing Strategy', 'Digital & Performance Marketing', 'Influencer Marketing & PR', 'Retail Activation & Events', 'Customer Journey & Retention']},
+            {'num': '04', 'id': 'creator-campaigns', 'title': 'Business & Market Intelligence', 'kicker': 'INTELLIGENCE', 'tagline': 'Turn information into better business decisions.', 'body': 'We combine market research, performance analysis and AI-assisted intelligence to identify opportunities, evaluate business performance and support informed decision-making.', 'tags': ['Market Intelligence', 'Performance Analysis', 'Consumer Insights', 'Competitive Intelligence', 'Growth Diagnostics', 'AI-assisted Business Research']},
         ],
         "svc_cta": "Discuss the right scope",
         # SELECTED WORK
@@ -398,9 +378,9 @@ CONTENT = {
         # CONTACT
         "contact_kicker": "Project Enquiries",
         "contact_stage_eyebrow": "Melbourne · Australia & Asia",
-        "contact_h1": "Tell us about your project.",
+        "contact_h1": "Contact Us",
         "contact_btn": "Contact",
-        "contact_body": "Send us a short note about your goals and requirements. We’ll suggest an approach and delivery plan suited to your project.",
+        "contact_body": "Tell us briefly about your project and goals. We’ll suggest an approach and delivery plan suited to your needs.",
         "contact_loc": "Melbourne, Australia. Enquiries in English or Chinese.",
         "form_fields": {
             "name": "Name",
@@ -583,34 +563,10 @@ CONTENT = {
         "svc_h1": "我们的服务",
         "svc_intro": "四项服务可独立开展，也可根据项目目标组合协作。",
         "services": [
-            {
-                "num": "01",
-                "id": "market-entry",
-                "title": "澳洲市场进入评估",
-                "body": "面向正在评估澳洲市场的团队。我们梳理需求、竞品、定价与渠道，判断进入机会，并设计小范围试点来验证关键假设。",
-                "tags": ["需求与品类梳理", "竞品与定价对照", "渠道选择", "首轮验证方案"],
-            },
-            {
-                "num": "02",
-                "id": "brand-incubation",
-                "title": "品牌孵化与增长",
-                "body": "为初创及成长型品牌梳理定位、产品与销售渠道，把上市计划或下一阶段增长目标落实为分阶段路线图。",
-                "tags": ["品牌定位", "产品与销售方案", "渠道与上市节奏", "增长路线图"],
-            },
-            {
-                "num": "03",
-                "id": "integrated-marketing",
-                "title": "整合营销与本地执行",
-                "body": "围绕共同目标统筹快闪、展会、零售活动与线上推广，提前规划现场体验、线索跟进与活动复盘。",
-                "tags": ["快闪与展会", "零售活动", "线上推广安排", "活动跟进与衡量"],
-            },
-            {
-                "num": "04",
-                "id": "creator-campaigns",
-                "title": "达人合作与品牌传播",
-                "body": "根据目标受众与传播目标筛选 Instagram、小红书达人，提前明确内容要求、交付排期与效果评估方式。",
-                "tags": ["达人筛选匹配", "内容 brief", "Instagram & 小红书", "交付与评估标准"],
-            },
+            {'num': '01', 'id': 'market-entry', 'title': '商业与增长咨询', 'kicker': '商业战略', 'tagline': '夯实商业增长基础。', 'body': '我们协助创始人与业务负责人明确商业优先事项，评估增长机会，并制定切实可行的可持续业务发展策略。', 'tags': ['商业模式发展', '商业可行性评估', '增长战略', '定价与利润分析', '年度商业规划', '战略咨询']},
+            {'num': '02', 'id': 'brand-incubation', 'title': '市场进入与发展', 'kicker': '市场拓展', 'tagline': '更清晰地进入新市场。', 'body': '从市场可行性评估到本地商业化，我们帮助国际品牌识别可行机会，并结合当地消费者需求与零售环境制定市场进入策略。', 'tags': ['市场可行性评估', '市场推广策略', '消费者与竞品研究', '零售与分销策略', '市场本地化', '市场代表服务']},
+            {'num': '03', 'id': 'integrated-marketing', 'title': '品牌发展与整合增长', 'kicker': '品牌与营销', 'tagline': '让品牌建设与商业成果相连接。', 'body': '我们将战略方向转化为协同的营销行动，连接品牌发展、客户获取、零售体验与客户留存。', 'tags': ['品牌定位', '整合营销策略', '数字与效果营销', '达人营销与公关', '零售活动与体验', '客户旅程与留存']},
+            {'num': '04', 'id': 'creator-campaigns', 'title': '商业与市场洞察', 'kicker': '商业情报', 'tagline': '用信息支持更好的商业决策。', 'body': '我们结合市场研究、绩效分析与 AI 辅助情报研究，识别机会、评估业务表现，为商业决策提供依据。', 'tags': ['市场情报', '绩效分析', '消费者洞察', '竞争情报', '增长诊断', 'AI 辅助商业研究']},
         ],
         "svc_cta": "咨询合作范围",
         # SELECTED WORK
@@ -650,9 +606,9 @@ CONTENT = {
         # CONTACT
         "contact_kicker": "项目咨询",
         "contact_stage_eyebrow": "墨尔本 · 澳洲与亚洲市场",
-        "contact_h1": "介绍一下你的项目。",
+        "contact_h1": "联系我们",
         "contact_btn": "联系我们",
-        "contact_body": "给我们留一段简短的项目介绍，告诉我们你的目标与需求。我们会据此建议合适的合作方式与执行计划。",
+        "contact_body": "简单说说你的项目与目标，我们会为你建议合适的合作方式与执行计划。",
         "contact_loc": "澳大利亚墨尔本，欢迎中英文咨询。",
         "form_fields": {
             "name": "姓名",
@@ -687,80 +643,15 @@ CONTENT = {
 
 # Service detail scope. Deliverables are agreed with each client at scoping.
 SERVICE_DETAILS = {
-    "en": {
-        "market-entry": {
-            "scope": [
-                ("Category & demand", "Review category demand, customer segments and the signals that support an initial market opportunity."),
-                ("Competitors & pricing", "Compare relevant brands, price points, positioning and routes to market."),
-                ("Channel options", "Shortlist retail, distribution and online channels against the brand's resources and objectives."),
-                ("First pilot", "Define a focused test, the assumptions to validate and the feedback needed for the next decision."),
-            ],
-            "output": "A market assessment, channel shortlist and proposed first-pilot plan.",
-        },
-        "brand-incubation": {
-            "scope": [
-                ("Positioning", "Clarify the audience, brand proposition and competitive context."),
-                ("Product & offer", "Review the product offer, pricing considerations and the reasons customers might choose it."),
-                ("Channel roadmap", "Prioritise routes to customers and outline the sequence for launch or growth."),
-                ("Milestones", "Set practical priorities, responsibilities and review points for the roadmap."),
-            ],
-            "output": "A positioning and offer framework with a phased growth roadmap.",
-        },
-        "integrated-marketing": {
-            "scope": [
-                ("Campaign direction", "Define the commercial objective, audience and message across relevant touchpoints."),
-                ("Pop-ups & retail", "Plan the customer experience for pop-ups, trade shows or retail activations."),
-                ("Digital coordination", "Align digital promotion with the on-site experience and campaign schedule."),
-                ("Follow-up & review", "Agree on measures and plan how enquiries and campaign feedback will be followed up."),
-            ],
-            "output": "An integrated campaign plan covering channels, delivery timing and review measures.",
-        },
-        "creator-campaigns": {
-            "scope": [
-                ("Audience & message", "Define who the campaign needs to reach and what creators should communicate."),
-                ("Creator selection", "Assess audience fit, content style and relevant platform experience."),
-                ("Brief & delivery", "Agree on content requirements, timelines and review points with selected creators."),
-                ("Measurement", "Set deliverables and evaluation criteria before launch, then review available campaign data."),
-            ],
-            "output": "A creator shortlist, content brief, delivery schedule and evaluation framework.",
-        },
-    },
-    "zh": {
-        "market-entry": {
-            "scope": [
-                ("品类与需求", "梳理品类需求、目标客群及支持市场机会判断的初步信号。"),
-                ("竞品与定价", "比较相关品牌的定位、价格带和销售渠道。"),
-                ("渠道选择", "结合品牌资源与目标，筛选零售、分销及线上渠道。"),
-                ("首轮试点", "明确试点范围、需要验证的假设及下一步决策所需的反馈。"),
-            ],
-            "output": "市场评估、渠道候选清单及首轮试点建议。",
-        },
-        "brand-incubation": {
-            "scope": [
-                ("品牌定位", "明确目标客群、品牌主张与竞争环境。"),
-                ("产品与销售方案", "梳理产品组合、定价考虑及顾客选择品牌的理由。"),
-                ("渠道路线", "确定优先渠道，规划上市或增长的推进顺序。"),
-                ("阶段目标", "为路线图明确优先事项、责任分工与复盘节点。"),
-            ],
-            "output": "品牌定位与产品方案框架，以及分阶段增长路线图。",
-        },
-        "integrated-marketing": {
-            "scope": [
-                ("营销方向", "明确商业目标、目标受众及各触点传递的核心信息。"),
-                ("快闪与零售", "规划快闪、展会或零售活动中的顾客体验。"),
-                ("线上协同", "让线上推广与现场体验、活动排期相互配合。"),
-                ("跟进与复盘", "约定衡量方式，安排咨询线索和活动反馈的后续跟进。"),
-            ],
-            "output": "涵盖渠道、执行时间与复盘指标的整合营销计划。",
-        },
-        "creator-campaigns": {
-            "scope": [
-                ("受众与信息", "明确需要触达的人群，以及内容应传递的核心信息。"),
-                ("达人筛选", "评估受众匹配度、内容风格及相关平台经验。"),
-                ("内容与交付", "与选定达人确认内容要求、排期与审核节点。"),
-                ("效果评估", "上线前约定交付标准与评估方式，结束后复盘可用数据。"),
-            ],
-            "output": "达人候选清单、内容 Brief、交付排期与评估框架。",
-        },
-    },
+    lang: {
+        service["id"]: {
+            "scope": [(tag, "") for tag in service["tags"]],
+            "output": output,
+        }
+        for service, output in zip(CONTENT[lang]["services"], outputs)
+    }
+    for lang, outputs in {
+        "en": ['A commercial priorities framework, feasibility assessment and actionable growth plan.', 'A market assessment and entry roadmap with channel and localisation recommendations.', 'An integrated growth plan covering brand, channels, customer experience and measurement.', 'A research and performance briefing with opportunity analysis and recommendations.'],
+        "zh": ['商业优先事项框架、可行性评估与可执行的增长计划。', '市场评估与进入路线图，涵盖渠道及本地化建议。', '涵盖品牌、渠道、客户体验与衡量方式的整合增长计划。', '研究与绩效分析简报，包含机会分析及建议。'],
+    }.items()
 }

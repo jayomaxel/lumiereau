@@ -343,9 +343,10 @@ def render_services(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
         sections.append(
             f'<section class="service-item {"is-open" if i == 0 else ""}" id="{escape(slug)}">'
             f'<h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="{panel_id}">'
-            f'<span class="num">{escape(svc["num"])}</span><span class="service-name">{escape(svc["title"])}</span>'
+            f'<span class="num">{escape(svc["num"])}</span><span class="service-name"><small class="service-category">{escape(svc["kicker"])}</small>{escape(svc["title"])}</span>'
             f'<span class="icon" aria-hidden="true">+</span></button></h2>'
             f'<div class="service-panel" id="{panel_id}" {"inert" if i else ""}><div class="service-panel-inner">'
+            f'<p class="service-tagline"><em>{escape(svc["tagline"])}</em></p>'
             f'<p class="service-summary">{escape(svc["body"])}</p>'
             f'<div class="service-scope"><h3>{scope_label}</h3><ul>{scope_items}</ul></div>'
             f'<div class="service-deliverable"><h3>{output_label}</h3><p>{escape(detail["output"])}</p></div>'
@@ -377,7 +378,7 @@ def render_service_detail(lang: str, slug: str, asset_fn, href_fn, cfg: dict) ->
         ("Scope of work", "Indicative deliverables", "Back to services", "Discuss your project")
     )
     scope = "".join(
-        f'<article class="detail-scope-item"><h3>{escape(title)}</h3><p>{escape(copy)}</p></article>'
+        f'<article class="detail-scope-item"><h3>{escape(title)}</h3>{f"<p>{escape(copy)}</p>" if copy else ""}</article>'
         for title, copy in detail["scope"]
     )
     return f"""
@@ -538,21 +539,24 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
 
     return f"""
 <section class="contact-hero">
+  <div class="contact-hero-media" aria-hidden="true">
+    <img src="{asset_fn("images/atmosphere-01-flower.jpg")}" alt="">
+  </div>
   <div class="wrap contact-hero-grid">
-    <div>
-      <div class="eyebrow">{escape(t["contact_kicker"])}</div>
-      <h1>{escape(t["contact_h1"])}</h1>
-      <p class="contact-hero-lead">{escape(t["contact_body"])}</p>
-      <p class="contact-hero-loc">{escape(t["contact_loc"])}</p>
-    </div>
-    <div class="contact-hero-media">
-      <img src="{asset_fn("images/atmosphere-01-flower.jpg")}" alt="Lumière Australia — Melbourne">
-    </div>
+    <div class="contact-hero-copy"><h1>{escape(t["contact_h1"])}</h1><p class="contact-hero-subtitle">{escape(t["contact_body"])}</p></div>
   </div>
 </section>
 
 <section class="contact-form-section" id="enquiry-section">
   <div class="wrap contact-grid">
+    <aside class="contact-direct">
+      <h2>{"联系方式" if lang == "zh" else "Contact"}</h2>
+      <div class="contact-direct-links">
+        <a href="tel:+61492951333">+61 492 951 333</a>
+        <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
+      </div>
+      <div class="contact-socials">{social_links()}</div>
+    </aside>
     <form class="enquiry-form" novalidate
       data-mode="{escape(form_mode)}"
       data-endpoint="{escape(endpoint)}"
@@ -562,6 +566,7 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       {netlify_hidden}
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="_subject" value="New Website Enquiry — Lumière Australia">
+      <input type="hidden" name="website" value="">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       {preview_notice}
@@ -581,8 +586,8 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
           <input id="f-company-{lang}" name="company" type="text" autocomplete="organization" required maxlength="200" placeholder="{escape(ph["company"])}">
         </div>
         <div class="form-field">
-          <label for="f-website-{lang}">{escape(f["website"])}</label>
-          <input id="f-website-{lang}" name="website" type="url" maxlength="300" placeholder="{escape(ph["website"])}">
+          <label for="f-website-{lang}">{"电话（选填）" if lang == "zh" else "Phone number (optional)"}</label>
+          <input id="f-website-{lang}" name="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="+61">
         </div>
       </div>
       <div class="form-field">
@@ -603,6 +608,16 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
 """
 
 
+def social_links() -> str:
+    return '''
+  <div class="footer-socials" aria-label="Social links">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3v12H4zM5.5 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM10 9h3v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.2 2 4.2 5.4V21h-3v-6.1c0-1.9-.4-3.2-2.3-3.2-2 0-2.7 1.5-2.7 3.4V21h-3z"/></svg></a>
+    <a href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3C5 3 1.5 6.2 1.5 10c0 2.3 1.3 4.3 3.5 5.6L4 19l3.6-2.1c.8.2 1.5.3 2.4.3h.7a6.8 6.8 0 0 1-.5-2.5c0-4.2 4-7.4 8.6-7.4C17.4 4.7 14 3 10 3z"/><path d="M17 8.5c-3.8 0-6.7 2.7-6.7 6s2.9 5.9 6.7 5.9l1.7-.2 2.8 1.5-.7-2.5c1.6-1.1 2.5-2.7 2.5-4.7 0-3.3-2.8-6-6.3-6z"/></svg></a>
+  </div>
+'''
+
+
 def footer_details(lang: str) -> str:
     location = "中国 · 澳大利亚" if lang == "zh" else "China · Australia"
     return f"""
@@ -612,11 +627,7 @@ def footer_details(lang: str) -> str:
     <a href="tel:+61492951333">+61 492 951 333</a>
     <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
   </div>
-  <div class="footer-socials" aria-label="Social links">
-    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3v12H4zM5.5 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM10 9h3v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.2 2 4.2 5.4V21h-3v-6.1c0-1.9-.4-3.2-2.3-3.2-2 0-2.7 1.5-2.7 3.4V21h-3z"/></svg></a>
-    <a href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3C5 3 1.5 6.2 1.5 10c0 2.3 1.3 4.3 3.5 5.6L4 19l3.6-2.1c.8.2 1.5.3 2.4.3h.7a6.8 6.8 0 0 1-.5-2.5c0-4.2 4-7.4 8.6-7.4C17.4 4.7 14 3 10 3z"/><path d="M17 8.5c-3.8 0-6.7 2.7-6.7 6s2.9 5.9 6.7 5.9l1.7-.2 2.8 1.5-.7-2.5c1.6-1.1 2.5-2.7 2.5-4.7 0-3.3-2.8-6-6.3-6z"/></svg></a>
-  </div>
+  {social_links()}
 </div>
 """
 
@@ -786,6 +797,7 @@ def render_shell(
         </div>
         {footer_details(lang)}
       </div>
+      <nav class="footer-navigation" aria-label="{escape(t["footer_nav_heading"])}">{f_pages}</nav>
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia</span>
 
@@ -1145,6 +1157,7 @@ def build_single_file_preview(cfg: dict) -> Path:
         </div>
         {footer_details("en")}
       </div>
+      <nav class="footer-navigation" aria-label="Navigation">{ "".join(f'<a href="#{route_path(k, "en")}" data-footer-page="{k}">{escape(label_en)}</a>' for k, _, label_en, _ in PAGES) }</nav>
       <div class="footer-bottom">
         <span id="footer-copy">© 2026 Lumière Australia</span>
 
@@ -1230,6 +1243,13 @@ def build_single_file_preview(cfg: dict) -> Path:
       var homeHref = lang === 'zh' ? '#/zh/' : '#/';
       document.getElementById('header-home-link').setAttribute('href', homeHref);
       document.getElementById('footer-home-link').setAttribute('href', homeHref);
+      document.querySelectorAll('[data-footer-page]').forEach(function(link) {{
+        var key = link.getAttribute('data-footer-page');
+        var routes = {{home:'', about:'about/', services:'services/', work:'selected-work/', contact:'contact/'}};
+        var labels = lang === 'zh' ? {{home:'首页',about:'关于我们',services:'服务',work:'合作案例',contact:'联系我们'}} : {{home:'Home',about:'About',services:'Services',work:'Selected Work',contact:'Contact'}};
+        link.setAttribute('href', '#/' + (lang === 'zh' ? 'zh/' : '') + routes[key]);
+        link.textContent = labels[key];
+      }});
 
       var enBtn = document.getElementById('lang-en'), zhBtn = document.getElementById('lang-zh');
       enBtn.setAttribute('href', info.enRoute);

@@ -1,5 +1,23 @@
 """Editorial case studies. Copy is based on the supplied project descriptions."""
 CASE_STUDIES = {
+    "amo-lumie": {
+        "category": ("Brand Strategy & Commercial Development", "品牌战略与商业发展"),
+        "deck": ("Shaping a stronger commercial direction for a lifestyle fragrance brand.", "为生活方式香氛品牌建立更清晰的商业发展方向。"),
+        "intro": (
+            "Amo Lumie’s project focuses on brand repositioning, market and consumer intelligence, product portfolio strategy and commercial development planning across Australia and China.",
+            "Amo Lumie 的项目围绕品牌战略重塑、市场与消费者洞察、产品组合策略，以及中澳市场的商业发展规划展开。"
+        ),
+        "sections": [
+            (("Project scope", "项目范围"), (
+                "Explore how the brand’s positioning and product portfolio can respond to consumer expectations and market opportunities in Australia and China. Define priorities for commercial development across both markets.",
+                "结合中澳市场的消费者期待与市场机会，梳理品牌定位及产品组合，明确两个市场的商业发展重点。"
+            )),
+            (("Commercial value", "核心价值"), (
+                "Align brand identity, product offering and market opportunities to establish a stronger foundation for sustainable business growth.",
+                "将品牌定位、产品布局与市场机会相结合，为品牌的长期商业发展建立更具可持续性的增长基础。"
+            ))
+        ]
+    },
     "chantmily": {
         "category": ("Brand Development & Market Expansion", "品牌发展与市场拓展"),
         "deck": ("Building the foundations for international brand growth.", "为品牌的国际化增长打下长期基础。"),

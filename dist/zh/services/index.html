@@ -6312,8 +6312,6 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     font-size: clamp(10px, 2.5vw, 14px);
   }
 }
-/* Busana cover already contains its centred wordmark. */
-.work-overview .portfolio-card[data-project="busana-studios"] span { display: none; }
 
 /* Shared editorial layout for every project. */
 .work-overview .portfolio-panel .portfolio-panel-image {
@@ -6421,6 +6419,196 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 @media (min-width: 481px) {
   footer.site-footer .footer-main { min-height: clamp(280px, 38vh, 380px); }
 }
+
+/* Service category and editorial subheading */
+.service-category {
+  display: block;
+  font-family: var(--sans, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .09em;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.service-tagline {
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+/* Contact: full-width editorial image and direct enquiry layout */
+.contact-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  border: 0;
+  background: #39362e;
+}
+.contact-hero-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  z-index: -1;
+}
+.contact-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(24,22,18,.64), rgba(24,22,18,.25)), linear-gradient(0deg, rgba(24,22,18,.38), transparent 75%);
+}
+.contact-hero-grid {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(350px, 54vh, 650px);
+  padding-top: 140px;
+  padding-bottom: clamp(36px, 5vw, 78px);
+}
+.contact-hero h1, body.lang-zh .contact-hero h1 {
+  color: #faf7f0;
+  max-width: 24ch;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(32px, 4.3vw, 68px);
+  line-height: 1.16;
+}
+body.lang-zh .contact-hero h1 { font-size: clamp(28px, 3.3vw, 52px); line-height: 1.35; }
+.contact-form-section { padding: clamp(46px, 6vw, 100px) 0 clamp(64px, 8vw, 120px); }
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 140px); }
+.contact-direct { display: grid; grid-template-columns: minmax(70px, .35fr) minmax(0, 1fr); gap: 16px; }
+.contact-direct h2 {
+  font-family: var(--sans, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 5px 0 0;
+}
+.contact-direct-links { display: grid; gap: 5px; }
+.contact-direct-links a { font-size: clamp(16px, 1.65vw, 25px); line-height: 1.4; overflow-wrap: anywhere; }
+.contact-direct-links a:hover { color: var(--clay); }
+.contact-grid .enquiry-form { max-width: none; margin: 0; gap: 24px; }
+.contact-grid .form-row-two { grid-template-columns: 1fr; gap: 24px; }
+.footer-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px clamp(20px, 3vw, 48px);
+  padding: 20px 0;
+  border-top: 1px solid rgba(250,248,244,.16);
+}
+.footer-navigation a { font-size: 14px; color: #d2cbc0; text-decoration: none; }
+.footer-navigation a:hover, .footer-navigation a[aria-current="page"] { color: #fff; }
+footer.site-footer .footer-bottom { margin-top: 0; }
+@media (max-width: 760px) {
+  .contact-hero-grid { min-height: 340px; padding-top: 110px; padding-bottom: 32px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .contact-direct { grid-template-columns: 1fr; gap: 8px; }
+  .footer-navigation { justify-content: flex-start; }
+}
+body.lang-zh .contact-hero h1 { max-width: min(22em, 100%); }
+.contact-hero h1 { max-width: min(30ch, 100%); }
+
+/* Explicit placement prevents legacy brand spans from pushing social links onto another row. */
+@media (min-width: 761px) {
+  footer.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
+    grid-template-rows: auto;
+    align-content: center;
+    align-items: center;
+    gap: clamp(12px, 2vw, 36px);
+    min-height: clamp(170px, 26vh, 260px);
+  }
+  footer.site-footer .footer-main .footer-brand { grid-area: 1 / 1 / 2 / 2; justify-self: start; }
+  footer.site-footer .footer-main .footer-address { grid-area: 1 / 2 / 2 / 3; justify-self: center; }
+  footer.site-footer .footer-main .footer-contact {
+    grid-area: 1 / 3 / 2 / 4; justify-self: center; min-width: 0;
+  }
+  footer.site-footer .footer-main .footer-socials {
+    grid-area: 1 / 4 / 2 / 5; justify-self: end; gap: clamp(10px, 1.4vw, 20px);
+  }
+  footer.site-footer .footer-contact a { overflow-wrap: anywhere; }
+}
+
+@media (min-width: 481px) and (max-width: 760px) {
+  footer.site-footer .footer-main .footer-brand,
+  footer.site-footer .footer-main .footer-address,
+  footer.site-footer .footer-main .footer-contact,
+  footer.site-footer .footer-main .footer-socials { min-width: 0; }
+  footer.site-footer .footer-contact a { overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  footer.site-footer .footer-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 0;
+  }
+  footer.site-footer .footer-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+  }
+  footer.site-footer .footer-contact { align-items: flex-start; text-align: left; }
+  footer.site-footer .footer-contact a { overflow-wrap: anywhere; }
+}
+
+.contact-hero-copy { width: 100%; }
+.contact-hero-copy h1, body.lang-zh .contact-hero-copy h1 {
+  font-size: clamp(42px, 5.5vw, 84px);
+  line-height: 1.15;
+  max-width: none;
+}
+.contact-hero-subtitle {
+  margin: 18px 0 0;
+  color: #eee9df;
+  font-size: clamp(15px, 1.3vw, 20px);
+  line-height: 1.65;
+  max-width: 70ch;
+}
+body.lang-zh .contact-hero-subtitle { max-width: 48em; }
+
+/* Keep navigation centred at every width and compact the small-screen footer. */
+footer.site-footer .footer-navigation {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+@media (max-width: 950px) {
+  footer.site-footer { padding: 14px 0 16px; }
+  footer.site-footer .footer-main {
+    min-height: 0;
+    padding-block: clamp(22px, 4vw, 38px);
+  }
+  footer.site-footer .footer-navigation {
+    padding-block: 14px;
+    gap: 10px clamp(14px, 3vw, 28px);
+  }
+  footer.site-footer .footer-bottom {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+  .contact-form-section { padding-bottom: clamp(36px, 6vw, 60px); }
+}
+@media (max-width: 480px) {
+  footer.site-footer .footer-main { align-items: center; text-align: center; }
+  footer.site-footer .footer-details,
+  footer.site-footer .footer-contact { align-items: center; text-align: center; }
+  footer.site-footer .footer-navigation { column-gap: 16px; }
+}
+
+.contact-direct .contact-socials { grid-column: 2; margin-top: 14px; }
+.contact-socials .footer-socials { justify-content: flex-start; gap: 16px; }
+.contact-socials .footer-socials a { color: var(--ink-soft); }
+.contact-socials .footer-socials a:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .contact-direct .contact-socials { grid-column: 1; margin-top: 8px; }
+}
 </style>
 </head>
 <body class="lang-zh" data-page="services">
@@ -6451,7 +6639,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
 <div class="services-editorial"><div class="wrap">
   <header class="services-editorial-intro"><h1>我们的服务</h1><p>围绕品牌在澳洲市场的实际需求，我们结合商业判断与本地执行经验，提供可独立开展或灵活组合的服务。</p></header>
   <div class="services-editorial-layout">
-    <div class="services-list"><section class="service-item is-open" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="true" aria-controls="service-panel-zh-market-entry"><span class="num">01</span><span class="service-name">澳洲市场进入评估</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-market-entry" ><div class="service-panel-inner"><p class="service-summary">面向正在评估澳洲市场的团队。我们梳理需求、竞品、定价与渠道，判断进入机会，并设计小范围试点来验证关键假设。</p><div class="service-scope"><h3>服务范围</h3><ul><li>需求与品类梳理</li><li>竞品与定价对照</li><li>渠道选择</li><li>首轮验证方案</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>市场评估、渠道候选清单及首轮试点建议。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-brand-incubation"><span class="num">02</span><span class="service-name">品牌孵化与增长</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-brand-incubation" inert><div class="service-panel-inner"><p class="service-summary">为初创及成长型品牌梳理定位、产品与销售渠道，把上市计划或下一阶段增长目标落实为分阶段路线图。</p><div class="service-scope"><h3>服务范围</h3><ul><li>品牌定位</li><li>产品与销售方案</li><li>渠道与上市节奏</li><li>增长路线图</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>品牌定位与产品方案框架，以及分阶段增长路线图。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-integrated-marketing"><span class="num">03</span><span class="service-name">整合营销与本地执行</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-integrated-marketing" inert><div class="service-panel-inner"><p class="service-summary">围绕共同目标统筹快闪、展会、零售活动与线上推广，提前规划现场体验、线索跟进与活动复盘。</p><div class="service-scope"><h3>服务范围</h3><ul><li>快闪与展会</li><li>零售活动</li><li>线上推广安排</li><li>活动跟进与衡量</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>涵盖渠道、执行时间与复盘指标的整合营销计划。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-creator-campaigns"><span class="num">04</span><span class="service-name">达人合作与品牌传播</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-creator-campaigns" inert><div class="service-panel-inner"><p class="service-summary">根据目标受众与传播目标筛选 Instagram、小红书达人，提前明确内容要求、交付排期与效果评估方式。</p><div class="service-scope"><h3>服务范围</h3><ul><li>达人筛选匹配</li><li>内容 brief</li><li>Instagram &amp; 小红书</li><li>交付与评估标准</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>达人候选清单、内容 Brief、交付排期与评估框架。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div></div></section></div>
+    <div class="services-list"><section class="service-item is-open" id="market-entry"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="true" aria-controls="service-panel-zh-market-entry"><span class="num">01</span><span class="service-name"><small class="service-category">商业战略</small>商业与增长咨询</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-market-entry" ><div class="service-panel-inner"><p class="service-tagline"><em>夯实商业增长基础。</em></p><p class="service-summary">我们协助创始人与业务负责人明确商业优先事项，评估增长机会，并制定切实可行的可持续业务发展策略。</p><div class="service-scope"><h3>服务范围</h3><ul><li>商业模式发展</li><li>商业可行性评估</li><li>增长战略</li><li>定价与利润分析</li><li>年度商业规划</li><li>战略咨询</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>商业优先事项框架、可行性评估与可执行的增长计划。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-05-figures.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="brand-incubation"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-brand-incubation"><span class="num">02</span><span class="service-name"><small class="service-category">市场拓展</small>市场进入与发展</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-brand-incubation" inert><div class="service-panel-inner"><p class="service-tagline"><em>更清晰地进入新市场。</em></p><p class="service-summary">从市场可行性评估到本地商业化，我们帮助国际品牌识别可行机会，并结合当地消费者需求与零售环境制定市场进入策略。</p><div class="service-scope"><h3>服务范围</h3><ul><li>市场可行性评估</li><li>市场推广策略</li><li>消费者与竞品研究</li><li>零售与分销策略</li><li>市场本地化</li><li>市场代表服务</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>市场评估与进入路线图，涵盖渠道及本地化建议。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="integrated-marketing"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-integrated-marketing"><span class="num">03</span><span class="service-name"><small class="service-category">品牌与营销</small>品牌发展与整合增长</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-integrated-marketing" inert><div class="service-panel-inner"><p class="service-tagline"><em>让品牌建设与商业成果相连接。</em></p><p class="service-summary">我们将战略方向转化为协同的营销行动，连接品牌发展、客户获取、零售体验与客户留存。</p><div class="service-scope"><h3>服务范围</h3><ul><li>品牌定位</li><li>整合营销策略</li><li>数字与效果营销</li><li>达人营销与公关</li><li>零售活动与体验</li><li>客户旅程与留存</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>涵盖品牌、渠道、客户体验与衡量方式的整合增长计划。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure></div></div></section><section class="service-item " id="creator-campaigns"><h2 class="service-heading"><button type="button" class="service-trigger" aria-expanded="false" aria-controls="service-panel-zh-creator-campaigns"><span class="num">04</span><span class="service-name"><small class="service-category">商业情报</small>商业与市场洞察</span><span class="icon" aria-hidden="true">+</span></button></h2><div class="service-panel" id="service-panel-zh-creator-campaigns" inert><div class="service-panel-inner"><p class="service-tagline"><em>用信息支持更好的商业决策。</em></p><p class="service-summary">我们结合市场研究、绩效分析与 AI 辅助情报研究，识别机会、评估业务表现，为商业决策提供依据。</p><div class="service-scope"><h3>服务范围</h3><ul><li>市场情报</li><li>绩效分析</li><li>消费者洞察</li><li>竞争情报</li><li>增长诊断</li><li>AI 辅助商业研究</li></ul></div><div class="service-deliverable"><h3>交付成果</h3><p>研究与绩效分析简报，包含机会分析及建议。</p></div><figure class="service-mobile-visual"><img src="/assets/images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div></div></section></div>
     <div class="editorial-service-visuals"><figure class="editorial-service-image is-active" data-service-visual="market-entry" aria-hidden="true"><img src="/assets/images/atmosphere-05-figures.jpg" alt="" loading="eager"></figure><figure class="editorial-service-image " data-service-visual="brand-incubation" aria-hidden="true"><img src="/assets/images/atmosphere-01-flower.jpg" alt="" loading="lazy"></figure><figure class="editorial-service-image " data-service-visual="integrated-marketing" aria-hidden="true"><img src="/assets/images/atmosphere-02-silk.jpg" alt="" loading="lazy"></figure><figure class="editorial-service-image " data-service-visual="creator-campaigns" aria-hidden="true"><img src="/assets/images/atmosphere-03-veil.jpg" alt="" loading="lazy"></figure></div>
   </div>
   <div class="services-editorial-end"><a class="tlink" href="/zh/selected-work/">我们的合作案例 <span aria-hidden="true">→</span></a></div>
@@ -6472,14 +6660,17 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     <a href="tel:+61492951333">+61 492 951 333</a>
     <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
   </div>
+
   <div class="footer-socials" aria-label="Social links">
     <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3v12H4zM5.5 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM10 9h3v1.7c.7-1.2 2-2 3.8-2 3.1 0 4.2 2 4.2 5.4V21h-3v-6.1c0-1.9-.4-3.2-2.3-3.2-2 0-2.7 1.5-2.7 3.4V21h-3z"/></svg></a>
     <a href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3C5 3 1.5 6.2 1.5 10c0 2.3 1.3 4.3 3.5 5.6L4 19l3.6-2.1c.8.2 1.5.3 2.4.3h.7a6.8 6.8 0 0 1-.5-2.5c0-4.2 4-7.4 8.6-7.4C17.4 4.7 14 3 10 3z"/><path d="M17 8.5c-3.8 0-6.7 2.7-6.7 6s2.9 5.9 6.7 5.9l1.7-.2 2.8 1.5-.7-2.5c1.6-1.1 2.5-2.7 2.5-4.7 0-3.3-2.8-6-6.3-6z"/></svg></a>
   </div>
+
 </div>
 
       </div>
+      <nav class="footer-navigation" aria-label="页面导航"><a href="/zh/">首页</a><a href="/zh/about/">关于我们</a><a href="/zh/services/" aria-current="page">服务</a><a href="/zh/selected-work/">合作案例</a><a href="/zh/contact/">联系我们</a></nav>
       <div class="footer-bottom">
         <span>© 2026 Lumière Australia</span>
 
@@ -7545,6 +7736,8 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
       var email = (qs('[name="email"]', form).value || '').trim();
       var company = (qs('[name="company"]', form).value || '').trim();
       var website = (qs('[name="website"]', form).value || '').trim();
+      var phoneEl = qs('[name="phone"]', form);
+      var phone = phoneEl ? (phoneEl.value || '').trim() : '';
       var message = (qs('[name="message"]', form).value || '').trim();
       var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -7569,6 +7762,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
           email: email,
           company: company,
           website: website,
+          phone: phone,
           message: message,
           _replyto: email,
           _subject: 'New Website Enquiry — Lumière Australia',
