@@ -6609,6 +6609,35 @@ footer.site-footer .footer-navigation {
 @media (max-width: 760px) {
   .contact-direct .contact-socials { grid-column: 1; margin-top: 8px; }
 }
+
+/* Contact heading and desktop column placement. */
+.contact-hero-copy h1, body.lang-zh .contact-hero-copy h1 {
+  font-size: clamp(32px, 4vw, 64px);
+}
+@media (min-width: 761px) {
+  .contact-grid .enquiry-form { grid-column: 1; grid-row: 1; }
+  .contact-grid .contact-direct { grid-column: 2; grid-row: 1; }
+}
+
+/* Preserve faces and subjects as gallery cards change aspect ratio. */
+.work-overview .portfolio-track .portfolio-card[data-project="busana-studios"] img {
+  object-position: center top;
+}
+.work-overview .portfolio-track .portfolio-card[data-project="chantmily"] img {
+  object-position: center 35%;
+}
+.work-overview .portfolio-track .portfolio-card[data-project="bowwloo"] img {
+  object-position: center 85%;
+}
+.work-overview .portfolio-track .portfolio-card[data-project="amo-lumie"] img {
+  object-position: center 40%;
+}
+.work-overview .portfolio-track .portfolio-card[data-project="ilailai"] img {
+  object-position: center 35%;
+}
+.work-overview .portfolio-panel[data-project="busana-studios"] .portfolio-panel-image img {
+  object-position: center top;
+}
 </style>
 </head>
 <body class="lang-zh" data-page="services">
