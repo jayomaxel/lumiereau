@@ -6638,6 +6638,33 @@ footer.site-footer .footer-navigation {
 .work-overview .portfolio-panel[data-project="busana-studios"] .portfolio-panel-image img {
   object-position: center top;
 }
+
+/* Bowwloo brand mark in the upper-right corner of the cover. */
+.work-overview .portfolio-track .portfolio-card[data-project="bowwloo"] .bowwloo-mark {
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  right: 6%;
+  width: 22%;
+  aspect-ratio: 1015 / 690;
+  pointer-events: none;
+}
+.work-overview .portfolio-track .portfolio-card[data-project="bowwloo"] .bowwloo-mark img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .work-overview .portfolio-track .portfolio-card[data-project="bowwloo"]:not(.is-active) .bowwloo-mark {
+    top: 27%;
+    right: 15%;
+    width: 18%;
+  }
+}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Lumière Australia", "url": "https://lumiereaustralia.com.au/", "logo": "https://lumiereaustralia.com.au/assets/logo-black.svg", "description": "Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands across Australia and Asia, bringing together brand incubation, market strategy and integrated marketing.", "address": {"@type": "PostalAddress", "addressLocality": "Melbourne", "addressRegion": "VIC", "addressCountry": "AU"}, "areaServed": ["Australia", "Asia"]}</script>
 </head>

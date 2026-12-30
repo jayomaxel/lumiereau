@@ -406,6 +406,8 @@ def render_work(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
         for i, brand in enumerate(BRANDS):
             thumbnail = (f'<img src="{asset_fn("images/" + brand["image"])}" alt="" loading="lazy" draggable="false">'
                          if brand.get("image") else '<div class="portfolio-placeholder" aria-hidden="true"></div>')
+            if brand["slug"] == "bowwloo":
+                thumbnail += f'<i class="bowwloo-mark" aria-hidden="true"><img src="{asset_fn("images/bowwloo-mark.png")}" alt="" draggable="false"></i>'
             active = " is-active" if i == 0 else ""
             cards.append(
                 f'<button type="button" class="portfolio-card{active}" data-project="{escape(brand["slug"])}" '
