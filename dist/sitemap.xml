@@ -61,18 +61,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/contact/"/>
   </url>
   <url>
-    <loc>https://lumiereaustralia.com.au/selected-work/chantmily/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/chantmily/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
-  </url>
-  <url>
-    <loc>https://lumiereaustralia.com.au/zh/selected-work/chantmily/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/chantmily/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
-  </url>
-  <url>
     <loc>https://lumiereaustralia.com.au/selected-work/busana-studios/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/busana-studios/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/busana-studios/"/>
@@ -83,6 +71,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/busana-studios/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/busana-studios/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/busana-studios/"/>
+  </url>
+  <url>
+    <loc>https://lumiereaustralia.com.au/selected-work/chantmily/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/chantmily/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
+  </url>
+  <url>
+    <loc>https://lumiereaustralia.com.au/zh/selected-work/chantmily/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/chantmily/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/chantmily/"/>
   </url>
   <url>
     <loc>https://lumiereaustralia.com.au/selected-work/bowwloo/</loc>
@@ -109,15 +109,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/amo-lumie/"/>
   </url>
   <url>
-    <loc>https://lumiereaustralia.com.au/selected-work/chadstone/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/chadstone/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/chadstone/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/chadstone/"/>
+    <loc>https://lumiereaustralia.com.au/selected-work/ilailai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/ilailai/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/ilailai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/ilailai/"/>
   </url>
   <url>
-    <loc>https://lumiereaustralia.com.au/zh/selected-work/chadstone/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/chadstone/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/chadstone/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/chadstone/"/>
+    <loc>https://lumiereaustralia.com.au/zh/selected-work/ilailai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumiereaustralia.com.au/selected-work/ilailai/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lumiereaustralia.com.au/zh/selected-work/ilailai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumiereaustralia.com.au/selected-work/ilailai/"/>
   </url>
 </urlset>

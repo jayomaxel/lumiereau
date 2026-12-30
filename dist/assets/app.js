@@ -208,7 +208,7 @@
     var services = document.createElement('p');
     services.className = 'directory-services';
     services.textContent = document.documentElement.lang.indexOf('zh') === 0
-      ? '品牌增长 · 市场进入 · 整合营销' : 'Brand growth · Market entry · Integrated marketing';
+      ? '商业战略 · 品牌增长 · 市场拓展' : 'BUSINESS STRATEGY · BRAND GROWTH · MARKET EXPANSION';
     inner.appendChild(services);
     overlay.appendChild(inner);
     var close = document.createElement('button');
@@ -892,7 +892,13 @@
       if (!cards.length) return;
       var pointerX = null, target = 0, frame = 0, last = 0;
       function select(card) {
-        cards.forEach(function (item) { item.classList.toggle('is-active', item === card); });
+        cards.forEach(function (item) {
+          item.classList.toggle('is-active', item === card);
+          item.setAttribute('aria-pressed', item === card ? 'true' : 'false');
+        });
+        qsa('.portfolio-panel', gallery).forEach(function (panel) {
+          panel.hidden = panel.dataset.project !== card.dataset.project;
+        });
       }
       select(cards[0]);
       // Touch users have no hover. Select the card nearest the centre as the
@@ -918,16 +924,8 @@
         if (touchRail() && !touchFrame) touchFrame = requestAnimationFrame(selectVisibleCard);
       }, { passive: true });
       track.addEventListener('click', function (event) {
-        if (!touchRail()) return;
         var card = event.target.closest('.portfolio-card');
-        if (!card || card.classList.contains('is-active')) return;
-        event.preventDefault();
-        select(card);
-        var rail = track.getBoundingClientRect(), rect = card.getBoundingClientRect();
-        track.scrollTo({
-          left: track.scrollLeft + rect.left - rail.left - (rail.width - rect.width) / 2,
-          behavior: reduceMotion ? 'instant' : 'smooth'
-        });
+        if (card) select(card);
       });
       function stop() {
         pointerX = null;
@@ -1384,7 +1382,7 @@
             var close = qs('.site-menu-directory-close', overlay);
             if (close) close.setAttribute('aria-label', qs('#menu-toggle').dataset.closeLabel);
             var services = qs('.directory-services', overlay);
-            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '品牌增长 · 市场进入 · 整合营销' : 'Brand growth · Market entry · Integrated marketing';
+            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '商业战略 · 品牌增长 · 市场拓展' : 'BUSINESS STRATEGY · BRAND GROWTH · MARKET EXPANSION';
           }
           if (push) history.pushState({ lumiereLanguage: true }, '', url);
           function restorePosition() {

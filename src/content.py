@@ -56,6 +56,35 @@ CHANTMILY_STORY = {
 
 BRANDS = [
     {
+        "slug": "busana-studios",
+        "name": "Busana Studios",
+        "font_class": "f-serif",
+        "image": "busana-cover.jpg",
+        "detail_image": "busana-project.jpg",
+        "en": {
+            "scope": "Australia market entry",
+            "tags": ["Category demand", "Price benchmark", "Pilot design"],
+            "summary": "Research to a focused pilot, before you commit.",
+            "quad": [
+                ("Context", "A lifestyle label evaluating whether and how to enter the Australian market."),
+                ("Challenge", "Testing local category demand, competitor positioning and channel fit without over-committing inventory upfront."),
+                ("Strategy", "Assess demand, compare shelf price and positioning, and shortlist the channels worth testing first."),
+                ("Execution", "A market entry recommendation paired with a practical first pilot designed to test key commercial assumptions."),
+            ],
+        },
+        "zh": {
+            "scope": "澳洲市场进入评估",
+            "tags": ["品类需求梳理", "竞品定价对照", "首轮试点方案"],
+            "summary": "以市场调研和小规模试点评估澳洲市场机会。",
+            "quad": [
+                ("项目背景", "品牌正在评估进入澳洲市场的可行性。"),
+                ("核心挑战", "在投入库存与推广预算前，厘清本地需求、竞争格局及渠道适配度。"),
+                ("策略思路", "比较品类需求、竞品定位与价格带，筛选优先验证的渠道。"),
+                ("执行推进", "形成市场进入建议，并通过小规模试点收集反馈，支持后续决策。"),
+            ],
+        },
+    },
+    {
         "slug": "chantmily",
         "name": "Chantmily",
         "font_class": "f-serif",
@@ -80,34 +109,6 @@ BRANDS = [
                 ("核心挑战", "卖给谁，卖多少钱，哪个渠道先做。"),
                 ("策略思路", "定位、产品、获客成本算明白了，推广的钱才花得值。"),
                 ("执行推进", "给你一张清楚的路线图：先做什么、谁负责、怎么验证。"),
-            ],
-        },
-    },
-    {
-        "slug": "busana-studios",
-        "name": "Busana Studios",
-        "font_class": "f-serif",
-        "image": "atmosphere-02-silk.jpg",
-        "en": {
-            "scope": "Australia market entry",
-            "tags": ["Category demand", "Price benchmark", "Pilot design"],
-            "summary": "Research to a focused pilot, before you commit.",
-            "quad": [
-                ("Context", "A lifestyle label evaluating whether and how to enter the Australian market."),
-                ("Challenge", "Testing local category demand, competitor positioning and channel fit without over-committing inventory upfront."),
-                ("Strategy", "Assess demand, compare shelf price and positioning, and shortlist the channels worth testing first."),
-                ("Execution", "A market entry recommendation paired with a practical first pilot designed to test key commercial assumptions."),
-            ],
-        },
-        "zh": {
-            "scope": "澳洲市场进入评估",
-            "tags": ["品类需求梳理", "竞品定价对照", "首轮试点方案"],
-            "summary": "以市场调研和小规模试点评估澳洲市场机会。",
-            "quad": [
-                ("项目背景", "品牌正在评估进入澳洲市场的可行性。"),
-                ("核心挑战", "在投入库存与推广预算前，厘清本地需求、竞争格局及渠道适配度。"),
-                ("策略思路", "比较品类需求、竞品定位与价格带，筛选优先验证的渠道。"),
-                ("执行推进", "形成市场进入建议，并通过小规模试点收集反馈，支持后续决策。"),
             ],
         },
     },
@@ -168,32 +169,12 @@ BRANDS = [
         },
     },
     {
-        "slug": "chadstone",
-        "name": "Chadstone",
+        "slug": "ilailai",
+        "name": "ilailai",
         "font_class": "f-serif",
         "image": "atmosphere-05-figures.jpg",
-        "en": {
-            "scope": "Retail & local activation",
-            "tags": ["Spatial flow", "Sales & audience goals", "Post-event retention"],
-            "summary": "An activation that works beyond the day.",
-            "quad": [
-                ("Context", "A local retail activation situated within Melbourne's premier shopping destination."),
-                ("Challenge", "Turning foot traffic into meaningful brand trial, sales conversations and post-visit retention."),
-                ("Strategy", "Design the spatial experience around visitor flow, set explicit sales and audience goals, and build follow-up in early."),
-                ("Execution", "On-site journey planning, target setting, local partner alignment and post-activation customer follow-up."),
-            ],
-        },
-        "zh": {
-            "scope": "零售活动与本地快闪",
-            "tags": ["现场动线体验", "销售与顾客目标", "活动后留存跟进"],
-            "summary": "围绕现场体验，规划零售活动与后续顾客跟进。",
-            "quad": [
-                ("项目背景", "项目聚焦墨尔本的线下零售与快闪活动。"),
-                ("核心挑战", "将现场到访转化为产品体验、销售沟通与持续的顾客关系。"),
-                ("策略思路", "结合客流动线设计现场体验，提前明确活动目标与跟进安排。"),
-                ("执行推进", "协调现场体验、中英文团队协作与活动后的顾客跟进。"),
-            ],
-        },
+        "en": {"scope": "International market exploration", "summary": "Exploring Australian market opportunities.", "tags": [], "quad": []},
+        "zh": {"scope": "国际市场探索", "summary": "探索童装品牌在澳洲的发展机会。", "tags": [], "quad": []},
     },
 ]
 
@@ -316,8 +297,8 @@ CONTENT = {
         ],
         "home_closer_h2": "Tell us what you’re working on.",
         # ABOUT
-        "about_quote": "We believe a small, focused consultancy with a clear point of view can support brands across strategy, development and local execution.",
-        "about_intro": "Lumière Australia is a Melbourne-based consultancy for consumer and lifestyle brands. We work with emerging and growing businesses across Australia and Asia, bringing brand development, market strategy and integrated marketing into one growth plan. Working in English and Chinese, we connect brand teams with local partners from planning through to delivery.",
+        "about_quote": "A small, focused team bringing commercial thinking and market intelligence to brand strategy, development and local execution.",
+        "about_intro": "Lumière Australia is an independent strategy and growth consultancy based in Melbourne, working at the intersection of business strategy, brand development and market expansion. Our approach brings together commercial thinking, market intelligence and practical execution. We believe that meaningful brand growth begins with understanding the business behind the brand — its opportunities, economics, customers and long-term ambitions.",
         "about_kicker": "About",
         "about_h1": "Commercial thinking. Local execution.",
         "about_cards": [
@@ -568,8 +549,8 @@ CONTENT = {
         ],
         "home_closer_h2": "聊聊你想推进的项目。",
         # ABOUT
-        "about_quote": "我们希望以小而精的团队，秉持鲜明的审美判断，为品牌提供贯穿策略、发展与本地执行的管理支持。",
-        "about_intro": "Lumière Australia 是一家立足墨尔本的商业与品牌顾问公司，专注消费与生活方式领域。我们与澳洲及亚洲的新兴和成长型品牌合作，将品牌发展、市场策略与整合营销纳入同一套增长计划。团队以中英文连接品牌团队与本地伙伴，在规划与执行阶段持续对齐目标和重点。",
+        "about_quote": "以精简而专注的团队，结合商业判断与市场洞察，为品牌的战略发展与本地执行提供支持。",
+        "about_intro": "Lumière Australia 是一家总部位于墨尔本的独立战略与增长咨询机构，业务涵盖商业战略、品牌发展与市场拓展。我们将商业思考、市场洞察与实际执行相结合。我们相信，有意义的品牌增长始于对品牌背后业务的深入理解，包括其商业机会、经营效益、客户以及长期愿景。",
         "about_kicker": "关于我们",
         "about_h1": "以商业判断引导本地执行。",
         "about_cards": [

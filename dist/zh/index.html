@@ -6254,6 +6254,173 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     transition: opacity .62s cubic-bezier(.22,.7,.22,1), visibility 0s;
   }
 }
+
+.portfolio-placeholder { display: block; width: 100%; height: 100%; background: #d9d5cd; }
+
+/* Inline project details */
+.portfolio-track .portfolio-card {
+  border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit;
+}
+.portfolio-panels { margin-top: clamp(30px, 5vw, 80px); }
+.portfolio-panel:not([hidden]) {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 100px); align-items: start;
+}
+.portfolio-panel[hidden] { display: none !important; }
+.portfolio-panel-copy h2 {
+  font-family: var(--serif, Georgia, serif); font-weight: 400;
+  font-size: clamp(36px, 5vw, 76px); line-height: 1.1; margin: 12px 0 20px;
+}
+.portfolio-panel-copy p { font-size: clamp(16px, 1.3vw, 21px); line-height: 1.7; margin: 0; }
+.portfolio-panel-details { margin-top: 26px; display: grid; gap: 20px; }
+.portfolio-panel-details h4 { font-size: clamp(18px, 1.6vw, 25px); font-weight: 400; margin: 0 0 6px; }
+.portfolio-panel-image { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.portfolio-panel-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) {
+  .portfolio-panel:not([hidden]) { grid-template-columns: 1fr; gap: 20px; }
+  .portfolio-panel-image { grid-row: 1; }
+}
+
+/* Read the project first, then view its image. */
+.portfolio-panel:not([hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+.portfolio-panel-copy { max-width: 900px; }
+.portfolio-panel-details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.portfolio-panel-image { grid-row: auto; width: 100%; aspect-ratio: 2.2 / 1; }
+@media (max-width: 760px) {
+  .portfolio-panel-details { grid-template-columns: 1fr; gap: 18px; }
+  .portfolio-panel-image { aspect-ratio: 4 / 3; }
+}
+
+/* Keep labels inside the visible image bounds at narrow widths. */
+@media (max-width: 760px) {
+  .work-overview .portfolio-track .portfolio-card span {
+    top: auto; bottom: 10px; left: calc(10% + 8px); right: calc(10% + 8px);
+    width: auto; margin: 0; padding: 0; opacity: 1;
+    text-align: left; pointer-events: none;
+    transition: left .4s ease, right .4s ease;
+  }
+  .work-overview .portfolio-track .portfolio-card.is-active span {
+    top: auto; bottom: 10px; left: 10px; right: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .work-overview .portfolio-track .portfolio-card span {
+    white-space: normal; overflow-wrap: anywhere; line-height: 1.25;
+    font-size: clamp(10px, 2.5vw, 14px);
+  }
+}
+/* Busana cover already contains its centred wordmark. */
+.work-overview .portfolio-card[data-project="busana-studios"] span { display: none; }
+
+/* Shared editorial layout for every project. */
+.work-overview .portfolio-panel .portfolio-panel-image {
+  aspect-ratio: 3 / 4;
+  grid-row: auto;
+}
+.work-overview .portfolio-panel .portfolio-panel-image img {
+  object-fit: cover;
+  object-position: center top;
+}
+.work-overview .portfolio-panel .portfolio-panel-details {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 761px) {
+  .work-overview .portfolio-panel:not([hidden]) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(32px, 6vw, 100px);
+    align-items: start;
+  }
+}
+
+/* Fluid desktop footer */
+@media (min-width: 761px) {
+  footer.site-footer { padding: clamp(28px, 3vw, 48px) 0 20px; }
+  footer.site-footer > .wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: clamp(24px, 3vw, 64px);
+  }
+  footer.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, .8fr);
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 48px);
+  }
+  footer.site-footer .footer-brand { display: block; margin: 0; }
+  footer.site-footer .footer-brand .brand-logo { --logo-w: clamp(112px, 10vw, 150px); }
+  footer.site-footer .footer-details { display: contents; }
+  footer.site-footer .footer-address { justify-self: center; text-align: center; margin: 0; }
+  footer.site-footer .footer-contact { justify-self: center; align-items: center; text-align: center; gap: 5px; }
+  footer.site-footer .footer-socials { justify-self: end; align-self: center; gap: 16px; }
+  footer.site-footer .footer-bottom { margin-top: 24px; padding-top: 14px; }
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  footer.site-footer .footer-main { grid-template-columns: .85fr 1fr 1.6fr .8fr; gap: 12px; }
+  footer.site-footer .footer-socials { gap: 10px; }
+  footer.site-footer .footer-address, footer.site-footer .footer-contact a { font-size: 13px; }
+}
+
+/* Centre the main row within a generous desktop footer. */
+@media (min-width: 761px) {
+  footer.site-footer {
+    padding: 24px 0 24px;
+  }
+  footer.site-footer > .wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  footer.site-footer .footer-main {
+    min-height: clamp(180px, 28vh, 320px);
+    align-items: center;
+  }
+  footer.site-footer .footer-brand,
+  footer.site-footer .footer-address,
+  footer.site-footer .footer-contact,
+  footer.site-footer .footer-socials {
+    align-self: center;
+  }
+  footer.site-footer .footer-bottom {
+    margin-top: 0;
+    padding-top: 20px;
+    align-items: center;
+  }
+}
+
+/* The compact viewport also needs vertical breathing room. */
+@media (min-width: 481px) and (max-width: 760px) {
+  footer.site-footer { padding: 24px 0; }
+  footer.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-areas: "brand contact" "address socials";
+    align-content: center;
+    align-items: center;
+    min-height: clamp(210px, 38vh, 290px);
+    gap: 16px 20px;
+  }
+  footer.site-footer .footer-details { display: contents; }
+  footer.site-footer .footer-brand { grid-area: brand; margin: 0; }
+  footer.site-footer .footer-address { grid-area: address; margin: 0; }
+  footer.site-footer .footer-contact {
+    grid-area: contact; align-items: flex-end; text-align: right;
+    justify-self: end; overflow-wrap: anywhere; min-width: 0;
+  }
+  footer.site-footer .footer-socials { grid-area: socials; justify-self: end; }
+  footer.site-footer .footer-bottom {
+    margin-top: 0; padding-top: 20px; align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 481px) {
+  footer.site-footer .footer-main { min-height: clamp(280px, 38vh, 380px); }
+}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Lumière Australia", "url": "https://lumiereaustralia.com.au/", "logo": "https://lumiereaustralia.com.au/assets/logo-black.svg", "description": "立足墨尔本，服务澳洲与亚洲的消费与生活方式品牌。", "address": {"@type": "PostalAddress", "addressLocality": "Melbourne", "addressRegion": "VIC", "addressCountry": "AU"}, "areaServed": ["Australia", "Asia"]}</script>
 </head>
@@ -6283,7 +6450,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
   <main id="main-content">
 
 <section class="hero" aria-label="Lumière Australia">
-  <div class="hero-slides"><div class="hero-slide is-active"><video muted loop playsinline webkit-playsinline autoplay preload="auto" poster="/assets/images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="/assets/images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" poster="/assets/images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="/assets/images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img src="/assets/images/atmosphere-01-flower.jpg" alt="暖色柔光与薄纱后的白色花朵氛围意象" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-02-silk.jpg" alt="轻柔光影中流动的浅色丝绸褶皱" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-03-veil.jpg" alt="半透明薄纱后的柔和光影轮廓" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-04-bokeh.jpg" alt="温暖散焦光斑与柔和质感氛围" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-05-figures.jpg" alt="极简留白空间中行进的动态模糊人物意象" loading="lazy"></div></div>
+  <div class="hero-slides"><div class="hero-slide is-active"><video muted loop playsinline webkit-playsinline autoplay preload="auto" poster="/assets/images/atmosphere-01-flower.jpg" aria-label="Lumière Australia landscape atmosphere film"><source src="/assets/images/hero-light-landscape.mp4" type="video/mp4"></video></div><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" poster="/assets/images/atmosphere-01-flower.jpg" aria-label="Lumière Australia portrait atmosphere film"><source src="/assets/images/hero-light-portrait.mp4" type="video/mp4"></video></div><div class="hero-slide"><img src="/assets/images/atmosphere-01-flower.jpg" alt="暖色柔光与薄纱后的白色花朵氛围意象" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-02-silk.jpg" alt="轻柔光影中流动的浅色丝绸褶皱" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-03-veil.jpg" alt="半透明薄纱后的柔和光影轮廓" loading="lazy"></div><div class="hero-slide"><img src="/assets/images/atmosphere-04-bokeh.jpg" alt="温暖散焦光斑与柔和质感氛围" loading="lazy"></div><div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" poster="/assets/images/atmosphere-05-figures.jpg" aria-label="极简留白空间中行进的动态模糊人物意象"><source src="/assets/images/hero-figures-silent.mp4" type="video/mp4"></video></div></div>
   <div class="hero-center">
     <span class="brand-logo is-white hero-logo"><img class="logo-black" src="/assets/logo-black.svg" alt="Lumière Australia" width="500" height="500"><img class="logo-white" src="/assets/logo-white.svg" alt="" aria-hidden="true" width="500" height="500"></span>
     <div class="hero-message">
@@ -6314,7 +6481,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     <nav class="directory-links" aria-label="导航">
       <a class="directory-link" href="/zh/about/">关于我们</a><a class="directory-link" href="/zh/services/">服务</a><a class="directory-link" href="/zh/selected-work/">合作案例</a><a class="directory-link" href="/zh/contact/">联系我们</a>
     </nav>
-    <p class="directory-services">品牌增长 · 市场进入 · 整合营销</p>
+    <p class="directory-services">商业战略 · 品牌增长 · 市场拓展</p>
   </div>
 </section>
   </main>
@@ -6327,7 +6494,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         </div>
 
 <div class="footer-details">
-  <p class="footer-address" id="footer-tagline">澳大利亚 · 墨尔本</p>
+  <p class="footer-address" id="footer-tagline">中国 · 澳大利亚</p>
   <div class="footer-contact">
     <a href="tel:+61492951333">+61 492 951 333</a>
     <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
@@ -6559,7 +6726,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
     var services = document.createElement('p');
     services.className = 'directory-services';
     services.textContent = document.documentElement.lang.indexOf('zh') === 0
-      ? '品牌增长 · 市场进入 · 整合营销' : 'Brand growth · Market entry · Integrated marketing';
+      ? '商业战略 · 品牌增长 · 市场拓展' : 'BUSINESS STRATEGY · BRAND GROWTH · MARKET EXPANSION';
     inner.appendChild(services);
     overlay.appendChild(inner);
     var close = document.createElement('button');
@@ -7243,7 +7410,13 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
       if (!cards.length) return;
       var pointerX = null, target = 0, frame = 0, last = 0;
       function select(card) {
-        cards.forEach(function (item) { item.classList.toggle('is-active', item === card); });
+        cards.forEach(function (item) {
+          item.classList.toggle('is-active', item === card);
+          item.setAttribute('aria-pressed', item === card ? 'true' : 'false');
+        });
+        qsa('.portfolio-panel', gallery).forEach(function (panel) {
+          panel.hidden = panel.dataset.project !== card.dataset.project;
+        });
       }
       select(cards[0]);
       // Touch users have no hover. Select the card nearest the centre as the
@@ -7269,16 +7442,8 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
         if (touchRail() && !touchFrame) touchFrame = requestAnimationFrame(selectVisibleCard);
       }, { passive: true });
       track.addEventListener('click', function (event) {
-        if (!touchRail()) return;
         var card = event.target.closest('.portfolio-card');
-        if (!card || card.classList.contains('is-active')) return;
-        event.preventDefault();
-        select(card);
-        var rail = track.getBoundingClientRect(), rect = card.getBoundingClientRect();
-        track.scrollTo({
-          left: track.scrollLeft + rect.left - rail.left - (rail.width - rect.width) / 2,
-          behavior: reduceMotion ? 'instant' : 'smooth'
-        });
+        if (card) select(card);
       });
       function stop() {
         pointerX = null;
@@ -7735,7 +7900,7 @@ body.lang-zh .services-editorial .service-panel .service-deliverable p {
             var close = qs('.site-menu-directory-close', overlay);
             if (close) close.setAttribute('aria-label', qs('#menu-toggle').dataset.closeLabel);
             var services = qs('.directory-services', overlay);
-            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '品牌增长 · 市场进入 · 整合营销' : 'Brand growth · Market entry · Integrated marketing';
+            if (services) services.textContent = next.documentElement.lang.indexOf('zh') === 0 ? '商业战略 · 品牌增长 · 市场拓展' : 'BUSINESS STRATEGY · BRAND GROWTH · MARKET EXPANSION';
           }
           if (push) history.pushState({ lumiereLanguage: true }, '', url);
           function restorePosition() {

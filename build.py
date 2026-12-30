@@ -20,6 +20,7 @@ from html import escape
 from pathlib import Path
 
 from src.content import BRANDS, CONTENT, PAGES, SERVICE_DETAILS, CHANTMILY_STORY
+from src.case_studies import CASE_STUDIES
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -117,11 +118,19 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
         active = " is-active" if i == 0 else ""
         prio = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
         alt = alt_en if lang == "en" else alt_zh
-        slides_html.append(
-            f'<div class="hero-slide{active}">'
-            f'<img src="{asset_fn("images/" + img_name)}" alt="{escape(alt)}"{prio}>'
-            f"</div>"
-        )
+        if img_name == "atmosphere-05-figures.jpg":
+            slides_html.append(
+                f'<div class="hero-slide{active}">'
+                f'<video muted loop playsinline webkit-playsinline preload="none" '
+                f'poster="{asset_fn("images/" + img_name)}" aria-label="{escape(alt)}">'
+                f'<source src="{asset_fn("images/hero-figures-silent.mp4")}" type="video/mp4"></video></div>'
+            )
+        else:
+            slides_html.append(
+                f'<div class="hero-slide{active}">'
+                f'<img src="{asset_fn("images/" + img_name)}" alt="{escape(alt)}"{prio}>'
+                f"</div>"
+            )
         dots_html.append(
             f'<button type="button" class="{"is-active" if i == 0 else ""}" '
             f'aria-label="Slide {i + 1}" aria-pressed="{"true" if i == 0 else "false"}"><span></span></button>'
@@ -257,7 +266,7 @@ def render_home(lang: str, route: str, asset_fn, href_fn, cfg: dict, include_vid
     <nav class="directory-links" aria-label="{labels[0]}">
       {links}
     </nav>
-    <p class="directory-services">{escape(" · ".join(t["hero_services"]))}</p>
+    <p class="directory-services">{escape(" · ".join(("商业战略", "品牌增长", "市场拓展") if lang == "zh" else ("BUSINESS STRATEGY", "BRAND GROWTH", "MARKET EXPANSION")))}</p>
   </div>
 </section>"""
         return home_html.split('<div class="home-sheet">', 1)[0] + directory
@@ -277,6 +286,7 @@ def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
         f'</article>'
         for num, heading, copy, image in t["about_cards"]
     )
+    intro_paragraphs = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in t["about_intro"].splitlines() if paragraph.strip())
     return f"""
 <article class="profile-page">
   <div class="profile-container">
@@ -284,7 +294,7 @@ def render_about(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       <div class="profile-overview-copy">
         <h1 class="profile-title">{title}</h1>
         <blockquote class="profile-quote"><p>{escape(t["about_quote"])}</p></blockquote>
-        <div class="profile-intro"><p>{escape(t["about_intro"])}</p></div>
+        <div class="profile-intro">{intro_paragraphs}</div>
       </div>
       <figure class="profile-image">
         <img src="{asset_fn("images/atmosphere-04-bokeh.jpg")}" alt="" loading="eager">
@@ -390,17 +400,41 @@ def render_work(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
     quad_block = ""
     if cfg.get("show_authorized_brands", True):
         cards = []
+        panels = []
+        language = 1 if lang == "zh" else 0
         for i, brand in enumerate(BRANDS):
-            bl = brand[lang]
-            case_href = href_fn(route_path("case", lang, brand["slug"]))
+            thumbnail = (f'<img src="{asset_fn("images/" + brand["image"])}" alt="" loading="lazy" draggable="false">'
+                         if brand.get("image") else '<div class="portfolio-placeholder" aria-hidden="true"></div>')
+            active = " is-active" if i == 0 else ""
             cards.append(
-                f'<a class="portfolio-card" href="{escape(case_href)}" aria-label="{escape(brand["name"])}">'
-                f'<img src="{asset_fn("images/" + brand["image"])}" alt="" loading="lazy" draggable="false">'
-                f'<span>{escape(brand["name"])}</span></a>'
+                f'<button type="button" class="portfolio-card{active}" data-project="{escape(brand["slug"])}" '
+                f'aria-label="{escape(brand["name"])}" aria-pressed="{str(i == 0).lower()}">{thumbnail}<span>{escape(brand["name"])}</span></button>'
+            )
+            study = CASE_STUDIES.get(brand["slug"])
+            if study:
+                category = study["category"][language]
+                intro = study["intro"][language]
+                sections = study["sections"]
+                details = "".join(f'<div><h4>{escape(title[language])}</h4><p>{escape(body[language])}</p></div>'
+                                  for title, body in sections)
+            else:
+                category = brand[lang]["scope"]
+                intro = brand[lang]["summary"]
+                details = "".join(f'<div><h4>{escape(title)}</h4><p>{escape(body)}</p></div>'
+                                  for title, body in brand[lang]["quad"][1:3])
+            detail_image = brand.get("detail_image") or brand.get("image")
+            visual = (f'<img src="{asset_fn("images/" + detail_image)}" alt="" loading="lazy">'
+                      if detail_image else '<div class="portfolio-placeholder" aria-hidden="true"></div>')
+            panels.append(
+                f'<section class="portfolio-panel" data-project="{escape(brand["slug"])}" {"hidden" if i else ""}>'
+                f'<div class="portfolio-panel-copy"><div class="eyebrow">{escape(category)}</div>'
+                f'<h2>{escape(brand["name"])}</h2><p>{escape(intro)}</p>'
+                f'<div class="portfolio-panel-details">{details}</div></div>'
+                f'<figure class="portfolio-panel-image">{visual}</figure></section>'
             )
         quad_block = (
             f'<div class="portfolio-gallery"><div class="portfolio-track" aria-label="{escape(t["work_grid_kicker"])}">'
-            f'{"".join(cards)}</div></div>'
+            f'{"".join(cards)}</div><div class="portfolio-panels">{"".join(panels)}</div></div>'
         )
 
     return f"""
@@ -431,8 +465,16 @@ def render_editorial_case(lang: str, brand_idx: int, asset_fn, href_fn) -> str:
     t = CONTENT[lang]
     label = "氛围示意" if lang == "zh" else "Visual study"
     draft = "项目介绍草稿 · 待项目团队核实" if lang == "zh" else "Editorial draft · Pending project-team review"
-    if brand["slug"] == "chantmily":
-        story = CHANTMILY_STORY[lang]
+    if brand["slug"] in CASE_STUDIES:
+        study = CASE_STUDIES[brand["slug"]]
+        language = 1 if lang == "zh" else 0
+        intro_title = "项目背景" if lang == "zh" else "Project context"
+        deck = CHANTMILY_STORY[lang]["deck"] if brand["slug"] == "chantmily" else bl["summary"]
+        story = {
+            "deck": deck,
+            "sections": [(intro_title, [study["intro"][language]])] +
+                        [(title[language], [body[language]]) for title, body in study["sections"]]
+        }
     else:
         context, challenge, strategy, execution = [body for _, body in bl["quad"]]
         titles = ("品牌与市场背景", "策略与执行范围", "项目交付与成效") if lang == "zh" else (
@@ -446,7 +488,7 @@ def render_editorial_case(lang: str, brand_idx: int, asset_fn, href_fn) -> str:
     sections = []
     for i, (title, paragraphs) in enumerate(story["sections"]):
         copy = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in paragraphs)
-        image = BRANDS[(brand_idx + i + 1) % len(BRANDS)]["image"]
+        image = brand.get("detail_image") or BRANDS[(brand_idx + i + 1) % 5]["image"]
         sections.append(
             f'<section class="chantmily-chapter"><div class="chantmily-copy"><h2>{escape(title)}</h2>{copy}</div>'
             f'<figure class="chantmily-figure"><img src="{asset_fn("images/" + image)}" alt="" loading="lazy">'
@@ -456,7 +498,7 @@ def render_editorial_case(lang: str, brand_idx: int, asset_fn, href_fn) -> str:
 <article class="chantmily-editorial">
   <header class="chantmily-cover wrap">
     <figure class="chantmily-cover-image">
-      <img src="{asset_fn("images/" + brand["image"])}" alt="" loading="eager">
+      {('<img src="' + asset_fn("images/" + brand["image"]) + '" alt="" loading="eager">') if brand.get("image") else '<span class="portfolio-placeholder"></span>'}
       <figcaption>{label}</figcaption>
     </figure>
     <a class="case-back" href="{escape(href_fn(route_path("work", lang)))}"><span aria-hidden="true">←</span> {escape(t["work_back"])}</a>
@@ -562,7 +604,7 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
 
 
 def footer_details(lang: str) -> str:
-    location = "澳大利亚 · 墨尔本" if lang == "zh" else "Melbourne, Australia"
+    location = "中国 · 澳大利亚" if lang == "zh" else "China · Australia"
     return f"""
 <div class="footer-details">
   <p class="footer-address" id="footer-tagline">{location}</p>
@@ -604,7 +646,7 @@ def render_shell(
         brand = next(b for b in BRANDS if b["slug"] == slug)
         title = f'{brand["name"]} — {t["titles"]["work"]}'
         desc = brand[lang]["summary"]
-        og_img_name = brand["image"]
+        og_img_name = brand["image"] or "atmosphere-01-flower.jpg"
         og_img_alt = f'{brand["name"]} — Lumière Australia'
     else:
         title = t["titles"][page_key]
@@ -630,7 +672,14 @@ def render_shell(
                 f'<source src="{asset_fn("images/" + name)}" type="video/mp4"></video></div>'
             )
         for name, _, _ in HERO_SLIDES:
-            slides.append(f'<div class="hero-slide"><img data-src="{asset_fn("images/" + name)}" alt=""></div>')
+            if name == "atmosphere-05-figures.jpg":
+                slides.append(
+                    f'<div class="hero-slide"><video muted loop playsinline webkit-playsinline preload="none" '
+                    f'poster="{asset_fn("images/" + name)}"><source src="{asset_fn("images/hero-figures-silent.mp4")}" '
+                    f'type="video/mp4"></video></div>'
+                )
+            else:
+                slides.append(f'<div class="hero-slide"><img data-src="{asset_fn("images/" + name)}" alt=""></div>')
         menu_media = '<template id="menu-media-template"><div class="hero-slides">' + "".join(slides) + '</div></template>'
 
     json_ld = ""
@@ -1193,7 +1242,7 @@ def build_single_file_preview(cfg: dict) -> Path:
       toggle.dataset.closeLabel = ch.close;
       toggle.textContent = ch.menu;
 
-      document.getElementById('footer-tagline').textContent = lang === 'zh' ? '澳大利亚 · 墨尔本' : 'Melbourne, Australia';
+      document.getElementById('footer-tagline').textContent = lang === 'zh' ? '中国 · 澳大利亚' : 'China · Australia';
       document.getElementById('footer-top-label').textContent = ch.top;
 
       if (!keepViewport) window.scrollTo({{ top: 0, left: 0, behavior: 'instant' }});
