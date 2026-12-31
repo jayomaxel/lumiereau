@@ -555,7 +555,7 @@ def render_contact(lang: str, route: str, asset_fn, href_fn, cfg: dict) -> str:
       <h2>{"联系方式" if lang == "zh" else "Contact"}</h2>
       <div class="contact-direct-links">
         <a href="tel:+61492951333">+61 492 951 333</a>
-        <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
+        <!--email_off--><a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a><!--/email_off-->
       </div>
       <div class="contact-socials">{social_links()}</div>
     </aside>
@@ -627,7 +627,7 @@ def footer_details(lang: str) -> str:
   <p class="footer-address" id="footer-tagline">{location}</p>
   <div class="footer-contact">
     <a href="tel:+61492951333">+61 492 951 333</a>
-    <a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a>
+    <!--email_off--><a href="mailto:lyn@lumiereaustralia.com.au">lyn@lumiereaustralia.com.au</a><!--/email_off-->
   </div>
   {social_links()}
 </div>
