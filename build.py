@@ -621,7 +621,7 @@ def social_links() -> str:
 
 
 def footer_details(lang: str) -> str:
-    location = "中国 · 澳大利亚" if lang == "zh" else "China · Australia"
+    location = "中国 · 澳大利亚" if lang == "zh" else "Australia·Asia"
     return f"""
 <div class="footer-details">
   <p class="footer-address" id="footer-tagline">{location}</p>
@@ -1264,7 +1264,7 @@ def build_single_file_preview(cfg: dict) -> Path:
       toggle.dataset.closeLabel = ch.close;
       toggle.textContent = ch.menu;
 
-      document.getElementById('footer-tagline').textContent = lang === 'zh' ? '中国 · 澳大利亚' : 'China · Australia';
+      document.getElementById('footer-tagline').textContent = lang === 'zh' ? '中国 · 澳大利亚' : 'Australia·Asia';
       document.getElementById('footer-top-label').textContent = ch.top;
 
       if (!keepViewport) window.scrollTo({{ top: 0, left: 0, behavior: 'instant' }});
