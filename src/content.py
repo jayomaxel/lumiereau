@@ -88,7 +88,7 @@ BRANDS = [
         "slug": "chantmily",
         "name": "Chantmily",
         "font_class": "f-serif",
-        "image": "chantmily-cover.jpg",
+        "image": "chantmily-cover-20261231.jpg",
         "detail_image": "chantmily-event.webp",
         "en": {
             "scope": "Brand incubation & growth",
